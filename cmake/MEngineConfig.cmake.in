@@ -1,0 +1,9 @@
+@PACKAGE_INIT@
+include(CMakeFindDependencyMacro)
+find_dependency(Threads REQUIRED)
+if(@MENGINE_PACKAGE_HAS_GRAPHICS@)
+    find_dependency(SDL3 3.2 CONFIG REQUIRED)
+    find_dependency(Vulkan 1.1 REQUIRED)
+endif()
+include("${CMAKE_CURRENT_LIST_DIR}/MEngineTargets.cmake")
+check_required_components(MEngine)

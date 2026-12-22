@@ -1,0 +1,1 @@
+ARCH_SCRIPT_EXIT=2 (expected non-Arch host guard)

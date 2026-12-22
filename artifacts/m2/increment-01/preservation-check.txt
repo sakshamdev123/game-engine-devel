@@ -1,0 +1,9 @@
+M1 / Phase 0.1 preservation checks (executed in Debian workspace)
+M1 archive SHA-256: be5927b242223422a99b90912afe9d53f4245fe8af5ec9572fe7da6c1ae3ef4e (matched)
+M1 src/ files compared to frozen archive: 7; missing 0; changed 0
+M1 public core/C API headers compared: 5; missing 0; changed 0
+M1 triangle example and original core test compared: 2; missing 0; changed 0
+M1 acceptance evidence/artifacts compared: 276; missing 0; changed 0
+M1 dependencies/lock.json compared byte-for-byte: matched; lock_state remains NOT_FROZEN
+Phase 0.1 planning files: 53/53 SHA-256 manifest entries verified
+No M1 renderer source or original planning file was modified by Increment 1.

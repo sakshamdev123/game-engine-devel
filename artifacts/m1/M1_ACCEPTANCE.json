@@ -1,0 +1,53 @@
+{
+  "milestone": "M1",
+  "decision": "ACCEPTED",
+  "acceptance_label": "M1 ACCEPTED — INTEL LINUX VULKAN VERTICAL SLICE",
+  "baseline": "planning/adr/ADR-020-m1-vertical-slice.md",
+  "decision_record": "docs/adr/ADR-026-m1-acceptance-reconciliation.md",
+  "target_host": {
+    "os": "Arch Linux x86-64",
+    "evidence_run_id": "20261221T152430Z-74179",
+    "provenance": "user-supplied results; not executed by Debian workspace"
+  },
+  "formal_requirements": {
+    "gcc_debug_graphics": "PASS",
+    "gcc_release_graphics": "PASS",
+    "clang_debug_graphics": "PASS",
+    "clang_release_graphics": "PASS",
+    "static_shared_sdks": "PASS",
+    "independent_consumers": "PASS 4/4",
+    "cpu_c_abi_gpu_policy_tests": "PASS 16/16",
+    "graphics_core_runtime_tests": "PASS 4/4",
+    "shader_compilation": "PASS",
+    "spirv_vulkan_1_1_validation": "PASS",
+    "intel_physical_gpu_surface_swapchain": "PASS",
+    "triangle_presentation": "MANUALLY VERIFIED",
+    "resize_swapchain_recreation": "AUTOMATED AND MANUAL VERIFIED; GENERATIONS 1 THROUGH 11",
+    "automated_validation_warnings": 0,
+    "automated_validation_errors": 0,
+    "engine_shutdown": "MANUALLY VERIFIED"
+  },
+  "intel_gpu": {
+    "name": "Intel Tiger Lake-LP GT2 UHD Graphics G4",
+    "vendor_id": "0x8086",
+    "device_id": "0x9a78",
+    "uuid": "8680789a010000000002000000000000",
+    "driver": "Intel Mesa Vulkan 26.3.1",
+    "kernel_driver": "i915",
+    "physical_device_vulkan_api": "1.4.363",
+    "loader_api": "1.4.370",
+    "validation_layer": "1.4.370",
+    "graphics_queue_family": 0,
+    "present_queue_family": 0
+  },
+  "separate_qualifications": {
+    "wayland_minimize": "CAPABILITY_LIMITED",
+    "wayland_restore": "PENDING",
+    "window_manager_ctest": "SKIPPED (77)",
+    "amd_physical_hardware": "UNVERIFIED",
+    "nvidia_physical_hardware": "UNVERIFIED",
+    "dependency_lock": "NOT_FROZEN",
+    "screenshot": "NOT SUPPLIED",
+    "raw_arch_run_directory": "NOT AVAILABLE IN DEBIAN WORKSPACE; USER-SUPPLIED SUMMARY INCLUDED"
+  }
+}

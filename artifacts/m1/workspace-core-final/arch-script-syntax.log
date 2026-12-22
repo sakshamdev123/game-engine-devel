@@ -1,0 +1,4 @@
+bash -n: PASS
+Embedded Python blocks: 8 compiled successfully
+CMakePresets.json: four Arch configure and build presets parsed by CMake
+dependencies/manifest.toml: 10 entries parsed; dependencies/lock.json: NOT_FROZEN parsed

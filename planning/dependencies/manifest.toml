@@ -1,0 +1,191 @@
+# MEngine third-party dependency inventory (Phase 0.1)
+# Candidate entries are not qualified or release-pinned until immutable commits/hashes
+# are recorded in lock.json and the required CI qualification passes.
+
+schema_version = 1
+policy_document = "../DEPENDENCY_MANIFEST.md"
+release_build_requires_fully_locked = true
+
+[[dependency]]
+name = "SDL3"
+upstream = "https://github.com/libsdl-org/SDL"
+role = "target-runtime"
+platforms = ["linux", "windows", "android", "web"]
+license = "zlib"
+revision_candidate = "release-3.4.18"
+status = "candidate-unqualified"
+notes = "Stable candidate observed 2026-12-21; commit SHA and source digest still required."
+
+[[dependency]]
+name = "Volk"
+upstream = "https://github.com/zeux/volk"
+role = "target-runtime"
+platforms = ["linux", "windows", "android"]
+license = "MIT"
+revision_candidate = "exact-release-or-commit-required"
+status = "candidate-unqualified"
+
+[[dependency]]
+name = "Vulkan-Headers"
+upstream = "https://github.com/KhronosGroup/Vulkan-Headers"
+role = "host-and-target-development"
+platforms = ["linux", "windows", "android"]
+license = "Apache-2.0"
+revision_candidate = "exact-release-or-commit-required"
+status = "candidate-unqualified"
+
+[[dependency]]
+name = "GLAD"
+upstream = "https://github.com/Dav1dde/glad"
+role = "generated-backend-source"
+platforms = ["linux", "windows", "android"]
+license = "MIT"
+revision_candidate = "exact-generator-and-registry-commit-required"
+status = "candidate-unqualified"
+
+[[dependency]]
+name = "glslang"
+upstream = "https://github.com/KhronosGroup/glslang"
+role = "host-tool"
+platforms = ["linux", "windows"]
+license = "BSD-3-Clause"
+revision_candidate = "exact-release-or-commit-required"
+status = "candidate-unqualified"
+
+[[dependency]]
+name = "SPIRV-Tools"
+upstream = "https://github.com/KhronosGroup/SPIRV-Tools"
+role = "host-tool"
+platforms = ["linux", "windows"]
+license = "Apache-2.0"
+revision_candidate = "exact-release-or-commit-required"
+status = "candidate-unqualified"
+
+[[dependency]]
+name = "SPIRV-Cross"
+upstream = "https://github.com/KhronosGroup/SPIRV-Cross"
+role = "host-tool"
+platforms = ["linux", "windows"]
+license = "Apache-2.0"
+revision_candidate = "exact-release-or-commit-required"
+status = "candidate-unqualified"
+
+[[dependency]]
+name = "Dear-ImGui"
+upstream = "https://github.com/ocornut/imgui"
+role = "editor-only"
+platforms = ["linux", "windows"]
+license = "MIT"
+revision_candidate = "docking-branch-commit-required"
+status = "candidate-unqualified"
+
+[[dependency]]
+name = "miniaudio"
+upstream = "https://github.com/mackron/miniaudio"
+role = "target-runtime"
+platforms = ["linux", "windows", "android", "web"]
+license = "Review upstream license alternatives; exact SPDX expression must be verified"
+revision_candidate = "exact-release-or-commit-required"
+status = "candidate-unqualified"
+
+[[dependency]]
+name = "Assimp"
+upstream = "https://github.com/assimp/assimp"
+role = "host-asset-importer"
+platforms = ["linux", "windows"]
+license = "BSD-3-Clause"
+revision_candidate = "exact-release-or-commit-required"
+status = "optional-candidate-unqualified"
+
+[[dependency]]
+name = "stb_image"
+upstream = "https://github.com/nothings/stb"
+role = "asset-importer"
+platforms = ["linux", "windows", "android", "web"]
+license = "Review upstream license alternatives; exact SPDX expression must be verified"
+revision_candidate = "exact-commit-required"
+status = "candidate-unqualified"
+
+[[dependency]]
+name = "zstd"
+upstream = "https://github.com/facebook/zstd"
+role = "host-and-target-runtime"
+platforms = ["linux", "windows", "android", "web"]
+license = "BSD-3-Clause OR GPL-2.0-or-later"
+revision_candidate = "exact-release-or-commit-required"
+status = "candidate-unqualified"
+
+[[dependency]]
+name = "Lua"
+upstream = "https://www.lua.org/"
+role = "target-runtime"
+platforms = ["linux", "windows", "android", "web"]
+license = "MIT"
+revision_candidate = "5.4-exact-patch-release-required"
+status = "candidate-unqualified"
+
+[[dependency]]
+name = "sol2"
+upstream = "https://github.com/ThePhD/sol2"
+role = "embedded-lua-cxx-bridge"
+platforms = ["linux", "windows", "android", "web"]
+license = "MIT"
+revision_candidate = "exact-release-or-commit-required"
+status = "candidate-unqualified"
+
+[[dependency]]
+name = "GoogleTest"
+upstream = "https://github.com/google/googletest"
+role = "test-only"
+platforms = ["linux", "windows"]
+license = "BSD-3-Clause"
+revision_candidate = "exact-release-or-commit-required"
+status = "candidate-unqualified"
+
+[[dependency]]
+name = "Google-Benchmark"
+upstream = "https://github.com/google/benchmark"
+role = "benchmark-only"
+platforms = ["linux", "windows"]
+license = "Apache-2.0"
+revision_candidate = "exact-release-or-commit-required"
+status = "candidate-unqualified"
+
+[[dependency]]
+name = "Tracy"
+upstream = "https://github.com/wolfpld/tracy"
+role = "optional-profiling"
+platforms = ["linux", "windows"]
+license = "BSD-3-Clause"
+revision_candidate = "exact-release-or-commit-required"
+status = "optional-candidate-unqualified"
+
+[[dependency]]
+name = "Box2D"
+upstream = "https://github.com/erincatto/box2d"
+role = "optional-physics2d-reference-adapter"
+platforms = ["linux", "windows", "android"]
+license = "MIT"
+revision_candidate = "exact-release-or-commit-required"
+status = "optional-candidate-unqualified"
+notes = "Disabled in shipping defaults; adapter/reference tests only unless separately approved."
+
+[[dependency]]
+name = "JoltPhysics"
+upstream = "https://github.com/jrouwe/JoltPhysics"
+role = "optional-physics3d-reference-adapter"
+platforms = ["linux", "windows", "android"]
+license = "MIT"
+revision_candidate = "exact-release-or-commit-required"
+status = "optional-candidate-unqualified"
+notes = "Disabled in shipping defaults; adapter/reference tests only unless separately approved."
+
+[[dependency]]
+name = "Dawn-Emscripten-WebGPU"
+upstream = "https://github.com/google/dawn"
+role = "optional-webgpu-backend-tooling"
+platforms = ["web"]
+license = "Apache-2.0"
+revision_candidate = "exact-supported-port-revision-required"
+status = "optional-candidate-unqualified"
+notes = "Use only if the chosen Emscripten WebGPU path requires it; do not make it a baseline dependency."

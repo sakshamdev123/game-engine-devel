@@ -1,0 +1,39 @@
+{
+  "schema": 2,
+  "lock_state": "NOT_FROZEN",
+  "qualification": "PENDING_IMMUTABLE_SOURCE_IDENTITY_SHA256_CHECKSUM_AND_LICENSE_QUALIFICATION",
+  "entries": [],
+  "dependency_model": {
+    "third_party_vendored": false,
+    "system_dependencies": [
+      "SDL3",
+      "Vulkan-Headers",
+      "Vulkan-Loader",
+      "Vulkan-ICD (host-specific)",
+      "glslangValidator or glslc",
+      "SPIRV-Tools (optional validation)",
+      "Vulkan-ValidationLayers (runtime validation)",
+      "Vulkan-Tools (diagnostics only)"
+    ],
+    "host_build_tools": [
+      "CMake",
+      "Ninja",
+      "CTest",
+      "glslangValidator or glslc",
+      "spirv-val (optional)"
+    ],
+    "target_runtime_dependencies": [
+      "SDL3 shared runtime as linked",
+      "Vulkan loader",
+      "vendor-appropriate Vulkan ICD",
+      "Khronos validation layer only when validation is enabled"
+    ]
+  },
+  "qualification_policy": "The M1 graphics build, shader validation, runtime tests and Intel physical-hardware vertical slice have been reported as complete. Keep this lock NOT_FROZEN until exact immutable third-party source/package identities, independently verified archive or package digests, package ownership metadata and applicable license texts/SPDX identifiers have been inspected and recorded. Successful runtime verification and a system package version string do not supply those source-integrity/license facts.",
+  "workspace_limitation": {
+    "observed_host": "Debian GNU/Linux 13 x86-64; not the user's Arch Linux system",
+    "network": "DNS resolution for github.com was unavailable in the workspace",
+    "graphics": "Arch graphics compilation, shader validation and Intel physical Vulkan runtime results were supplied by the user for run 20261221T152430Z-74179; the original raw run directory was not present in the Debian workspace archive. The Debian workspace itself did not compile the graphics path or access a Vulkan device.",
+    "consequence": "The supplied Arch package versions, ICD/layer manifests and driver shared libraries were not independently checked here; no fabricated revisions, hashes or SPDX declarations were added."
+  }
+}

@@ -1,0 +1,2 @@
+The Arch verification script was executed in the Debian 13 workspace. It detected ID=debian, recorded the Arch build/runtime matrix as BLOCKED/SKIPPED and exited 2 before Arch configuration or compilation. It did not test the user's Arch computer.
+Run folder: artifacts/m1/archlinux/20261221T150148Z-2927/

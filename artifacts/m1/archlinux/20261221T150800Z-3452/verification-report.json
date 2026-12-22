@@ -1,0 +1,37 @@
+{
+  "milestone": "M1",
+  "acceptance": "NOT ACCEPTED",
+  "host_execution": "BLOCKED_NON_ARCH_HOST",
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED": 1,
+    "PENDING": 0,
+    "SKIPPED": 1,
+    "CAPABILITY_LIMITED": 0,
+    "TIMEOUT": 0
+  },
+  "operations": [
+    {
+      "operation": "host environment captured",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "environment facts recorded, not inferred from user-supplied package list",
+      "evidence": "artifacts/m1/archlinux/20261221T150800Z-3452/environment.txt"
+    },
+    {
+      "operation": "Arch Linux host check",
+      "classification": "Dependency checked",
+      "status": "BLOCKED",
+      "reason": "actual execution host reports ID=debian; this script must be run on the user's Arch Linux system for the requested graphics matrix",
+      "evidence": "artifacts/m1/archlinux/20261221T150800Z-3452/environment.txt"
+    },
+    {
+      "operation": "all Arch graphics builds and runtime tests",
+      "classification": "Pending",
+      "status": "SKIPPED",
+      "reason": "not executed because the host is not Arch Linux",
+      "evidence": ""
+    }
+  ]
+}

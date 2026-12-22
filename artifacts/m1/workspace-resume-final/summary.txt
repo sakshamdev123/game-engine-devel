@@ -1,0 +1,43 @@
+Fresh Debian 13 core-only matrix (graphics intentionally OFF):
+[gcc-debug]
+-- The C compiler identification is GNU 14.2.0;-- The CXX compiler identification is GNU 14.2.0
+CMAKE_CXX_COMPILER:STRING=/usr/bin/g++
+CMAKE_C_COMPILER:STRING=/usr/bin/gcc
+100% tests passed, 0 tests failed out of 4
+[gcc-release]
+-- The C compiler identification is GNU 14.2.0;-- The CXX compiler identification is GNU 14.2.0
+CMAKE_CXX_COMPILER:STRING=/usr/bin/g++
+CMAKE_C_COMPILER:STRING=/usr/bin/gcc
+100% tests passed, 0 tests failed out of 4
+[clang-debug]
+-- The C compiler identification is Clang 17.0.0;-- The CXX compiler identification is Clang 17.0.0
+CMAKE_CXX_COMPILER:STRING=/usr/local/swift/usr/bin/clang++
+CMAKE_C_COMPILER:STRING=/usr/local/swift/usr/bin/clang
+100% tests passed, 0 tests failed out of 4
+[clang-release]
+-- The C compiler identification is Clang 17.0.0;-- The CXX compiler identification is Clang 17.0.0
+CMAKE_CXX_COMPILER:STRING=/usr/local/swift/usr/bin/clang++
+CMAKE_C_COMPILER:STRING=/usr/local/swift/usr/bin/clang
+100% tests passed, 0 tests failed out of 4
+External consumers:
+clang-shared-consumer-run.log: [INFO] [core] Engine initialized (/mnt/data/MEngine-M1/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/mnt/data/MEngine-M1/src/core/engine.cpp:135)
+0.1.0
+clang-static-consumer-run.log: [INFO] [core] Engine initialized (/mnt/data/MEngine-M1/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/mnt/data/MEngine-M1/src/core/engine.cpp:135)
+0.1.0
+gcc-shared-consumer-run.log: [INFO] [core] Engine initialized (/mnt/data/MEngine-M1/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/mnt/data/MEngine-M1/src/core/engine.cpp:135)
+0.1.0
+gcc-static-consumer-run.log: [INFO] [core] Engine initialized (/mnt/data/MEngine-M1/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/mnt/data/MEngine-M1/src/core/engine.cpp:135)
+0.1.0
+Graphics configure exit code: 1
+CMake Error at CMakeLists.txt:27 (find_package):
+  Could not find a package configuration file provided by "SDL3" (requested
+  version 3.2) with any of the following names:
+
+    SDL3Config.cmake
+    sdl3-config.cmake
+
+  Add the installation prefix of "SDL3" to CMAKE_PREFIX_PATH or set

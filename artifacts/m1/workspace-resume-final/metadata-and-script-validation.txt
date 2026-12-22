@@ -1,0 +1,4 @@
+embedded Python blocks: 8 compiled successfully
+CMakePresets.json: valid JSON
+dependencies/lock.json: valid JSON; lock_state=NOT_FROZEN
+dependencies/manifest.toml: valid TOML; 10 entries

@@ -1,0 +1,20 @@
+-- Install configuration: "Debug"
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/lib/libmengine_static.a
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/lib/libmengine_shared.so.0.1.0
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/lib/libmengine_shared.so.0
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/lib/libmengine_shared.so
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/include
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/include/mengine
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/include/mengine/graphics
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/include/mengine/graphics/gpu_selection.hpp
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/include/mengine/c
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/include/mengine/c/mengine.h
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/include/mengine/input.hpp
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/include/mengine/export.h
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/include/mengine/result.hpp
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/include/mengine/log.hpp
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/include/mengine/engine.hpp
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/lib/cmake/MEngine/MEngineTargets.cmake
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/lib/cmake/MEngine/MEngineTargets-debug.cmake
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/lib/cmake/MEngine/MEngineConfig.cmake
+-- Installing: /mnt/data/MEngine-M1/artifacts/m1/workspace-resume-final/stage/clang-debug/lib/cmake/MEngine/MEngineConfigVersion.cmake

@@ -1,0 +1,11 @@
+COMMAND: g++ --version
+STARTED_UTC: 2026-12-22T08:39:38Z
+
+g++ (GCC) 16.2.1 20260810
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+EXIT_CODE: 0
+FINISHED_UTC: 2026-12-22T08:39:38Z

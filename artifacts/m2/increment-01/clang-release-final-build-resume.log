@@ -1,0 +1,8 @@
+Change Dir: '/mnt/data/m2-work/final-clang-release'
+
+Run Build Command(s): /usr/bin/ninja -v -j 2
+[1/4] /usr/local/swift/usr/bin/clang++  -I/mnt/data/m2-work/MEngine/include -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/mengine_rhi_header_self_containment.dir/tests/rhi_cpu/header_extensions.cpp.o -MF CMakeFiles/mengine_rhi_header_self_containment.dir/tests/rhi_cpu/header_extensions.cpp.o.d -o CMakeFiles/mengine_rhi_header_self_containment.dir/tests/rhi_cpu/header_extensions.cpp.o -c /mnt/data/m2-work/MEngine/tests/rhi_cpu/header_extensions.cpp
+[2/4] /usr/local/swift/usr/bin/clang++  -I/mnt/data/m2-work/MEngine/include -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/mengine_rhi_header_self_containment.dir/tests/rhi_cpu/header_rhi.cpp.o -MF CMakeFiles/mengine_rhi_header_self_containment.dir/tests/rhi_cpu/header_rhi.cpp.o.d -o CMakeFiles/mengine_rhi_header_self_containment.dir/tests/rhi_cpu/header_rhi.cpp.o -c /mnt/data/m2-work/MEngine/tests/rhi_cpu/header_rhi.cpp
+[3/4] : && /usr/local/swift/usr/bin/clang++ -O3 -DNDEBUG -Xlinker --dependency-file=CMakeFiles/mengine_c_api_tests.dir/link.d CMakeFiles/mengine_c_api_tests.dir/tests/test_c_api.c.o -o mengine_c_api_tests  libmengine_static.a && :
+[4/4] : && /usr/local/swift/usr/bin/clang++ -O3 -DNDEBUG -Xlinker --dependency-file=CMakeFiles/mengine_c_api_shared_tests.dir/link.d CMakeFiles/mengine_c_api_shared_tests.dir/tests/test_c_api.c.o -o mengine_c_api_shared_tests  -Wl,-rpath,/mnt/data/m2-work/final-clang-release  libmengine_shared.so.0.1.0 && :
+

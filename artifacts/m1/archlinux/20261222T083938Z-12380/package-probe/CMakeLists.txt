@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.25)
+project(MEngineArchPackageProbe LANGUAGES C CXX)
+find_package(SDL3 3.2 CONFIG REQUIRED)
+find_package(Vulkan 1.1 REQUIRED)
+message(STATUS "SDL3 package version: ${SDL3_VERSION}")
+message(STATUS "Vulkan version: ${Vulkan_VERSION}")
+message(STATUS "SDL3 imported target: SDL3::SDL3")
+message(STATUS "Vulkan imported target: Vulkan::Vulkan")

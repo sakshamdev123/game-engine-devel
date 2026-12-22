@@ -1,0 +1,20 @@
+Final static workflow checks — Debian GNU/Linux 13 x86-64
+Date: 2026-12-21
+
+Command: bash -n scripts/archlinux_m1_verify.sh
+Result: PASS (exit 0)
+
+Command: cmake --list-presets=all
+Result: PASS (exit 0); four Arch GCC/Clang Debug/Release graphics presets and build presets listed.
+
+Command: parse dependencies/lock.json with Python json and dependencies/manifest.toml with Python tomllib
+Result: PASS (both parsed)
+
+Command: extract and ast.parse all embedded Python heredocs in scripts/archlinux_m1_verify.sh
+Result: PASS (8 blocks parsed)
+
+Command: scripts/archlinux_m1_verify.sh
+Result: expected BLOCKED/SKIPPED host guard, exit 2. This execution host reports ID=debian; no Arch build/runtime was run.
+Evidence: arch-script-debian-guard-final.log and arch-script-debian-guard-final-exit-code.txt; run record at artifacts/m1/archlinux/20261221T150800Z-3452/.
+
+Graphics CTest properties were statically inspected in CMakeLists.txt: TIMEOUT 150 on core and window-manager runtime tests, SKIP_RETURN_CODE 77 only on the window-manager test. The graphics-enabled CMake configure is still blocked before generation by absent SDL3 development package metadata; these properties and test source were not compiled/executed here.

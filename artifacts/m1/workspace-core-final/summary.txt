@@ -1,0 +1,29 @@
+[gcc-debug]
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+CMAKE_CXX_COMPILER:STRING=/usr/bin/g++
+CMAKE_C_COMPILER:STRING=/usr/bin/gcc
+100% tests passed, 0 tests failed out of 4
+[gcc-release]
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+CMAKE_CXX_COMPILER:STRING=/usr/bin/g++
+CMAKE_C_COMPILER:STRING=/usr/bin/gcc
+100% tests passed, 0 tests failed out of 4
+[clang-debug]
+-- The C compiler identification is Clang 17.0.0
+-- The CXX compiler identification is Clang 17.0.0
+CMAKE_CXX_COMPILER:STRING=/usr/local/swift/usr/bin/clang++
+CMAKE_C_COMPILER:STRING=/usr/local/swift/usr/bin/clang
+100% tests passed, 0 tests failed out of 4
+[clang-release]
+-- The C compiler identification is Clang 17.0.0
+-- The CXX compiler identification is Clang 17.0.0
+CMAKE_CXX_COMPILER:STRING=/usr/local/swift/usr/bin/clang++
+CMAKE_C_COMPILER:STRING=/usr/local/swift/usr/bin/clang
+100% tests passed, 0 tests failed out of 4
+Independent SDK consumers:
+clang-shared-consumer-run.log: 0.1.0
+clang-static-consumer-run.log: 0.1.0
+gcc-shared-consumer-run.log: 0.1.0
+gcc-static-consumer-run.log: 0.1.0

@@ -1,0 +1,3 @@
+Arch verifier skipped-test marker regex: PASS
+Arch verifier CTest-timeout marker regex: PASS
+Outer timeout partial log preservation: PASS

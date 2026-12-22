@@ -1,0 +1,4 @@
+[PASS] host environment captured — Dependency checked: environment facts recorded, not inferred from user-supplied package list
+[BLOCKED] Arch Linux host check — Dependency checked: actual execution host reports ID=debian; this script must be run on the user's Arch Linux system for the requested graphics matrix
+[SKIPPED] all Arch graphics builds and runtime tests — Pending: not executed because the host is not Arch Linux
+Evidence: /mnt/data/MEngine-M1/artifacts/m1/archlinux/20261221T141521Z-6250

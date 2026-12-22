@@ -1,0 +1,8 @@
+
+COMMAND: cmake -S /mnt/data/MEngine-M1 -B /mnt/data/MEngine-M1/.resume-work-build/gcc-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+
+COMMAND: cmake -S /mnt/data/MEngine-M1 -B /mnt/data/MEngine-M1/.resume-work-build/gcc-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+
+COMMAND: cmake -S /mnt/data/MEngine-M1 -B /mnt/data/MEngine-M1/.resume-work-build/clang-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/usr/local/swift/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/local/swift/usr/bin/clang++ -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+
+COMMAND: cmake -S /mnt/data/MEngine-M1 -B /mnt/data/MEngine-M1/.resume-work-build/clang-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=/usr/local/swift/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/local/swift/usr/bin/clang++ -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON

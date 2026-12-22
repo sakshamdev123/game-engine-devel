@@ -1,0 +1,40 @@
+Start testing: Dec 22 14:11 IST
+----------------------------------------------------------
+8/8 Testing: mengine.graphics-window-manager
+8/8 Test: mengine.graphics-window-manager
+Command: "/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/clang-release-graphics/mengine_graphics_runtime_tests" "--window-manager"
+Directory: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/clang-release-graphics
+"mengine.graphics-window-manager" start time: Dec 22 14:11 IST
+Output:
+----------------------------------------------------------
+[INFO] [vulkan.loader] Vulkan loader API 1.4.370 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:204)
+[INFO] [vulkan.validation] Khronos validation layer spec=1.4.370, implementation=1 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:247)
+[INFO] [vulkan.gpu] Intel(R) UHD Graphics (TGL GT2): compatible [selected] (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:494)
+[INFO] [vulkan.gpu] GPU decision: preferred integrated GPU by configuration; UUID=8680789a010000000002000000000000; graphics queue=0; present queue=0 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:499)
+[INFO] [vulkan.swapchain] Created swapchain format=50, colorSpace=0, presentMode=MAILBOX, extent=319x364, images=4 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1135)
+[INFO] [vulkan] Swapchain and Vulkan 1.1 render-pass resources created; generation=1 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1147)
+MENGINE_WM_SUBTEST resize-window-size PASS: observed logical window size 307x357 (requested 479x484); resize event=yes; compositor/window manager adjusted the requested size; SDL accepted the size request
+[INFO] [vulkan.swapchain] Created swapchain format=50, colorSpace=0, presentMode=MAILBOX, extent=307x357, images=4 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1135)
+[INFO] [vulkan] Swapchain and Vulkan 1.1 render-pass resources created; generation=2 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1147)
+MENGINE_WM_SUBTEST resize-drawable-size PASS: observed drawable size 307x357; swapchain generation 1 -> 2
+MENGINE_WM_SUBTEST swapchain-recreation PASS: observed drawable size 307x357; swapchain generation 1 -> 2
+MENGINE_WM_SUBTEST minimize CAPABILITY_LIMITED: no minimized flag or zero drawable was observed within 5 seconds; request SDL accepted the request but no minimized state was observed
+MENGINE_WM_SUBTEST restore PENDING: restore transition cannot be exercised because the window never entered an observed minimized state
+SDL3/Vulkan window-manager-dependent subtests completed; validation warnings=0, errors=0
+MENGINE_WM_RESULT CAPABILITY_LIMITED: one or more compositor-dependent operations were not exercised; inspect the per-operation statuses above
+<end of output>
+Test time =   5.22 sec
+----------------------------------------------------------
+Test Passed.
+"mengine.graphics-window-manager" end time: Dec 22 14:11 IST
+"mengine.graphics-window-manager" time elapsed: 00:00:05
+----------------------------------------------------------
+
+End testing: Dec 22 14:11 IST
+
+requires-sdl3 =   5.22 sec*proc
+
+requires-vulkan-surface =   5.22 sec*proc
+
+software-or-hardware =   5.22 sec*proc
+

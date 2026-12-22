@@ -1,0 +1,9 @@
+COMMAND: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/consumers/gcc-debug-static/consumer
+STARTED_UTC: 2026-12-22T08:39:56Z
+
+[INFO] [core] Engine initialized (/home/peel/Music/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/home/peel/Music/MEngine/src/core/engine.cpp:135)
+0.1.0 | Vulkan
+
+EXIT_CODE: 0
+FINISHED_UTC: 2026-12-22T08:39:56Z

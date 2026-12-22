@@ -1,0 +1,7 @@
+Expected C compiler: /usr/bin/gcc
+Expected C++ compiler: /usr/bin/g++
+CMAKE_CXX_COMPILER:STRING=/usr/bin/g++
+CMAKE_C_COMPILER:STRING=/usr/bin/gcc
+-- The C compiler identification is GNU 16.2.1
+-- The CXX compiler identification is GNU 16.2.1
+Verbose compile command evidence is in build-gcc-debug-graphics.log

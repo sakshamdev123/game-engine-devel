@@ -1,0 +1,4 @@
+-- The C compiler identification is Clang 17.0.0
+-- The CXX compiler identification is Clang 17.0.0
+CMAKE_CXX_COMPILER:STRING=/usr/local/swift/usr/bin/clang++
+CMAKE_C_COMPILER:STRING=/usr/local/swift/usr/bin/clang

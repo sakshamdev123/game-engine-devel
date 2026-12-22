@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="5"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-12-22T08:08:33"
+	>
+	<testcase name="mengine.core-input-lifecycle" classname="mengine.core-input-lifecycle" time="0.00173138" status="run">
+		<properties/>
+		<system-out>[INFO] [core] Engine initialized (/mnt/data/m2-work/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/mnt/data/m2-work/MEngine/src/core/engine.cpp:135)
+[INFO] [core] Engine initialized (/mnt/data/m2-work/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/mnt/data/m2-work/MEngine/src/core/engine.cpp:135)
+core, input-state and lifecycle tests passed
+</system-out>
+	</testcase>
+	<testcase name="mengine.gpu-selection-policy" classname="mengine.gpu-selection-policy" time="0.00157922" status="run">
+		<properties/>
+		<system-out>synthetic GPU selection policy tests passed
+</system-out>
+	</testcase>
+	<testcase name="mengine.rhi-portable-contracts" classname="mengine.rhi-portable-contracts" time="0.00157429" status="run">
+		<properties/>
+		<system-out>RHI portable contract tests passed (7 groups)
+</system-out>
+	</testcase>
+	<testcase name="mengine.c-abi-static" classname="mengine.c-abi-static" time="0.00135667" status="run">
+		<properties/>
+		<system-out>[INFO] [core] Engine initialized (/mnt/data/m2-work/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/mnt/data/m2-work/MEngine/src/core/engine.cpp:135)
+C ABI tests passed
+</system-out>
+	</testcase>
+	<testcase name="mengine.c-abi-shared" classname="mengine.c-abi-shared" time="0.00147028" status="run">
+		<properties/>
+		<system-out>[INFO] [core] Engine initialized (/mnt/data/m2-work/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/mnt/data/m2-work/MEngine/src/core/engine.cpp:135)
+C ABI tests passed
+</system-out>
+	</testcase>
+</testsuite>

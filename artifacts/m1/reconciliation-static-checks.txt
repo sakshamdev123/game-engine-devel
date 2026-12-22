@@ -1,0 +1,45 @@
+Reconciliation packaging checks
+Host: Debian GNU/Linux 13 (trixie)
+UTC: 2026-12-21T16:00:30Z
+Commands executed in Debian workspace (no Arch/GPU tests rerun):
+- bash -n scripts/archlinux_m1_verify.sh
+- python3 JSON parse: CMakePresets.json, dependencies/lock.json, artifacts/m1/M1_ACCEPTANCE.json
+- python3 TOML parse: dependencies/manifest.toml
+- cmake --list-presets=all
+- embedded Python block syntax compilation
+PASS JSON CMakePresets.json
+PASS JSON dependencies/lock.json
+PASS JSON artifacts/m1/M1_ACCEPTANCE.json
+PASS TOML dependencies/manifest.toml
+PASS embedded Python syntax: 8 block(s)
+PASS required file planning/adr/ADR-020-m1-vertical-slice.md
+PASS required file docs/adr/ADR-026-m1-acceptance-reconciliation.md
+PASS required file artifacts/m1/M1_VERIFICATION_REPORT.md
+PASS required file docs/ARCH_LINUX_M1.md
+Available configure presets:
+
+  "gcc-debug"
+  "gcc-release"
+  "clang-debug"
+  "clang-release"
+  "arch-gcc-debug-graphics"     - Arch Linux GCC Debug Graphics
+  "arch-gcc-release-graphics"   - Arch Linux GCC Release Graphics
+  "arch-clang-debug-graphics"   - Arch Linux CLANG Debug Graphics
+  "arch-clang-release-graphics" - Arch Linux CLANG Release Graphics
+
+Available build presets:
+
+  "gcc-debug"
+  "gcc-release"
+  "clang-debug"
+  "clang-release"
+  "arch-gcc-debug-graphics"
+  "arch-gcc-release-graphics"
+  "arch-clang-debug-graphics"
+  "arch-clang-release-graphics"
+
+Available test presets:
+
+  "gcc-debug"
+  "clang-debug"
+PASS bash syntax scripts/archlinux_m1_verify.sh

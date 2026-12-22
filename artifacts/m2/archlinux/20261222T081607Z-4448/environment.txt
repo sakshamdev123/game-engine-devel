@@ -1,0 +1,23 @@
+Run ID: 20261222T081607Z-4448
+Date UTC: 2026-12-22T08:16:07+00:00
+Operating system: Debian GNU/Linux 13 (trixie) debian
+Kernel: Linux 6.18.64 x86_64 GNU/Linux
+Architecture: x86_64
+GCC: gcc (Debian 14.2.0-19) 14.2.0
+G++: g++ (Debian 14.2.0-19) 14.2.0
+Clang: clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+Clang++: clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+CMake: cmake version 3.31.6
+Ninja: 1.12.1
+SDL3 pkg-config: Package sdl3 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `sdl3.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'sdl3', required by 'virtual:world', not found
+Vulkan pkg-config: Package vulkan was not found in the pkg-config search path.
+Perhaps you should add the directory containing `vulkan.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'vulkan', required by 'virtual:world', not found
+Vulkan header: absent
+Shader compiler: unavailable
+DRM devices: unavailable
+Graphics scope: not built by Increment 1; this workflow validates portable CPU-only contracts.

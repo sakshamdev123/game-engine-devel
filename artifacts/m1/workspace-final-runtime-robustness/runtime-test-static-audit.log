@@ -1,0 +1,16 @@
+PASS: no fixed 800x600 assumption
+PASS: bounded resize deadline
+PASS: actual logical and pixel size reads
+PASS: stable changed extents before resize recreation
+PASS: swapchain generation checked after resize
+PASS: minimize explicit flag / stable zero drawable
+PASS: restore requires stable positive drawable
+PASS: unexercised WM operations return skip code 77
+PASS: core and WM CTests separated
+PASS: both runtime CTests have 150 second timeout
+PASS: WM skip code is only in separate WM properties
+PASS: Arch script has outer timeout and preserves logs
+PASS: Arch script recognizes CTest timeout and skip
+PASS: Arch script continues after runtime failure
+ALL 14 STATIC ASSERTIONS PASSED; no graphics compilation/runtime was performed by this audit.
+STATIC_AUDIT_EXIT=0

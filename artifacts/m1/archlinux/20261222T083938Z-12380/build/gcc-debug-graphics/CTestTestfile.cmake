@@ -1,0 +1,22 @@
+# CMake generated Testfile for 
+# Source directory: /home/peel/Music/MEngine
+# Build directory: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/gcc-debug-graphics
+# 
+# This file includes the relevant testing commands required for 
+# testing this directory and lists subdirectories to be tested as well.
+add_test("mengine.core-input-lifecycle" "/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/gcc-debug-graphics/mengine_tests")
+set_tests_properties("mengine.core-input-lifecycle" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/gcc-debug-graphics/mengine_tests" _BACKTRACE_TRIPLES "/home/peel/Music/MEngine/CMakeLists.txt;151;add_test;/home/peel/Music/MEngine/CMakeLists.txt;0;")
+add_test("mengine.gpu-selection-policy" "/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/gcc-debug-graphics/mengine_gpu_selection_tests")
+set_tests_properties("mengine.gpu-selection-policy" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/gcc-debug-graphics/mengine_gpu_selection_tests" _BACKTRACE_TRIPLES "/home/peel/Music/MEngine/CMakeLists.txt;156;add_test;/home/peel/Music/MEngine/CMakeLists.txt;0;")
+add_test("mengine.rhi-portable-contracts" "/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/gcc-debug-graphics/mengine_rhi_contract_tests")
+set_tests_properties("mengine.rhi-portable-contracts" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/gcc-debug-graphics/mengine_rhi_contract_tests" _BACKTRACE_TRIPLES "/home/peel/Music/MEngine/CMakeLists.txt;166;add_test;/home/peel/Music/MEngine/CMakeLists.txt;0;")
+add_test("mengine.rhi-public-header-native-boundary" "/usr/bin/cmake" "-DMENGINE_PUBLIC_INCLUDE_DIR=/home/peel/Music/MEngine/include" "-P" "/home/peel/Music/MEngine/tests/rhi_cpu/check_public_header_boundary.cmake")
+set_tests_properties("mengine.rhi-public-header-native-boundary" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "" _BACKTRACE_TRIPLES "/home/peel/Music/MEngine/CMakeLists.txt;167;add_test;/home/peel/Music/MEngine/CMakeLists.txt;0;")
+add_test("mengine.c-abi-static" "/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/gcc-debug-graphics/mengine_c_api_tests")
+set_tests_properties("mengine.c-abi-static" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/gcc-debug-graphics/mengine_c_api_tests" _BACKTRACE_TRIPLES "/home/peel/Music/MEngine/CMakeLists.txt;197;add_test;/home/peel/Music/MEngine/CMakeLists.txt;0;")
+add_test("mengine.c-abi-shared" "/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/gcc-debug-graphics/mengine_c_api_shared_tests")
+set_tests_properties("mengine.c-abi-shared" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/gcc-debug-graphics/mengine_c_api_shared_tests" _BACKTRACE_TRIPLES "/home/peel/Music/MEngine/CMakeLists.txt;203;add_test;/home/peel/Music/MEngine/CMakeLists.txt;0;")
+add_test("mengine.graphics-runtime-core" "/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/gcc-debug-graphics/mengine_graphics_runtime_tests")
+set_tests_properties("mengine.graphics-runtime-core" PROPERTIES  LABELS "requires-sdl3;requires-vulkan-surface;software-or-hardware" TIMEOUT "150" _CMAKE_TEST_BUILD_DEPENDS "/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/gcc-debug-graphics/mengine_graphics_runtime_tests" _BACKTRACE_TRIPLES "/home/peel/Music/MEngine/CMakeLists.txt;215;add_test;/home/peel/Music/MEngine/CMakeLists.txt;0;")
+add_test("mengine.graphics-window-manager" "/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/gcc-debug-graphics/mengine_graphics_runtime_tests" "--window-manager")
+set_tests_properties("mengine.graphics-window-manager" PROPERTIES  LABELS "requires-sdl3;requires-vulkan-surface;software-or-hardware" SKIP_RETURN_CODE "77" TIMEOUT "150" _CMAKE_TEST_BUILD_DEPENDS "/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/gcc-debug-graphics/mengine_graphics_runtime_tests" _BACKTRACE_TRIPLES "/home/peel/Music/MEngine/CMakeLists.txt;216;add_test;/home/peel/Music/MEngine/CMakeLists.txt;0;")

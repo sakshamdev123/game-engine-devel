@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "review": "M2 Phase 0.1 architecture conformance audit",
+  "result": "CONFORMS_AFTER_PLANNING_CLARIFICATIONS",
+  "m2_implementation_started": false,
+  "source_changes_authorized": false,
+  "approval_required": true,
+  "git": {
+    "branch": "master",
+    "m1_baseline_commit": "707b95291fe1340bac8e4ec29f560ce520f46d46",
+    "m1_tag": "mengine-m1-accepted",
+    "m1_annotated_tag_object": "80fd92add9a965e92a056cea89d72fbea1885925",
+    "m1_tagged_commit": "707b95291fe1340bac8e4ec29f560ce520f46d46",
+    "m2_pre_audit_commit": "6539dd491f74ec28e3f72c609d0e09275cec47d9",
+    "review_commit": "Resolve with git rev-parse HEAD in this archive",
+    "remote_configured": false,
+    "remote_consistency": "NOT_CHECKABLE_NO_REMOTE_CONFIGURED",
+    "m1_tag_moved": false
+  },
+  "phase_0_1": {
+    "source_commit": "707b95291fe1340bac8e4ec29f560ce520f46d46",
+    "expected_files": 53,
+    "verified_files": 53,
+    "sha256_manifest": "artifacts/m2/phase0_1-sha256-manifest.txt",
+    "result": "PASS_ALL_53_PATHS_AND_HASHES_MATCH",
+    "original_documents_modified": false
+  },
+  "m1": {
+    "status": "ACCEPTED_INTEL_LINUX_VULKAN_VERTICAL_SLICE",
+    "accepted_archive_sha256": "be5927b242223422a99b90912afe9d53f4245fe8af5ec9572fe7da6c1ae3ef4e",
+    "implementation_source_modified_by_review": false,
+    "acceptance_evidence_modified_by_review": false,
+    "outstanding_qualifications": [
+      "Wayland programmatic minimize/restore",
+      "AMD physical GPU verification",
+      "NVIDIA physical GPU verification",
+      "dependency lock and license qualification"
+    ]
+  },
+  "m2": {
+    "status": "PROPOSED_PLANNING_ONLY_CONFORMANCE_AUDITED",
+    "implementation_increments": 13,
+    "reviewed_proposed_adrs": ["ADR-027", "ADR-028", "ADR-029", "ADR-030"],
+    "conflicts_with_phase_0_1": 0,
+    "clarifications_recorded": [
+      "portable execution and presentation semantics",
+      "independent backend identities and typed capability extensions",
+      "Vulkan 1.1 execution and synchronization profile",
+      "GPU resource lifetime and presentation ownership",
+      "versioned render graph and RAW/WAR/WAW rules",
+      "host-native shader tool and reproducibility",
+      "runtime GPU capability report",
+      "2D sprite and glyph-atlas baseline",
+      "minimal forward 3D baseline",
+      "backend conformance preparation",
+      "deterministic benchmarks and actual Vulkan frame capture",
+      "M3 through M11 milestone boundaries"
+    ],
+    "source_implementation_started": false,
+    "source_stubs_added": false,
+    "cmake_targets_added": false
+  },
+  "dependencies": {
+    "lock_state": "NOT_FROZEN",
+    "new_mandatory_dependencies_proposed": false,
+    "immutable_revisions_digests_and_licenses_fabricated": false
+  },
+  "verification_scope": {
+    "performed": [
+      "git history/tag/remote inspection",
+      "Phase 0.1 SHA-256 manifest verification",
+      "accepted M1 archive SHA-256 and ZIP integrity verification",
+      "planning-document and ADR review",
+      "planning-only content and cross-reference checks"
+    ],
+    "not_performed": [
+      "M2 source implementation",
+      "M1 rebuild or runtime tests",
+      "M2 compilation or build tests",
+      "graphics/runtime/hardware tests"
+    ]
+  },
+  "human_report": "docs/m2/CONFORMANCE_AUDIT.md"
+}

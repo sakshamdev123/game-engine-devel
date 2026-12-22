@@ -1,0 +1,28 @@
+Internal ctest changing into directory: /tmp/mengine-ctest-control-harness-2838/build
+UpdateCTestConfiguration  from :/tmp/mengine-ctest-control-harness-2838/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/mengine-ctest-control-harness-2838/build/DartConfiguration.tcl
+Test project /tmp/mengine-ctest-control-harness-2838/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: capability_limited
+
+1: Test command: /usr/bin/bash "-c" "echo MENGINE_WM_SUBTEST resize-window-size CAPABILITY_LIMITED: compositor-denied; exit 77"
+1: Working Directory: /tmp/mengine-ctest-control-harness-2838/build
+1: Test timeout computed to be: 5
+1: MENGINE_WM_SUBTEST resize-window-size CAPABILITY_LIMITED: compositor-denied
+1/1 Test #1: capability_limited ...............***Skipped   0.00 sec
+
+The following tests passed:
+	capability_limited
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec
+
+The following tests did not run:
+	  1 - capability_limited (Skipped)

@@ -1,0 +1,16 @@
+UTC: 2026-12-21T14:54:17Z
+Linux 8e01488d12b6 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
+gcc (Debian 14.2.0-19) 14.2.0
+g++ (Debian 14.2.0-19) 14.2.0
+clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+cmake version 3.31.6
+1.12.1
+SDL3 pkg-config: Package sdl3 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `sdl3.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'sdl3', required by 'virtual:world', not found
+Vulkan headers: absent
+Vulkan loader: 	libvulkan.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libvulkan.so.1
+absent
+/dev/dri: ls: cannot access '/dev/dri': No such file or directory

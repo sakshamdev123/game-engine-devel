@@ -1,0 +1,82 @@
+{
+  "host": {
+    "os": "Debian GNU/Linux 13",
+    "architecture": "x86_64",
+    "gcc": "14.2.0",
+    "clang": "17.0.0",
+    "cmake": "3.31.6",
+    "ninja": "1.12.1"
+  },
+  "debian_core_matrix": {
+    "gcc_debug": {
+      "build_static_shared": "PASS",
+      "ctest_passed": 4,
+      "ctest_total": 4,
+      "install": "PASS"
+    },
+    "gcc_release": {
+      "build_static_shared": "PASS",
+      "ctest_passed": 4,
+      "ctest_total": 4,
+      "install": "PASS"
+    },
+    "clang_debug": {
+      "build_static_shared": "PASS",
+      "ctest_passed": 4,
+      "ctest_total": 4,
+      "install": "PASS"
+    },
+    "clang_release": {
+      "build_static_shared": "PASS",
+      "ctest_passed": 4,
+      "ctest_total": 4,
+      "install": "PASS"
+    },
+    "total_ctest_passed": 16,
+    "total_ctest": 16
+  },
+  "independent_consumers": {
+    "gcc_static": "PASS",
+    "gcc_shared": "PASS",
+    "clang_static": "PASS",
+    "clang_shared": "PASS"
+  },
+  "generic_ctest_timeout_skip_harness": {
+    "skip_return_code_77": "PASS (CTest reports Skipped)",
+    "per_test_timeout": "PASS (exit 8; timeout recorded)",
+    "outer_timeout": "PASS (exit 124; partial output retained)",
+    "is_mengine_graphics_test": false
+  },
+  "static_checks": {
+    "arch_script_bash_syntax": "PASS",
+    "embedded_python_blocks": "PASS",
+    "cmake_presets_parse": "PASS",
+    "dependency_json_toml_parse": "PASS"
+  },
+  "graphics_enabled_configure": {
+    "status": "BLOCKED",
+    "exit_code": 1,
+    "reason": "SDL3 CMake development package missing; no graphics translation unit compiled"
+  },
+  "arch_script_on_debian": {
+    "status": "BLOCKED_NON_ARCH_HOST",
+    "exit_code": 2,
+    "arch_build_attempted": false
+  },
+  "acceptance": "M1 NOT ACCEPTED",
+  "intel_gpu_triangle_presentation": "PENDING USER EXECUTION",
+  "amd_nvidia_hardware": "UNVERIFIED",
+  "runtime_test_source_review": {
+    "core_and_window_manager_split": "SOURCE IMPLEMENTED; STATICALLY REVIEWED",
+    "resize_wait": "5-second bounded event-pump polling of actual logical and drawable-pixel sizes; changed size must be stable across multiple polls",
+    "swapchain_recreation": "attempted only after observed positive drawable change; requires generation increment after presented frame",
+    "minimize": "requires observed SDL minimized flag or stable zero drawable across multiple polls",
+    "restore": "requires stable non-minimized positive drawable across multiple polls and swapchain-generation increment",
+    "compositor_limited": "CAPABILITY_LIMITED/PENDING markers; CTest return 77 causes window-manager test to be Skipped",
+    "ctest_timeout_seconds": 150,
+    "outer_timeout_seconds": 180,
+    "graphics_test_compiled_or_run_on_debian": false
+  },
+  "latest_arch_guard_run": "20261221T150800Z-3452",
+  "latest_final_static_assertions": "14/14 PASS; source review only, not graphics compilation"
+}

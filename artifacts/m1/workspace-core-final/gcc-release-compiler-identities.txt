@@ -1,0 +1,4 @@
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+CMAKE_CXX_COMPILER:STRING=/usr/bin/g++
+CMAKE_C_COMPILER:STRING=/usr/bin/gcc

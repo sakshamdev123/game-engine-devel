@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="1"
+	failures="0"
+	disabled="0"
+	skipped="1"
+	hostname=""
+	time="5"
+	timestamp="2026-12-22T14:10:21"
+	>
+	<testcase name="mengine.graphics-window-manager" classname="mengine.graphics-window-manager" time="5.22235" status="notrun">
+		<skipped message="SKIP_RETURN_CODE=77"/>
+		<properties>
+			<property name="cmake_labels" value="requires-sdl3;requires-vulkan-surface;software-or-hardware"/>
+		</properties>
+		<system-out>[INFO] [vulkan.loader] Vulkan loader API 1.4.370 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:201)
+[INFO] [vulkan.validation] Khronos validation layer spec=1.4.370, implementation=1 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:243)
+[INFO] [vulkan.gpu] Intel(R) UHD Graphics (TGL GT2): compatible [selected] (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:492)
+[INFO] [vulkan.gpu] GPU decision: preferred integrated GPU by configuration; UUID=8680789a010000000002000000000000; graphics queue=0; present queue=0 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:496)
+[INFO] [vulkan.swapchain] Created swapchain format=50, colorSpace=0, presentMode=MAILBOX, extent=638x364, images=4 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1131)
+[INFO] [vulkan] Swapchain and Vulkan 1.1 render-pass resources created; generation=1 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1146)
+MENGINE_WM_SUBTEST resize-window-size PASS: observed logical window size 631x357 (requested 798x484); resize event=yes; compositor/window manager adjusted the requested size; SDL accepted the size request
+[INFO] [vulkan.swapchain] Created swapchain format=50, colorSpace=0, presentMode=MAILBOX, extent=631x357, images=4 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1131)
+[INFO] [vulkan] Swapchain and Vulkan 1.1 render-pass resources created; generation=2 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1146)
+MENGINE_WM_SUBTEST resize-drawable-size PASS: observed drawable size 631x357; swapchain generation 1 -&gt; 2
+MENGINE_WM_SUBTEST swapchain-recreation PASS: observed drawable size 631x357; swapchain generation 1 -&gt; 2
+MENGINE_WM_SUBTEST minimize CAPABILITY_LIMITED: no minimized flag or zero drawable was observed within 5 seconds; request SDL accepted the request but no minimized state was observed
+MENGINE_WM_SUBTEST restore PENDING: restore transition cannot be exercised because the window never entered an observed minimized state
+SDL3/Vulkan window-manager-dependent subtests completed; validation warnings=0, errors=0
+MENGINE_WM_RESULT CAPABILITY_LIMITED: one or more compositor-dependent operations were not exercised; inspect the per-operation statuses above
+</system-out>
+	</testcase>
+</testsuite>

@@ -1,0 +1,14 @@
+Internal ctest changing into directory: /tmp/mengine-m1-runtime-fix-clang-debug
+Test project /tmp/mengine-m1-runtime-fix-clang-debug
+    Start 1: mengine.core-input-lifecycle
+1/4 Test #1: mengine.core-input-lifecycle .....   Passed    0.00 sec
+    Start 2: mengine.gpu-selection-policy
+2/4 Test #2: mengine.gpu-selection-policy .....   Passed    0.00 sec
+    Start 3: mengine.c-abi-static
+3/4 Test #3: mengine.c-abi-static .............   Passed    0.00 sec
+    Start 4: mengine.c-abi-shared
+4/4 Test #4: mengine.c-abi-shared .............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   0.02 sec

@@ -1,0 +1,26 @@
+PASS	host	Arch Linux x86_64 detected
+PASS	tools	CMake, Ninja, GCC/G++, Clang/Clang++ and CTest found
+PASS	gcc-debug-configure	Fresh core-only CMake configuration; compiler identity in CMakeCache.txt
+PASS	gcc-debug-build	Static/shared SDK and RHI header/test targets compiled
+PASS	gcc-debug-ctest	CPU/C ABI/GPU-policy/RHI contract tests passed
+PASS	gcc-debug-install	Static/shared SDK installed to clean prefix
+PASS	gcc-debug-consumer-static	Independent installed SDK consumer built and ran
+PASS	gcc-debug-consumer-shared	Independent installed SDK consumer built and ran
+PASS	gcc-release-configure	Fresh core-only CMake configuration; compiler identity in CMakeCache.txt
+PASS	gcc-release-build	Static/shared SDK and RHI header/test targets compiled
+PASS	gcc-release-ctest	CPU/C ABI/GPU-policy/RHI contract tests passed
+PASS	gcc-release-install	Static/shared SDK installed to clean prefix
+PASS	gcc-release-consumer-static	Independent installed SDK consumer built and ran
+PASS	gcc-release-consumer-shared	Independent installed SDK consumer built and ran
+PASS	clang-debug-configure	Fresh core-only CMake configuration; compiler identity in CMakeCache.txt
+PASS	clang-debug-build	Static/shared SDK and RHI header/test targets compiled
+PASS	clang-debug-ctest	CPU/C ABI/GPU-policy/RHI contract tests passed
+PASS	clang-debug-install	Static/shared SDK installed to clean prefix
+PASS	clang-debug-consumer-static	Independent installed SDK consumer built and ran
+PASS	clang-debug-consumer-shared	Independent installed SDK consumer built and ran
+PASS	clang-release-configure	Fresh core-only CMake configuration; compiler identity in CMakeCache.txt
+PASS	clang-release-build	Static/shared SDK and RHI header/test targets compiled
+PASS	clang-release-ctest	CPU/C ABI/GPU-policy/RHI contract tests passed
+PASS	clang-release-install	Static/shared SDK installed to clean prefix
+PASS	clang-release-consumer-static	Independent installed SDK consumer built and ran
+PASS	clang-release-consumer-shared	Independent installed SDK consumer built and ran

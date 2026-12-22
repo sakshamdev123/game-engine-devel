@@ -1,0 +1,1 @@
+No sudo, package install/remove/upgrade, service, module, initramfs or bootloader mutation commands found in executable command position.

@@ -1,0 +1,10 @@
+compiler=gcc
+CC=/usr/bin/gcc
+CXX=/usr/bin/g++
+CMAKE_C_COMPILER:STRING=/usr/bin/gcc
+CMAKE_CXX_COMPILER:STRING=/usr/bin/g++
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+[1/17] /usr/bin/g++ -DMENGINE_C_BUILD=1 -DMENGINE_C_SHARED=1 -DMENGINE_SHARED_BUILD=1 -Dmengine_shared_EXPORTS -I/mnt/data/MEngine-M1/include -I/mnt/data/MEngine-M1/src -O3 -DNDEBUG -std=c++20 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/mengine_shared.dir/src/core/engine.cpp.o -MF CMakeFiles/mengine_shared.dir/src/core/engine.cpp.o.d -o CMakeFiles/mengine_shared.dir/src/core/engine.cpp.o -c /mnt/data/MEngine-M1/src/core/engine.cpp
+[2/17] /usr/bin/g++ -DMENGINE_C_BUILD=1 -DMENGINE_C_SHARED=1 -DMENGINE_SHARED_BUILD=1 -Dmengine_shared_EXPORTS -I/mnt/data/MEngine-M1/include -I/mnt/data/MEngine-M1/src -O3 -DNDEBUG -std=c++20 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/mengine_shared.dir/src/core/log.cpp.o -MF CMakeFiles/mengine_shared.dir/src/core/log.cpp.o.d -o CMakeFiles/mengine_shared.dir/src/core/log.cpp.o -c /mnt/data/MEngine-M1/src/core/log.cpp
+[3/17] /usr/bin/g++ -DMENGINE_C_BUILD=1 -DMENGINE_C_SHARED=1 -DMENGINE_SHARED_BUILD=1 -Dmengine_shared_EXPORTS -I/mnt/data/MEngine-M1/include -I/mnt/data/MEngine-M1/src -O3 -DNDEBUG -std=c++20 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/mengine_shared.dir/src/core/c_api.cpp.o -MF CMakeFiles/mengine_shared.dir/src/core/c_api.cpp.o.d -o CMakeFiles/mengine_shared.dir/src/core/c_api.cpp.o -c /mnt/data/MEngine-M1/src/core/c_api.cpp

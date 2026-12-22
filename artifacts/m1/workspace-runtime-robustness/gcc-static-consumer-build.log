@@ -1,0 +1,6 @@
+Change Dir: '/tmp/mengine-m1-runtime-fix-consumer-gcc-static'
+
+Run Build Command(s): /usr/bin/ninja -v
+[1/2] /usr/bin/g++  -isystem /mnt/data/work-resume/MEngine-M1/artifacts/m1/workspace-runtime-robustness/stage-gcc-debug/include -std=gnu++20 -MD -MT CMakeFiles/consumer.dir/main.cpp.o -MF CMakeFiles/consumer.dir/main.cpp.o.d -o CMakeFiles/consumer.dir/main.cpp.o -c /mnt/data/work-resume/MEngine-M1/examples/consumer-static/main.cpp
+[2/2] : && /usr/bin/g++  -Wl,--dependency-file=CMakeFiles/consumer.dir/link.d CMakeFiles/consumer.dir/main.cpp.o -o consumer  /mnt/data/work-resume/MEngine-M1/artifacts/m1/workspace-runtime-robustness/stage-gcc-debug/lib/libmengine_static.a && :
+

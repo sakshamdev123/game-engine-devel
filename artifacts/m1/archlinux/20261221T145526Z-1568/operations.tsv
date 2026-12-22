@@ -1,0 +1,4 @@
+operation	classification	status	reason	evidence
+host environment captured	Dependency checked	PASS	environment facts recorded, not inferred from user-supplied package list	artifacts/m1/archlinux/20261221T145526Z-1568/environment.txt
+Arch Linux host check	Dependency checked	BLOCKED	actual execution host reports ID=debian; this script must be run on the user's Arch Linux system for the requested graphics matrix	artifacts/m1/archlinux/20261221T145526Z-1568/environment.txt
+all Arch graphics builds and runtime tests	Pending	SKIPPED	not executed because the host is not Arch Linux	

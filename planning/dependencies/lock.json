@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "project": "MEngine",
+  "phase": "0.1-planning",
+  "lock_state": "NOT_FROZEN",
+  "release_builds_allowed": false,
+  "reason": "No dependency revision has been build-qualified in an implementation build yet. Do not invent tested pins during planning.",
+  "entries": [],
+  "required_entry_fields": [
+    "name",
+    "upstream_url",
+    "release_tag_or_commit",
+    "commit_sha",
+    "archive_sha256",
+    "license_spdx",
+    "license_text_sha256",
+    "host_target_role",
+    "supported_platforms",
+    "build_options",
+    "patches_sha256",
+    "qualification_builds",
+    "qualification_test_report"
+  ],
+  "freeze_gate": "Before M1 source integration, resolve every required candidate to an immutable revision and digest, review license/redistribution terms, and pass the required GCC and Clang Linux qualification builds. Optional dependencies remain opt-in and may be absent from the lock when disabled."
+}

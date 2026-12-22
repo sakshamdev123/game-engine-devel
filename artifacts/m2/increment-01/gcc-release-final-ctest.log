@@ -1,0 +1,18 @@
+Internal ctest changing into directory: /mnt/data/m2-work/final-gcc-release
+Test project /mnt/data/m2-work/final-gcc-release
+    Start 1: mengine.core-input-lifecycle
+1/6 Test #1: mengine.core-input-lifecycle ................   Passed    0.00 sec
+    Start 2: mengine.gpu-selection-policy
+2/6 Test #2: mengine.gpu-selection-policy ................   Passed    0.00 sec
+    Start 3: mengine.rhi-portable-contracts
+3/6 Test #3: mengine.rhi-portable-contracts ..............   Passed    0.00 sec
+    Start 4: mengine.rhi-public-header-native-boundary
+4/6 Test #4: mengine.rhi-public-header-native-boundary ...   Passed    0.01 sec
+    Start 5: mengine.c-abi-static
+5/6 Test #5: mengine.c-abi-static ........................   Passed    0.00 sec
+    Start 6: mengine.c-abi-shared
+6/6 Test #6: mengine.c-abi-shared ........................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   0.02 sec

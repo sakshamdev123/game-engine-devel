@@ -1,0 +1,51 @@
+M2 INCREMENT 1 — FINAL DEBIAN CORE-ONLY BUILD MATRIX
+==================================================
+Environment: Debian GNU/Linux 13 (trixie), x86_64
+CMake: 3.31.6
+Ninja: 1.12.1
+GCC: GNU 14.2.0; C=/usr/bin/gcc; CXX=/usr/bin/g++
+Clang: Clang 17.0.0; C=/usr/local/swift/usr/bin/clang; CXX=/usr/local/swift/usr/bin/clang++
+Graphics: OFF (SDL3 and Vulkan development headers/packages unavailable in this workspace)
+Tests: ON; static and shared SDK variants ON
+
+Each configuration below was configured in its own fresh build directory with explicit C and C++ compiler paths. Every final CTest run executed six tests and passed all six.
+
+GCC Debug:
+  Build directory: /mnt/data/m2-work/final-gcc-debug
+  Configure log: gcc-debug-final-configure.log
+  Verbose build log: gcc-debug-final-build-verbose.log
+  CTest log/XML: gcc-debug-final-ctest.log / gcc-debug-final-ctest.xml
+  Result: BUILD PASS; CTEST 6/6 PASS; static + shared products built.
+
+GCC Release:
+  Build directory: /mnt/data/m2-work/final-gcc-release
+  Configure log: gcc-release-final-configure.log
+  Verbose build log: gcc-release-final-build-verbose.log
+  CTest log/XML: gcc-release-final-ctest.log / gcc-release-final-ctest.xml
+  Result: BUILD PASS; CTEST 6/6 PASS; static + shared products built.
+
+Clang Debug:
+  Build directory: /mnt/data/m2-work/final-clang-debug
+  Configure log: clang-debug-final-configure.log
+  Verbose build log: clang-debug-final-build-verbose.log
+  CTest log/XML: clang-debug-final-ctest.log / clang-debug-final-ctest.xml
+  Result: BUILD PASS; CTEST 6/6 PASS; static + shared products built.
+
+Clang Release:
+  Build directory: /mnt/data/m2-work/final-clang-release
+  Configure log: clang-release-final-configure.log
+  Initial verbose build was interrupted by the execution wrapper timeout; that partial log is retained as clang-release-final-build-verbose.log.
+  Resumed build log: clang-release-final-build-resume.log
+  Final CTest log/XML: clang-release-final-ctest.log / clang-release-final-ctest.xml
+  Result: resumed BUILD PASS; CTEST 6/6 PASS; static + shared products built.
+
+Totals: 4/4 configurations configured; 4/4 final builds completed; 24/24 CTest executions passed. All 11 public RHI headers compiled independently under both compilers in each configuration. The final logs report no compiler warnings for the added RHI headers/tests.
+
+Independent installed-SDK consumers:
+  GCC static: configure/build/run PASS
+  GCC shared: configure/build/run PASS
+  Clang static: configure/build/run PASS
+  Clang shared: configure/build/run PASS
+  See gcc-final-consumer-* and clang-final-consumer-* logs, plus gcc-final-install.log, clang-final-install.log and installed SDK manifests.
+
+Important scope: this is CPU/core-only Debian verification. It does not compile SDL3/Vulkan translation units, compile shaders, create Vulkan objects, or test a GPU. The Arch script was syntax-checked and its Debian host guard was exercised; no Arch build is claimed.

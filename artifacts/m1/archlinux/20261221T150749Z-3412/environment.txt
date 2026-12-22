@@ -1,0 +1,24 @@
+MEngine M1 Arch Linux verification
+Run ID: 20261221T150749Z-3412
+UTC: 2026-12-21T15:07:49Z
+Root: /mnt/data/work-resume/MEngine-M1
+Kernel: Linux 8e01488d12b6 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
+OS:
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.3
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+Architecture: x86_64
+User: uid=0(root) gid=0(root) groups=0(root)
+Session: unset
+WAYLAND_DISPLAY: unset
+DISPLAY: :0
+VK_ICD_FILENAMES: unset
+VK_LAYER_PATH: unset
+MENGINE_GRAPHICS_TEST_OUTER_TIMEOUT_SECONDS: 180

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "milestone": "M1",
+  "status": "ACCEPTED",
+  "acceptance_label": "M1 ACCEPTED — INTEL LINUX VULKAN VERTICAL SLICE",
+  "source_version": "0.1.0",
+  "accepted_archive": {
+    "filename": "MEngine-M1-ArchLinux.zip",
+    "sha256": "be5927b242223422a99b90912afe9d53f4245fe8af5ec9572fe7da6c1ae3ef4e",
+    "workspace_verification": "MATCHED_REPORTED_SHA256"
+  },
+  "git_baseline": {
+    "repository_created_from_archive_snapshot": true,
+    "prior_git_history_in_archive": false,
+    "commit": "707b95291fe1340bac8e4ec29f560ce520f46d46",
+    "annotated_tag": "mengine-m1-accepted",
+    "tag_object": "80fd92add9a965e92a056cea89d72fbea1885925",
+    "tagged_commit": "707b95291fe1340bac8e4ec29f560ce520f46d46",
+    "history_note": "This is a single imported source snapshot; no earlier Git history was available or reconstructed."
+  },
+  "acceptance_documents": [
+    "planning/adr/ADR-020-m1-vertical-slice.md",
+    "docs/adr/ADR-026-m1-acceptance-reconciliation.md",
+    "artifacts/m1/M1_VERIFICATION_REPORT.md",
+    "artifacts/m1/M1_ACCEPTANCE.json",
+    "FEATURE_STATUS.md"
+  ],
+  "arch_hardware": {
+    "evidence_run_id": "20261221T152430Z-74179",
+    "provenance": "USER_SUPPLIED_RESULTS; original raw run directory was not present in the workspace archive",
+    "compiler_matrix": [
+      "GCC 16.2.1 Debug graphics",
+      "GCC 16.2.1 Release graphics",
+      "Clang 23.1.7 Debug graphics",
+      "Clang 23.1.7 Release graphics"
+    ],
+    "cpu_c_abi_gpu_selection_tests": "16/16 PASS",
+    "independent_static_shared_consumers": "4/4 PASS",
+    "graphics_core_runtime_tests": "4/4 PASS",
+    "shader_compilation": "PASS",
+    "spirv_vulkan_1_1_validation": "PASS",
+    "automated_validation_warnings": 0,
+    "automated_validation_errors": 0,
+    "intel_gpu": {
+      "name": "Intel Tiger Lake-LP GT2 UHD Graphics G4",
+      "vendor_id": "0x8086",
+      "device_id": "0x9a78",
+      "uuid": "8680789a010000000002000000000000",
+      "driver": "Intel Mesa Vulkan 26.3.1",
+      "kernel_driver": "i915",
+      "physical_device_api": "1.4.363",
+      "loader_api": "1.4.370",
+      "validation_layer": "1.4.370",
+      "graphics_queue_family": 0,
+      "presentation_queue_family": 0
+    },
+    "manual_triangle_presentation": "VERIFIED_BY_USER",
+    "manual_resize_and_swapchain_generations": "VERIFIED_BY_USER; GENERATIONS 1 THROUGH 11",
+    "engine_shutdown": "VERIFIED_BY_USER"
+  },
+  "debian_development_evidence": {
+    "host": "Debian GNU/Linux 13 x86-64",
+    "gcc": "14.2.0",
+    "clang": "17.0.0",
+    "scope": "CORE_ONLY; no SDL3/Vulkan renderer compilation and no physical GPU testing",
+    "core_debug_release_static_shared": "PASS",
+    "cpu_c_abi_policy_tests": "16/16 PASS",
+    "independent_static_shared_consumers": "4/4 PASS"
+  },
+  "separate_qualifications": {
+    "wayland_programmatic_minimize": "CAPABILITY_LIMITED",
+    "wayland_programmatic_restore": "PENDING",
+    "amd_physical_gpu": "UNVERIFIED",
+    "nvidia_physical_gpu": "UNVERIFIED",
+    "dependency_lock": "NOT_FROZEN",
+    "screenshot": "NOT_SUPPLIED",
+    "raw_arch_run_directory": "NOT_PRESENT_IN_IMPORTED_ARCHIVE; USER-SUPPLIED SUMMARIES RETAINED"
+  },
+  "m2_authorization": "NOT_AUTHORIZED; PLANNING DOCUMENTS ONLY UNTIL EXPLICIT USER APPROVAL"
+}

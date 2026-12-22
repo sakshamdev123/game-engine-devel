@@ -1,0 +1,4 @@
+skip_ctest_exit=0
+internal_timeout_ctest_exit=8
+outer_timeout_exit=124
+CONTROL_HARNESS=PASS

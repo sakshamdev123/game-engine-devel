@@ -1,0 +1,7 @@
+CMAKE_CONFIGURE_LOG=clang-debug-configure.log
+CMAKE_CXX_COMPILER:STRING=/usr/local/swift/usr/bin/clang++
+CMAKE_C_COMPILER:STRING=/usr/local/swift/usr/bin/clang
+-- The C compiler identification is Clang 17.0.0
+-- The CXX compiler identification is Clang 17.0.0
+/usr/local/swift/usr/bin/clang 
+/usr/local/swift/usr/bin/clang++ 

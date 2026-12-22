@@ -1,0 +1,28 @@
+Internal ctest changing into directory: /tmp/mengine-ctest-control-harness-2838/build
+UpdateCTestConfiguration  from :/tmp/mengine-ctest-control-harness-2838/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/mengine-ctest-control-harness-2838/build/DartConfiguration.tcl
+Test project /tmp/mengine-ctest-control-harness-2838/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 2
+    Start 2: timed_out
+
+2: Test command: /usr/bin/bash "-c" "echo timeout-harness-started; sleep 3"
+2: Working Directory: /tmp/mengine-ctest-control-harness-2838/build
+2: Test timeout computed to be: 1
+2: timeout-harness-started
+1/1 Test #2: timed_out ........................***Timeout   1.00 sec
+timeout-harness-started
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   1.01 sec
+
+The following tests FAILED:
+	  2 - timed_out (Timeout)
+Errors while running CTest

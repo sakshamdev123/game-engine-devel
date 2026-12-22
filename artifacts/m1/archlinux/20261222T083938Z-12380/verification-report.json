@@ -1,0 +1,954 @@
+{
+  "milestone": "M1",
+  "recorded_baseline_decision": "ACCEPTED \u2014 INTEL LINUX VULKAN VERTICAL SLICE (ADR-026)",
+  "run_id": "20261222T083938Z-12380",
+  "this_run_is_supplemental": true,
+  "host": "Arch Linux x86_64",
+  "summary": {
+    "PASS": 116,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "PENDING": 7,
+    "SKIPPED": 5,
+    "CAPABILITY_LIMITED": 4,
+    "TIMEOUT": 0
+  },
+  "operations": [
+    {
+      "operation": "host environment captured",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "environment facts recorded, not inferred from user-supplied package list",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/environment.txt"
+    },
+    {
+      "operation": "Arch Linux x86_64 host check",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "Arch Linux x86_64 detected",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/environment.txt"
+    },
+    {
+      "operation": "tool-gcc-version",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/tool-gcc-version.log"
+    },
+    {
+      "operation": "tool-gpp-version",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/tool-gpp-version.log"
+    },
+    {
+      "operation": "tool-clang-version",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/tool-clang-version.log"
+    },
+    {
+      "operation": "tool-clangpp-version",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/tool-clangpp-version.log"
+    },
+    {
+      "operation": "tool-llvm-config-version",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/tool-llvm-config-version.log"
+    },
+    {
+      "operation": "tool-ld.lld-version",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/tool-ld.lld-version.log"
+    },
+    {
+      "operation": "tool-cmake-version",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/tool-cmake-version.log"
+    },
+    {
+      "operation": "tool-ninja-version",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/tool-ninja-version.log"
+    },
+    {
+      "operation": "tool-python-version",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/tool-python-version.log"
+    },
+    {
+      "operation": "tool-glslangValidator-version",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/tool-glslangValidator-version.log"
+    },
+    {
+      "operation": "tool-glslc-version",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/tool-glslc-version.log"
+    },
+    {
+      "operation": "tool-spirv-val-version",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/tool-spirv-val-version.log"
+    },
+    {
+      "operation": "gcc-full-version",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/gcc-full-version.log"
+    },
+    {
+      "operation": "clang-full-version",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/clang-full-version.log"
+    },
+    {
+      "operation": "cmake-version",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/cmake-version.log"
+    },
+    {
+      "operation": "ninja-version",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/ninja-version.log"
+    },
+    {
+      "operation": "package gcc",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "installed package database entry found",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/package-gcc.log"
+    },
+    {
+      "operation": "package clang",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "installed package database entry found",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/package-clang.log"
+    },
+    {
+      "operation": "package llvm",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "installed package database entry found",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/package-llvm.log"
+    },
+    {
+      "operation": "package lld",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "installed package database entry found",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/package-lld.log"
+    },
+    {
+      "operation": "package cmake",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "installed package database entry found",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/package-cmake.log"
+    },
+    {
+      "operation": "package ninja",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "installed package database entry found",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/package-ninja.log"
+    },
+    {
+      "operation": "package python",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "installed package database entry found",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/package-python.log"
+    },
+    {
+      "operation": "package sdl3",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "installed package database entry found",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/package-sdl3.log"
+    },
+    {
+      "operation": "package vulkan-headers",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "installed package database entry found",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/package-vulkan-headers.log"
+    },
+    {
+      "operation": "package vulkan-icd-loader",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "installed package database entry found",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/package-vulkan-icd-loader.log"
+    },
+    {
+      "operation": "package vulkan-tools",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "installed package database entry found",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/package-vulkan-tools.log"
+    },
+    {
+      "operation": "package vulkan-validation-layers",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "installed package database entry found",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/package-vulkan-validation-layers.log"
+    },
+    {
+      "operation": "shader compiler alternative",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "available shader compiler: /usr/bin/glslc",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/tool-paths.tsv"
+    },
+    {
+      "operation": "optional package spirv-tools",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "optional package is installed",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/package-spirv-tools.log"
+    },
+    {
+      "operation": "optional package mesa",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "optional package is installed",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/package-mesa.log"
+    },
+    {
+      "operation": "optional package vulkan-intel",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "optional package is installed",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/package-vulkan-intel.log"
+    },
+    {
+      "operation": "optional SPIR-V validator",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "spirv-val is available for Vulkan 1.1 shader validation",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/tool-paths.tsv"
+    },
+    {
+      "operation": "package group/package base-devel",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "base-devel package/group query succeeded",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/package-base-devel.log"
+    },
+    {
+      "operation": "cmake-sdl3-vulkan-package-probe",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/cmake-sdl3-vulkan-package-probe.log"
+    },
+    {
+      "operation": "vulkaninfo-summary",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/vulkaninfo-summary.log"
+    },
+    {
+      "operation": "Khronos validation layer discovered by Vulkan loader",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "layer appears in successful vulkaninfo summary",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/vulkaninfo-summary.log"
+    },
+    {
+      "operation": "Vulkan physical-device summary",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "vulkaninfo returned device information; inspect log for exact device names",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/vulkaninfo-summary.log"
+    },
+    {
+      "operation": "vkcube diagnostic availability",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "vkcube is present; run interactively using the README instructions, not from this non-interactive verifier",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/environment.txt"
+    },
+    {
+      "operation": "vulkan-loader-library-cache",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/vulkan-loader-library-cache.log"
+    },
+    {
+      "operation": "Vulkan ICD manifests and driver libraries",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "every discovered ICD manifest parses and its driver shared library resolves",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/icd-library-audit.json"
+    },
+    {
+      "operation": "Khronos validation layer manifest and library",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "the Khronos manifest parses and its declared shared library resolves",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/layer-library-audit.json"
+    },
+    {
+      "operation": "DRM device nodes",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "/dev/dri exists; device inventory recorded",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/drm-devices.txt"
+    },
+    {
+      "operation": "DRM render-node permissions",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "current user can read and write at least one render node",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/drm-devices.txt"
+    },
+    {
+      "operation": "Wayland session environment",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "WAYLAND_DISPLAY and XDG_RUNTIME_DIR are set; actual SDL display operation requires runtime test",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/environment.txt"
+    },
+    {
+      "operation": "X11/XWayland display environment",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "DISPLAY is set; actual SDL X11 fallback is tested separately when requested",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/environment.txt"
+    },
+    {
+      "operation": "configure-gcc-debug-graphics",
+      "classification": "Configured",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/configure-gcc-debug-graphics.log"
+    },
+    {
+      "operation": "compiler identity gcc-debug-graphics",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "CMake cache and configure output agree with explicit compiler path",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/compiler-identity-gcc-debug-graphics.txt"
+    },
+    {
+      "operation": "build-gcc-debug-graphics",
+      "classification": "Compiled",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/build-gcc-debug-graphics.log"
+    },
+    {
+      "operation": "verbose compiler invocation gcc-debug-graphics",
+      "classification": "Compiled",
+      "status": "PASS",
+      "reason": "verbose build commands contain the selected C and C++ compiler executables",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/build-gcc-debug-graphics.log"
+    },
+    {
+      "operation": "ctest-gcc-debug-graphics",
+      "classification": "Smoke-tested",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/ctest-gcc-debug-graphics.log"
+    },
+    {
+      "operation": "install-gcc-debug-graphics",
+      "classification": "Installed",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/install-gcc-debug-graphics.log"
+    },
+    {
+      "operation": "consumer-configure-gcc-static",
+      "classification": "Configured",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/consumer-configure-gcc-static.log"
+    },
+    {
+      "operation": "consumer-build-gcc-static",
+      "classification": "Linked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/consumer-build-gcc-static.log"
+    },
+    {
+      "operation": "consumer-run-gcc-static",
+      "classification": "Smoke-tested",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/consumer-run-gcc-static.log"
+    },
+    {
+      "operation": "consumer-configure-gcc-shared",
+      "classification": "Configured",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/consumer-configure-gcc-shared.log"
+    },
+    {
+      "operation": "consumer-build-gcc-shared",
+      "classification": "Linked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/consumer-build-gcc-shared.log"
+    },
+    {
+      "operation": "consumer-run-gcc-shared",
+      "classification": "Smoke-tested",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/consumer-run-gcc-shared.log"
+    },
+    {
+      "operation": "graphics-runtime-core-wayland-gcc-debug-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-runtime-core-wayland-gcc-debug-graphics.log"
+    },
+    {
+      "operation": "Khronos validation core runtime summary gcc-debug-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "core presentation/input/EngineHost test completed with zero validation errors and 0 warnings",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-runtime-core-wayland-gcc-debug-graphics.log"
+    },
+    {
+      "operation": "graphics-window-manager-wayland-gcc-debug-graphics",
+      "classification": "Smoke-tested",
+      "status": "SKIPPED",
+      "reason": "CTest marked the runtime test skipped because a compositor-dependent capability was not exercised; per-operation markers are retained",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-gcc-debug-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest resize-window-size gcc-debug-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "observed logical window size 631x357 (requested 798x484); resize event=yes; compositor/window manager adjusted the requested size; SDL accepted the size request",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-gcc-debug-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest resize-drawable-size gcc-debug-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "observed drawable size 631x357; swapchain generation 1 -> 2",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-gcc-debug-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest swapchain-recreation gcc-debug-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "observed drawable size 631x357; swapchain generation 1 -> 2",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-gcc-debug-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest minimize gcc-debug-graphics",
+      "classification": "Runtime-verified",
+      "status": "CAPABILITY_LIMITED",
+      "reason": "no minimized flag or zero drawable was observed within 5 seconds; request SDL accepted the request but no minimized state was observed",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-gcc-debug-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest restore gcc-debug-graphics",
+      "classification": "Runtime-verified",
+      "status": "PENDING",
+      "reason": "restore transition cannot be exercised because the window never entered an observed minimized state",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-gcc-debug-graphics.log"
+    },
+    {
+      "operation": "Khronos validation window-manager teardown gcc-debug-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "renderer teardown reported zero validation errors and 0 warnings; compositor operation statuses are recorded independently",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-gcc-debug-graphics.log"
+    },
+    {
+      "operation": "physical GPU core frame presentation gcc-debug-graphics",
+      "classification": "Hardware-verified",
+      "status": "PASS",
+      "reason": "core runtime test presented frames using an integrated/discrete Vulkan GPU; see capability JSON",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/mengine-vulkan-capabilities-gcc-debug-graphics.json"
+    },
+    {
+      "operation": "Intel Tiger Lake-LP 8086:9a78 core Vulkan target",
+      "classification": "Hardware-verified",
+      "status": "PASS",
+      "reason": "core runtime test completed on the exact requested Intel PCI device",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/mengine-vulkan-capabilities-gcc-debug-graphics.json"
+    },
+    {
+      "operation": "configure-gcc-release-graphics",
+      "classification": "Configured",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/configure-gcc-release-graphics.log"
+    },
+    {
+      "operation": "compiler identity gcc-release-graphics",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "CMake cache and configure output agree with explicit compiler path",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/compiler-identity-gcc-release-graphics.txt"
+    },
+    {
+      "operation": "build-gcc-release-graphics",
+      "classification": "Compiled",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/build-gcc-release-graphics.log"
+    },
+    {
+      "operation": "verbose compiler invocation gcc-release-graphics",
+      "classification": "Compiled",
+      "status": "PASS",
+      "reason": "verbose build commands contain the selected C and C++ compiler executables",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/build-gcc-release-graphics.log"
+    },
+    {
+      "operation": "ctest-gcc-release-graphics",
+      "classification": "Smoke-tested",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/ctest-gcc-release-graphics.log"
+    },
+    {
+      "operation": "install-gcc-release-graphics",
+      "classification": "Installed",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/install-gcc-release-graphics.log"
+    },
+    {
+      "operation": "graphics-runtime-core-wayland-gcc-release-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-runtime-core-wayland-gcc-release-graphics.log"
+    },
+    {
+      "operation": "Khronos validation core runtime summary gcc-release-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "core presentation/input/EngineHost test completed with zero validation errors and 0 warnings",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-runtime-core-wayland-gcc-release-graphics.log"
+    },
+    {
+      "operation": "graphics-window-manager-wayland-gcc-release-graphics",
+      "classification": "Smoke-tested",
+      "status": "SKIPPED",
+      "reason": "CTest marked the runtime test skipped because a compositor-dependent capability was not exercised; per-operation markers are retained",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-gcc-release-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest resize-window-size gcc-release-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "observed logical window size 631x357 (requested 798x484); resize event=yes; compositor/window manager adjusted the requested size; SDL accepted the size request",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-gcc-release-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest resize-drawable-size gcc-release-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "observed drawable size 631x357; swapchain generation 1 -> 2",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-gcc-release-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest swapchain-recreation gcc-release-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "observed drawable size 631x357; swapchain generation 1 -> 2",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-gcc-release-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest minimize gcc-release-graphics",
+      "classification": "Runtime-verified",
+      "status": "CAPABILITY_LIMITED",
+      "reason": "no minimized flag or zero drawable was observed within 5 seconds; request SDL accepted the request but no minimized state was observed",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-gcc-release-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest restore gcc-release-graphics",
+      "classification": "Runtime-verified",
+      "status": "PENDING",
+      "reason": "restore transition cannot be exercised because the window never entered an observed minimized state",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-gcc-release-graphics.log"
+    },
+    {
+      "operation": "Khronos validation window-manager teardown gcc-release-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "renderer teardown reported zero validation errors and 0 warnings; compositor operation statuses are recorded independently",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-gcc-release-graphics.log"
+    },
+    {
+      "operation": "physical GPU core frame presentation gcc-release-graphics",
+      "classification": "Hardware-verified",
+      "status": "PASS",
+      "reason": "core runtime test presented frames using an integrated/discrete Vulkan GPU; see capability JSON",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/mengine-vulkan-capabilities-gcc-release-graphics.json"
+    },
+    {
+      "operation": "Intel Tiger Lake-LP 8086:9a78 core Vulkan target",
+      "classification": "Hardware-verified",
+      "status": "PASS",
+      "reason": "core runtime test completed on the exact requested Intel PCI device",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/mengine-vulkan-capabilities-gcc-release-graphics.json"
+    },
+    {
+      "operation": "configure-clang-debug-graphics",
+      "classification": "Configured",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/configure-clang-debug-graphics.log"
+    },
+    {
+      "operation": "compiler identity clang-debug-graphics",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "CMake cache and configure output agree with explicit compiler path",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/compiler-identity-clang-debug-graphics.txt"
+    },
+    {
+      "operation": "build-clang-debug-graphics",
+      "classification": "Compiled",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/build-clang-debug-graphics.log"
+    },
+    {
+      "operation": "verbose compiler invocation clang-debug-graphics",
+      "classification": "Compiled",
+      "status": "PASS",
+      "reason": "verbose build commands contain the selected C and C++ compiler executables",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/build-clang-debug-graphics.log"
+    },
+    {
+      "operation": "ctest-clang-debug-graphics",
+      "classification": "Smoke-tested",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/ctest-clang-debug-graphics.log"
+    },
+    {
+      "operation": "install-clang-debug-graphics",
+      "classification": "Installed",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/install-clang-debug-graphics.log"
+    },
+    {
+      "operation": "consumer-configure-clang-static",
+      "classification": "Configured",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/consumer-configure-clang-static.log"
+    },
+    {
+      "operation": "consumer-build-clang-static",
+      "classification": "Linked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/consumer-build-clang-static.log"
+    },
+    {
+      "operation": "consumer-run-clang-static",
+      "classification": "Smoke-tested",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/consumer-run-clang-static.log"
+    },
+    {
+      "operation": "consumer-configure-clang-shared",
+      "classification": "Configured",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/consumer-configure-clang-shared.log"
+    },
+    {
+      "operation": "consumer-build-clang-shared",
+      "classification": "Linked",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/consumer-build-clang-shared.log"
+    },
+    {
+      "operation": "consumer-run-clang-shared",
+      "classification": "Smoke-tested",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/consumer-run-clang-shared.log"
+    },
+    {
+      "operation": "graphics-runtime-core-wayland-clang-debug-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-runtime-core-wayland-clang-debug-graphics.log"
+    },
+    {
+      "operation": "Khronos validation core runtime summary clang-debug-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "core presentation/input/EngineHost test completed with zero validation errors and 0 warnings",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-runtime-core-wayland-clang-debug-graphics.log"
+    },
+    {
+      "operation": "graphics-window-manager-wayland-clang-debug-graphics",
+      "classification": "Smoke-tested",
+      "status": "SKIPPED",
+      "reason": "CTest marked the runtime test skipped because a compositor-dependent capability was not exercised; per-operation markers are retained",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-clang-debug-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest resize-window-size clang-debug-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "observed logical window size 631x357 (requested 798x484); resize event=yes; compositor/window manager adjusted the requested size; SDL accepted the size request",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-clang-debug-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest resize-drawable-size clang-debug-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "observed drawable size 631x357; swapchain generation 1 -> 2",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-clang-debug-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest swapchain-recreation clang-debug-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "observed drawable size 631x357; swapchain generation 1 -> 2",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-clang-debug-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest minimize clang-debug-graphics",
+      "classification": "Runtime-verified",
+      "status": "CAPABILITY_LIMITED",
+      "reason": "no minimized flag or zero drawable was observed within 5 seconds; request SDL accepted the request but no minimized state was observed",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-clang-debug-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest restore clang-debug-graphics",
+      "classification": "Runtime-verified",
+      "status": "PENDING",
+      "reason": "restore transition cannot be exercised because the window never entered an observed minimized state",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-clang-debug-graphics.log"
+    },
+    {
+      "operation": "Khronos validation window-manager teardown clang-debug-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "renderer teardown reported zero validation errors and 0 warnings; compositor operation statuses are recorded independently",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-clang-debug-graphics.log"
+    },
+    {
+      "operation": "physical GPU core frame presentation clang-debug-graphics",
+      "classification": "Hardware-verified",
+      "status": "PASS",
+      "reason": "core runtime test presented frames using an integrated/discrete Vulkan GPU; see capability JSON",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/mengine-vulkan-capabilities-clang-debug-graphics.json"
+    },
+    {
+      "operation": "Intel Tiger Lake-LP 8086:9a78 core Vulkan target",
+      "classification": "Hardware-verified",
+      "status": "PASS",
+      "reason": "core runtime test completed on the exact requested Intel PCI device",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/mengine-vulkan-capabilities-clang-debug-graphics.json"
+    },
+    {
+      "operation": "configure-clang-release-graphics",
+      "classification": "Configured",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/configure-clang-release-graphics.log"
+    },
+    {
+      "operation": "compiler identity clang-release-graphics",
+      "classification": "Dependency checked",
+      "status": "PASS",
+      "reason": "CMake cache and configure output agree with explicit compiler path",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/compiler-identity-clang-release-graphics.txt"
+    },
+    {
+      "operation": "build-clang-release-graphics",
+      "classification": "Compiled",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/build-clang-release-graphics.log"
+    },
+    {
+      "operation": "verbose compiler invocation clang-release-graphics",
+      "classification": "Compiled",
+      "status": "PASS",
+      "reason": "verbose build commands contain the selected C and C++ compiler executables",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/build-clang-release-graphics.log"
+    },
+    {
+      "operation": "ctest-clang-release-graphics",
+      "classification": "Smoke-tested",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/ctest-clang-release-graphics.log"
+    },
+    {
+      "operation": "install-clang-release-graphics",
+      "classification": "Installed",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/install-clang-release-graphics.log"
+    },
+    {
+      "operation": "graphics-runtime-core-wayland-clang-release-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "command exited 0",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-runtime-core-wayland-clang-release-graphics.log"
+    },
+    {
+      "operation": "Khronos validation core runtime summary clang-release-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "core presentation/input/EngineHost test completed with zero validation errors and 0 warnings",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-runtime-core-wayland-clang-release-graphics.log"
+    },
+    {
+      "operation": "graphics-window-manager-wayland-clang-release-graphics",
+      "classification": "Smoke-tested",
+      "status": "SKIPPED",
+      "reason": "CTest marked the runtime test skipped because a compositor-dependent capability was not exercised; per-operation markers are retained",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-clang-release-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest resize-window-size clang-release-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "observed logical window size 307x357 (requested 479x484); resize event=yes; compositor/window manager adjusted the requested size; SDL accepted the size request",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-clang-release-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest resize-drawable-size clang-release-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "observed drawable size 307x357; swapchain generation 1 -> 2",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-clang-release-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest swapchain-recreation clang-release-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "observed drawable size 307x357; swapchain generation 1 -> 2",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-clang-release-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest minimize clang-release-graphics",
+      "classification": "Runtime-verified",
+      "status": "CAPABILITY_LIMITED",
+      "reason": "no minimized flag or zero drawable was observed within 5 seconds; request SDL accepted the request but no minimized state was observed",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-clang-release-graphics.log"
+    },
+    {
+      "operation": "window-manager subtest restore clang-release-graphics",
+      "classification": "Runtime-verified",
+      "status": "PENDING",
+      "reason": "restore transition cannot be exercised because the window never entered an observed minimized state",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-clang-release-graphics.log"
+    },
+    {
+      "operation": "Khronos validation window-manager teardown clang-release-graphics",
+      "classification": "Runtime-verified",
+      "status": "PASS",
+      "reason": "renderer teardown reported zero validation errors and 0 warnings; compositor operation statuses are recorded independently",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-clang-release-graphics.log"
+    },
+    {
+      "operation": "physical GPU core frame presentation clang-release-graphics",
+      "classification": "Hardware-verified",
+      "status": "PASS",
+      "reason": "core runtime test presented frames using an integrated/discrete Vulkan GPU; see capability JSON",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/mengine-vulkan-capabilities-clang-release-graphics.json"
+    },
+    {
+      "operation": "Intel Tiger Lake-LP 8086:9a78 core Vulkan target",
+      "classification": "Hardware-verified",
+      "status": "PASS",
+      "reason": "core runtime test completed on the exact requested Intel PCI device",
+      "evidence": "artifacts/m1/archlinux/20261222T083938Z-12380/mengine-vulkan-capabilities-clang-release-graphics.json"
+    },
+    {
+      "operation": "X11/XWayland SDL runtime diagnostic",
+      "classification": "Runtime-verified",
+      "status": "SKIPPED",
+      "reason": "set MENGINE_TEST_X11=1 with a working DISPLAY to run this separately",
+      "evidence": ""
+    },
+    {
+      "operation": "optional Intel desktop triangle screenshot",
+      "classification": "Hardware-verified",
+      "status": "PENDING",
+      "reason": "optional visual archive item; screenshot is not a formal ADR-020 acceptance gate and none was supplied",
+      "evidence": ""
+    },
+    {
+      "operation": "AMD RADV physical GPU acceptance",
+      "classification": "Hardware-verified",
+      "status": "PENDING",
+      "reason": "no AMD physical device was available to this run; source policy is vendor-neutral but RADV hardware is not verified",
+      "evidence": ""
+    },
+    {
+      "operation": "NVIDIA proprietary/NVK physical GPU acceptance",
+      "classification": "Hardware-verified",
+      "status": "PENDING",
+      "reason": "no NVIDIA physical device was available to this run; proprietary and NVK hardware remain unverified",
+      "evidence": ""
+    },
+    {
+      "operation": "M1 baseline decision (ADR-026)",
+      "classification": "Acceptance baseline",
+      "status": "ACCEPTED_BASELINE",
+      "reason": "M1 accepted for the Intel Linux Vulkan vertical slice; review this run for regressions if source/dependencies changed",
+      "evidence": "docs/adr/ADR-026-m1-acceptance-reconciliation.md"
+    }
+  ],
+  "notes": [
+    "A skipped runtime test is not a pass.",
+    "A Vulkan CPU/virtual implementation is SOFTWARE VULKAN, not physical GPU acceptance.",
+    "This report only describes commands executed by this script on the host where it ran."
+  ]
+}

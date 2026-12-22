@@ -1,0 +1,14 @@
+{
+  "accepted_archive_sha256": "be5927b242223422a99b90912afe9d53f4245fe8af5ec9572fe7da6c1ae3ef4e",
+  "accepted_archive_sha256_expected": "be5927b242223422a99b90912afe9d53f4245fe8af5ec9572fe7da6c1ae3ef4e",
+  "sha256_match": true,
+  "m1_tag": "mengine-m1-accepted",
+  "m1_tagged_commit": "707b95291fe1340bac8e4ec29f560ce520f46d46",
+  "phase0_1_file_count": 53,
+  "phase0_1_path_and_content_match": "EXACT (53/53 files; see phase0_1-sha256-manifest.txt)",
+  "m1_source_cmake_tests_dependencies_and_approved_planning_changed_since_tag": false,
+  "m2_source_implementation_started": false,
+  "dependency_lock_state": "NOT_FROZEN",
+  "validation_scope": "DOCUMENTATION_AND_INTEGRITY_CHECKS_ONLY; no new build/runtime tests executed",
+  "accepted_archive_preserved_inside_project": "artifacts/m1/frozen/MEngine-M1-ArchLinux.zip"
+}

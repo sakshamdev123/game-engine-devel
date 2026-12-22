@@ -1,0 +1,66 @@
+M2 INCREMENT 1 — COMMAND AND TOOLCHAIN LEDGER
+=============================================
+Execution environment (all commands below ran in this Debian workspace, not on the user's Arch machine):
+  OS: Debian GNU/Linux 13 (trixie), x86_64
+  Kernel: Linux 6.18.64 x86_64
+  CMake: 3.31.6
+  Ninja: 1.12.1
+  GCC C: /usr/bin/gcc (GNU 14.2.0)
+  GCC C++: /usr/bin/g++ (GNU 14.2.0)
+  Clang C: /usr/local/swift/usr/bin/clang (Clang 17.0.0)
+  Clang C++: /usr/local/swift/usr/bin/clang++ (Clang 17.0.0)
+
+Fresh build directories:
+  /mnt/data/m2-work/final-gcc-debug
+  /mnt/data/m2-work/final-gcc-release
+  /mnt/data/m2-work/final-clang-debug
+  /mnt/data/m2-work/final-clang-release
+
+All four CMake configurations explicitly used:
+  -G Ninja
+  -DMENGINE_BUILD_GRAPHICS=OFF
+  -DMENGINE_BUILD_TESTS=ON
+  -DMENGINE_BUILD_SHARED=ON
+  -j2 for builds
+
+Configure commands:
+  cmake -S /mnt/data/m2-work/MEngine -B /mnt/data/m2-work/final-gcc-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+  cmake -S /mnt/data/m2-work/MEngine -B /mnt/data/m2-work/final-gcc-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+  cmake -S /mnt/data/m2-work/MEngine -B /mnt/data/m2-work/final-clang-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/usr/local/swift/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/local/swift/usr/bin/clang++ -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+  cmake -S /mnt/data/m2-work/MEngine -B /mnt/data/m2-work/final-clang-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=/usr/local/swift/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/local/swift/usr/bin/clang++ -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+
+Build/CTest commands for each configured directory:
+  cmake --build <build-dir> --verbose -j2
+  ctest --test-dir <build-dir> --output-on-failure --output-junit <artifact-dir>/<configuration>-final-ctest.xml
+
+Clang Release exception:
+  The first `cmake --build /mnt/data/m2-work/final-clang-release --verbose -j2` invocation was interrupted by the execution wrapper timeout. It did not finish and is not represented as a pass. The remaining steps completed with:
+  cmake --build /mnt/data/m2-work/final-clang-release --verbose -j2
+  The resumed invocation is recorded in clang-release-final-build-resume.log. The final CTest command was rerun and passed 6/6.
+
+Install commands:
+  cmake --install /mnt/data/m2-work/final-gcc-debug --prefix /mnt/data/m2-work/final-installed-gcc
+  cmake --install /mnt/data/m2-work/final-clang-debug --prefix /mnt/data/m2-work/final-installed-clang
+
+Independent consumer commands used the two source directories separately:
+  examples/consumer-static
+  examples/consumer-shared
+Each was configured in a clean external build directory with its compiler-matched installed prefix, built verbosely, and the resulting `consumer` executable was run. See the GCC/Clang `*-final-consumer-*-{configure,build,run}.log` files.
+
+CTest names in each final run:
+  mengine.core-input-lifecycle
+  mengine.gpu-selection-policy
+  mengine.rhi-portable-contracts
+  mengine.rhi-public-header-native-boundary
+  mengine.c-abi-static
+  mengine.c-abi-shared
+
+Result:
+  4/4 fresh configurations completed.
+  4/4 final builds completed (Clang Release via the documented resume).
+  6/6 CTests passed in each configuration (24/24 total executions).
+  4/4 compiler-matched installed static/shared consumers configured, built and ran.
+  No warnings were found in the final GCC/Clang build logs for the new RHI headers/tests.
+
+Graphics boundary:
+  `MENGINE_BUILD_GRAPHICS=OFF` was deliberate. SDL3 development package metadata, Vulkan development package metadata and Vulkan headers are unavailable in this Debian environment. No SDL3/Vulkan renderer translation unit or shader was compiled. No Vulkan instance, surface, swapchain or GPU was tested.

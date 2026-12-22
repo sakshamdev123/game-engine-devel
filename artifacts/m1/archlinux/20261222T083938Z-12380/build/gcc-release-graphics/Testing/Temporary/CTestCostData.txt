@@ -1,0 +1,9 @@
+mengine.core-input-lifecycle 1 0.00193512
+mengine.gpu-selection-policy 1 0.00166239
+mengine.rhi-portable-contracts 1 0.002006
+mengine.rhi-public-header-native-boundary 1 0.00981808
+mengine.c-abi-static 1 0.00204714
+mengine.c-abi-shared 1 0.00199404
+mengine.graphics-runtime-core 1 0.225063
+mengine.graphics-window-manager 0 0
+---

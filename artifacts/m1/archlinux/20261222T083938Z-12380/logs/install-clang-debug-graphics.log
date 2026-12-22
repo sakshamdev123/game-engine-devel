@@ -1,0 +1,38 @@
+COMMAND: cmake --install /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/clang-debug-graphics --prefix /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics
+STARTED_UTC: 2026-12-22T08:40:38Z
+
+-- Install configuration: "Debug"
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/lib/libmengine_static.a
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/lib/libmengine_shared.so.0.1.0
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/lib/libmengine_shared.so.0
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/lib/libmengine_shared.so
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/c
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/c/mengine.h
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/result.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/export.h
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/engine.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/input.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/rendering
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/rendering/backend.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/rendering/resource.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/rendering/presentation.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/rendering/pipeline.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/rendering/extensions.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/rendering/error.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/rendering/render_pass.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/rendering/device.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/rendering/execution.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/rendering/rhi.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/rendering/capabilities.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/graphics
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/graphics/gpu_selection.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include/mengine/log.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/lib/cmake/MEngine/MEngineTargets.cmake
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/lib/cmake/MEngine/MEngineTargets-debug.cmake
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/lib/cmake/MEngine/MEngineConfig.cmake
+-- Installing: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/lib/cmake/MEngine/MEngineConfigVersion.cmake
+
+EXIT_CODE: 0
+FINISHED_UTC: 2026-12-22T08:40:38Z

@@ -1,0 +1,10 @@
+Fresh CPU-only compiler matrix (each build directory is new and compiler paths are explicit):
+cmake -S <project> -B <fresh-dir> -G Ninja -DCMAKE_BUILD_TYPE=<Debug|Release> -DCMAKE_C_COMPILER=<gcc|clang> -DCMAKE_CXX_COMPILER=<g++|clang++> -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+cmake --build <fresh-dir> --verbose --parallel 2
+ctest --test-dir <fresh-dir> --output-on-failure --output-junit <fresh-dir>/ctest.xml
+cmake --install <fresh-dir> --prefix <fresh-stage-dir>
+
+Graphics configuration attempt:
+cmake -S <project> -B <fresh-graphics-dir> -G Ninja -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DCMAKE_BUILD_TYPE=Debug -DMENGINE_BUILD_GRAPHICS=ON -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_GRAPHICS_RUNTIME_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+
+The graphics configure is expected to fail in this Debian environment if SDL3 development package metadata is absent; this is not a renderer build/test.

@@ -1,0 +1,12 @@
+COMMAND: cmake --build /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/consumers/clang-debug-static --verbose
+STARTED_UTC: 2026-12-22T08:40:39Z
+
+Change Dir: '/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/consumers/clang-debug-static'
+
+Run Build Command(s): /usr/bin/ninja -v
+[1/2] /usr/bin/clang++  -isystem /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/include -std=gnu++20 -MD -MT CMakeFiles/consumer.dir/main.cpp.o -MF CMakeFiles/consumer.dir/main.cpp.o.d -o CMakeFiles/consumer.dir/main.cpp.o -c /home/peel/Music/MEngine/examples/consumer-static/main.cpp
+[2/2] : && /usr/bin/clang++  -Xlinker --dependency-file=CMakeFiles/consumer.dir/link.d CMakeFiles/consumer.dir/main.cpp.o -o consumer  /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/stage/clang-debug-graphics/lib/libmengine_static.a  /usr/lib/libSDL3.so.0.4.22  /usr/lib/libvulkan.so && :
+
+
+EXIT_CODE: 0
+FINISHED_UTC: 2026-12-22T08:40:40Z

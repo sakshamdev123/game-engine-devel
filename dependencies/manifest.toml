@@ -1,0 +1,116 @@
+format = 3
+policy = "System-provided dependencies are not vendored by MEngine. The workspace cannot independently qualify upstream source hashes, exact licenses or the user's reported Arch package versions. Keep the lock unfrozen until all qualification checks are performed."
+
+[[dependency]]
+name = "SDL3"
+role = "target-runtime-and-build-system-package"
+arch_package = "sdl3"
+required_for = ["SDL initialization, windowing, input events, Vulkan window and surface integration"]
+cmake = "find_package(SDL3 3.2 CONFIG REQUIRED)"
+minimum_api = "SDL 3.2"
+upstream = "https://github.com/libsdl-org/SDL"
+revision = "UNVERIFIED"
+source_sha256 = "UNVERIFIED - Arch system package; no upstream source bytes acquired in this workspace"
+license = "UNVERIFIED - inspect exact installed package/source license metadata before redistributing"
+status = "system-provided-on-target; runtime-and-build-qualification-pending"
+
+[[dependency]]
+name = "Vulkan-Headers"
+role = "build-only-system-package"
+arch_package = "vulkan-headers"
+required_for = ["Vulkan 1.1 declarations; newer headers may expose newer APIs but M1 requests Vulkan 1.1"]
+cmake = "Vulkan package discovery uses installed SDK/header paths"
+upstream = "https://github.com/KhronosGroup/Vulkan-Headers"
+revision = "UNVERIFIED"
+source_sha256 = "UNVERIFIED - system package archive not acquired or hashed"
+license = "UNVERIFIED - exact installed package/license metadata not audited"
+status = "system-provided-on-target; graphics-compilation-pending"
+
+[[dependency]]
+name = "Vulkan-Loader"
+role = "build-and-target-runtime-system-package"
+arch_package = "vulkan-icd-loader"
+required_for = ["Vulkan loader link target and runtime dispatch to the installed ICD"]
+cmake = "find_package(Vulkan 1.1 REQUIRED)"
+upstream = "https://github.com/KhronosGroup/Vulkan-Loader"
+revision = "UNVERIFIED"
+source_sha256 = "UNVERIFIED - system package archive not acquired or hashed"
+license = "UNVERIFIED - exact installed package/license metadata not audited"
+status = "system-provided-on-target; loader-and-device-runtime-check-pending"
+
+[[dependency]]
+name = "Vulkan-ICD"
+role = "target-runtime-driver-not-a-vendored-engine-dependency"
+arch_package = "vendor-specific driver packages such as vulkan-intel; not required to build a vendor-neutral renderer"
+required_for = ["Physical-device implementation exposed to the Vulkan loader"]
+upstream = "https://www.khronos.org/vulkan/"
+revision = "per-installed-driver-package"
+source_sha256 = "not-recorded-by-MEngine"
+license = "driver/package specific; not audited by MEngine"
+status = "host-specific; actual ICD manifest/library and device discovery must be checked by verifier"
+
+[[dependency]]
+name = "glslangValidator"
+role = "host-build-tool"
+arch_package = "glslang"
+required_for = ["Compile checked-in GLSL into Vulkan 1.1 SPIR-V when glslc is not selected"]
+upstream = "https://github.com/KhronosGroup/glslang"
+revision = "UNVERIFIED"
+source_sha256 = "UNVERIFIED - system package archive not acquired or hashed"
+license = "UNVERIFIED - exact installed package/license metadata not audited"
+status = "optional-alternative-host-tool; executable-and-shader-output-verification-pending"
+
+[[dependency]]
+name = "glslc"
+role = "host-build-tool-alternative"
+arch_package = "shaderc"
+required_for = ["Preferred alternative GLSL-to-SPIR-V command-line compiler"]
+upstream = "https://github.com/google/shaderc"
+revision = "UNVERIFIED"
+source_sha256 = "UNVERIFIED - system package archive not acquired or hashed"
+license = "UNVERIFIED - exact installed package/license metadata not audited"
+status = "optional-alternative-host-tool; executable-and-shader-output-verification-pending"
+
+[[dependency]]
+name = "SPIRV-Tools"
+role = "optional-host-build-validation-tool"
+arch_package = "spirv-tools"
+required_for = ["spirv-val --target-env vulkan1.1 validation of generated shader binaries"]
+upstream = "https://github.com/KhronosGroup/SPIRV-Tools"
+revision = "UNVERIFIED"
+source_sha256 = "UNVERIFIED - system package archive not acquired or hashed"
+license = "UNVERIFIED - exact installed package/license metadata not audited"
+status = "optional-host-tool; validator-output-verification-pending"
+
+[[dependency]]
+name = "Vulkan-ValidationLayers"
+role = "host-test-and-target-runtime-layer"
+arch_package = "vulkan-validation-layers"
+required_for = ["VK_LAYER_KHRONOS_validation and VK_EXT_debug_utils when validation is requested"]
+upstream = "https://github.com/KhronosGroup/Vulkan-ValidationLayers"
+revision = "UNVERIFIED"
+source_sha256 = "UNVERIFIED - system package archive not acquired or hashed"
+license = "UNVERIFIED - exact installed package/license metadata not audited"
+status = "runtime-optional-but-required-for-validation-acceptance; manifest-library-and-runtime-check-pending"
+
+[[dependency]]
+name = "Vulkan-Tools"
+role = "host-diagnostic-only"
+arch_package = "vulkan-tools"
+required_for = ["vulkaninfo --summary and vkcube diagnostics; not linked into MEngine"]
+upstream = "https://github.com/KhronosGroup/Vulkan-Tools"
+revision = "UNVERIFIED"
+source_sha256 = "UNVERIFIED - system package archive not acquired or hashed"
+license = "UNVERIFIED - exact installed package/license metadata not audited"
+status = "diagnostic-tool; command-runtime-check-pending"
+
+[[dependency]]
+name = "CMake-Ninja-CTest"
+role = "host-build-and-test-tools"
+arch_package = "cmake, ninja"
+required_for = ["C++20 configuration, compile, install and test execution"]
+upstream = "https://cmake.org/"
+revision = "system-toolchain"
+source_sha256 = "not-applicable-to-MEngine-source-lock"
+license = "not-redistributed-by-MEngine"
+status = "system-tool; target-host-versions-recorded-by-verification-script"

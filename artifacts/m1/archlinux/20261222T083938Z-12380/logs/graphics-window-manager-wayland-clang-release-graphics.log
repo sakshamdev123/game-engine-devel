@@ -1,0 +1,51 @@
+COMMAND: timeout --signal=TERM --kill-after=15s 180s env SDL_VIDEODRIVER=wayland ctest --test-dir /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/clang-release-graphics --verbose --output-on-failure --output-junit /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/logs/graphics-window-manager-wayland-clang-release-graphics.xml -R \^mengine\\.graphics-window-manager\$
+STARTED_UTC: 2026-12-22T08:41:02Z
+
+UpdateCTestConfiguration  from :/home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/clang-release-graphics/DartConfiguration.tcl
+Test project /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/clang-release-graphics
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 8
+    Start 8: mengine.graphics-window-manager
+
+8: Test command: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/clang-release-graphics/mengine_graphics_runtime_tests "--window-manager"
+8: Working Directory: /home/peel/Music/MEngine/artifacts/m1/archlinux/20261222T083938Z-12380/build/clang-release-graphics
+8: Test timeout computed to be: 150
+8: [INFO] [vulkan.loader] Vulkan loader API 1.4.370 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:204)
+8: [INFO] [vulkan.validation] Khronos validation layer spec=1.4.370, implementation=1 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:247)
+8: [INFO] [vulkan.gpu] Intel(R) UHD Graphics (TGL GT2): compatible [selected] (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:494)
+8: [INFO] [vulkan.gpu] GPU decision: preferred integrated GPU by configuration; UUID=8680789a010000000002000000000000; graphics queue=0; present queue=0 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:499)
+8: [INFO] [vulkan.swapchain] Created swapchain format=50, colorSpace=0, presentMode=MAILBOX, extent=319x364, images=4 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1135)
+8: [INFO] [vulkan] Swapchain and Vulkan 1.1 render-pass resources created; generation=1 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1147)
+8: MENGINE_WM_SUBTEST resize-window-size PASS: observed logical window size 307x357 (requested 479x484); resize event=yes; compositor/window manager adjusted the requested size; SDL accepted the size request
+8: [INFO] [vulkan.swapchain] Created swapchain format=50, colorSpace=0, presentMode=MAILBOX, extent=307x357, images=4 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1135)
+8: [INFO] [vulkan] Swapchain and Vulkan 1.1 render-pass resources created; generation=2 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1147)
+8: MENGINE_WM_SUBTEST resize-drawable-size PASS: observed drawable size 307x357; swapchain generation 1 -> 2
+8: MENGINE_WM_SUBTEST swapchain-recreation PASS: observed drawable size 307x357; swapchain generation 1 -> 2
+8: MENGINE_WM_SUBTEST minimize CAPABILITY_LIMITED: no minimized flag or zero drawable was observed within 5 seconds; request SDL accepted the request but no minimized state was observed
+8: MENGINE_WM_SUBTEST restore PENDING: restore transition cannot be exercised because the window never entered an observed minimized state
+8: SDL3/Vulkan window-manager-dependent subtests completed; validation warnings=0, errors=0
+8: MENGINE_WM_RESULT CAPABILITY_LIMITED: one or more compositor-dependent operations were not exercised; inspect the per-operation statuses above
+1/1 Test #8: mengine.graphics-window-manager ...***Skipped   5.22 sec
+
+The following tests passed:
+	mengine.graphics-window-manager
+
+100% tests passed out of 1
+
+Label Time Summary:
+requires-sdl3              =   5.22 sec*proc (1 test)
+requires-vulkan-surface    =   5.22 sec*proc (1 test)
+software-or-hardware       =   5.22 sec*proc (1 test)
+
+Total Test time (real) =   5.22 sec
+
+The following tests did not run:
+	  8 - mengine.graphics-window-manager (Skipped)
+
+EXIT_CODE: 0
+FINISHED_UTC: 2026-12-22T08:41:07Z

@@ -1,0 +1,141 @@
+=== gcc-debug ===
+-- MEngine graphics: OFF
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /mnt/data/m2-work/build-gcc-debug
+Build exit: 0
+Internal ctest changing into directory: /mnt/data/m2-work/build-gcc-debug
+Test project /mnt/data/m2-work/build-gcc-debug
+    Start 1: mengine.core-input-lifecycle
+1/5 Test #1: mengine.core-input-lifecycle .....   Passed    0.00 sec
+    Start 2: mengine.gpu-selection-policy
+2/5 Test #2: mengine.gpu-selection-policy .....   Passed    0.00 sec
+    Start 3: mengine.rhi-portable-contracts
+3/5 Test #3: mengine.rhi-portable-contracts ...   Passed    0.00 sec
+    Start 4: mengine.c-abi-static
+4/5 Test #4: mengine.c-abi-static .............   Passed    0.00 sec
+    Start 5: mengine.c-abi-shared
+5/5 Test #5: mengine.c-abi-shared .............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.01 sec
+Compiler cache identities:
+
+=== gcc-release ===
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- MEngine graphics: OFF
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /mnt/data/m2-work/build-gcc-release
+Build exit: 0
+Internal ctest changing into directory: /mnt/data/m2-work/build-gcc-release
+Test project /mnt/data/m2-work/build-gcc-release
+    Start 1: mengine.core-input-lifecycle
+1/5 Test #1: mengine.core-input-lifecycle .....   Passed    0.00 sec
+    Start 2: mengine.gpu-selection-policy
+2/5 Test #2: mengine.gpu-selection-policy .....   Passed    0.00 sec
+    Start 3: mengine.rhi-portable-contracts
+3/5 Test #3: mengine.rhi-portable-contracts ...   Passed    0.00 sec
+    Start 4: mengine.c-abi-static
+4/5 Test #4: mengine.c-abi-static .............   Passed    0.00 sec
+    Start 5: mengine.c-abi-shared
+5/5 Test #5: mengine.c-abi-shared .............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.01 sec
+Compiler cache identities:
+
+=== clang-debug ===
+-- The C compiler identification is Clang 17.0.0
+-- The CXX compiler identification is Clang 17.0.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/local/swift/usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/swift/usr/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- MEngine graphics: OFF
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /mnt/data/m2-work/build-clang-debug
+Build exit: 0
+Internal ctest changing into directory: /mnt/data/m2-work/build-clang-debug
+Test project /mnt/data/m2-work/build-clang-debug
+    Start 1: mengine.core-input-lifecycle
+1/5 Test #1: mengine.core-input-lifecycle .....   Passed    0.00 sec
+    Start 2: mengine.gpu-selection-policy
+2/5 Test #2: mengine.gpu-selection-policy .....   Passed    0.00 sec
+    Start 3: mengine.rhi-portable-contracts
+3/5 Test #3: mengine.rhi-portable-contracts ...   Passed    0.00 sec
+    Start 4: mengine.c-abi-static
+4/5 Test #4: mengine.c-abi-static .............   Passed    0.00 sec
+    Start 5: mengine.c-abi-shared
+5/5 Test #5: mengine.c-abi-shared .............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.01 sec
+Compiler cache identities:
+
+=== clang-release ===
+-- The C compiler identification is Clang 17.0.0
+-- The CXX compiler identification is Clang 17.0.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/local/swift/usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/local/swift/usr/bin/clang++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- MEngine graphics: OFF
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /mnt/data/m2-work/build-clang-release
+Build exit: 0
+Internal ctest changing into directory: /mnt/data/m2-work/build-clang-release
+Test project /mnt/data/m2-work/build-clang-release
+    Start 1: mengine.core-input-lifecycle
+1/5 Test #1: mengine.core-input-lifecycle .....   Passed    0.00 sec
+    Start 2: mengine.gpu-selection-policy
+2/5 Test #2: mengine.gpu-selection-policy .....   Passed    0.00 sec
+    Start 3: mengine.rhi-portable-contracts
+3/5 Test #3: mengine.rhi-portable-contracts ...   Passed    0.00 sec
+    Start 4: mengine.c-abi-static
+4/5 Test #4: mengine.c-abi-static .............   Passed    0.00 sec
+    Start 5: mengine.c-abi-shared
+5/5 Test #5: mengine.c-abi-shared .............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.01 sec
+Compiler cache identities:
+

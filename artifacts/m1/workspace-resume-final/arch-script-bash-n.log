@@ -1,0 +1,5 @@
+COMMAND: bash -n scripts/archlinux_m1_verify.sh
+EXIT_CODE: 0
+STDOUT:
+
+STDERR:

@@ -1,0 +1,13 @@
+include/mengine/c/mengine.h
+include/mengine/engine.hpp
+include/mengine/export.h
+include/mengine/graphics/gpu_selection.hpp
+include/mengine/input.hpp
+include/mengine/log.hpp
+include/mengine/result.hpp
+lib/cmake/MEngine/MEngineConfig.cmake
+lib/cmake/MEngine/MEngineConfigVersion.cmake
+lib/cmake/MEngine/MEngineTargets-debug.cmake
+lib/cmake/MEngine/MEngineTargets.cmake
+lib/libmengine_shared.so.0.1.0
+lib/libmengine_static.a
