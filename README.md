@@ -121,6 +121,12 @@ The accepted M1 source snapshot is frozen at Git tag `mengine-m1-accepted` (tagg
 
 **M2 is IN PROGRESS / NOT ACCEPTED.** Increment 1 (portable RHI contracts) remains complete and CPU-tested. Increment 2 source is now implemented: an internal `rhi_vulkan` backend target, real Vulkan 1.1 instance/physical-device inspection and selection, required-feature validation, logical-device/queue creation, SDL3 Vulkan surface bridging, surface-format/present-mode/capability queries, and the `mengine_gpu_report` JSON tool. The common public RHI headers remain free of Vulkan and SDL types. The accepted M1 direct renderer source remains present and unchanged; `Sdl3Window` now additionally implements the private surface-provider bridge used by the adapter.
 
+### Increment 2 Arch run reconciliation (user-supplied result)
+
+The user reports that Arch run `20261222T101917Z-30908` produced `PASS=15 FAIL=6 SKIPPED/PENDING=2`. The raw directory `/home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T101917Z-30908` was not present in the supplied archive or the available file library. The six operation names, exact commands, exit codes and logs—and the identities/reasons for the two skips—are therefore unavailable. They are not diagnosed or counted as Debian results. See `docs/m2/increments/INCREMENT_02_FAILURE_ANALYSIS.md`; the existing run directory must be attached before those failures can be mapped to root causes.
+
+Static review found that the GPU report tool currently returns CTest's skip code `77` for any SDL initialization/window creation error. That could hide a genuine runtime failure as a skip when a display session is present. This C++ issue is recorded but was not changed without the requested operation-level Arch failure evidence; it is not attributed to any of the six unknown failures. The Arch script's final JSON/Markdown reports include each operation and label any run with skips `INCOMPLETE_SKIPPED_OR_PENDING` (exit `3` if there are no failures).
+
 ### Increment 2 verification boundary
 
 Development environment: Debian GNU/Linux 13 x86-64, GCC/G++ 14.2.0, Clang/Clang++ 17.0.0, CMake 3.31.6, Ninja 1.12.1, Python 3.13.5. Fresh core-only Debug/Release builds passed under both compilers (9/9 CTests each; 36/36 total). Eight independent downstream consumer builds/runs passed across static/shared SDKs and both compilers/configurations. The capability JSON serializer and example fixture passed the Python validator and JSON Schema draft 2020-12 validation. Public RHI header boundaries passed.

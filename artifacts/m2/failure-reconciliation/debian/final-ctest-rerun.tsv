@@ -1,0 +1,4 @@
+gcc-debug	9	PASS
+gcc-release	9	PASS
+clang-debug	9	PASS
+clang-release	9	PASS

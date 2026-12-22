@@ -1,0 +1,47 @@
+MENGINE M2 INCREMENT 2 — DEBIAN FAILURE-RECONCILIATION COMMAND LEDGER
+
+Environment:
+  OS: Debian GNU/Linux 13 (trixie), x86-64
+  Kernel: Linux 6.18.64
+  GCC/G++: 14.2.0 (/usr/bin/gcc, /usr/bin/g++)
+  Clang/Clang++: 17.0.0 (/usr/local/swift/usr/bin/clang, /usr/local/swift/usr/bin/clang++)
+  CMake: 3.31.6
+  Ninja: 1.12.1
+  Python: 3.13.5
+  SDL3 development package: unavailable
+  Vulkan development headers: unavailable
+  Vulkan loader runtime: libvulkan.so.1 available
+  /dev/dri: unavailable
+
+The four build directories were freshly created for this reconciliation, with graphics OFF and CPU tests ON. Build outputs use actual compiler executable paths, corroborated by CMake compiler-identification files and verbose build commands.
+
+GCC Debug:
+  cmake -S . -B artifacts/m2/failure-reconciliation/debian/build/gcc-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+  cmake --build artifacts/m2/failure-reconciliation/debian/build/gcc-debug --verbose -j2
+  ctest --test-dir artifacts/m2/failure-reconciliation/debian/build/gcc-debug --output-on-failure --output-junit artifacts/m2/failure-reconciliation/debian/gcc-debug-ctest-final.xml
+
+GCC Release:
+  cmake -S . -B artifacts/m2/failure-reconciliation/debian/build/gcc-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+  cmake --build artifacts/m2/failure-reconciliation/debian/build/gcc-release --verbose -j2
+  ctest --test-dir artifacts/m2/failure-reconciliation/debian/build/gcc-release --output-on-failure --output-junit artifacts/m2/failure-reconciliation/debian/gcc-release-ctest-final.xml
+
+Clang Debug:
+  cmake -S . -B artifacts/m2/failure-reconciliation/debian/build/clang-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/usr/local/swift/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/local/swift/usr/bin/clang++ -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+  cmake --build artifacts/m2/failure-reconciliation/debian/build/clang-debug --verbose -j2
+  ctest --test-dir artifacts/m2/failure-reconciliation/debian/build/clang-debug --output-on-failure --output-junit artifacts/m2/failure-reconciliation/debian/clang-debug-ctest-final.xml
+
+Clang Release:
+  cmake -S . -B artifacts/m2/failure-reconciliation/debian/build/clang-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=/usr/local/swift/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/local/swift/usr/bin/clang++ -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+  cmake --build artifacts/m2/failure-reconciliation/debian/build/clang-release --verbose -j2
+  ctest --test-dir artifacts/m2/failure-reconciliation/debian/build/clang-release --output-on-failure --output-junit artifacts/m2/failure-reconciliation/debian/clang-release-ctest-final.xml
+
+Installed SDK consumer matrix:
+  For each compiler/configuration, the static and shared consumer projects were independently built against a clean installed prefix and executed. See *-install.log, *-consumer-*-configure.log, *-consumer-*-build-final.log and *-consumer-*-run-final.log.
+
+Script checks:
+  bash -n scripts/archlinux_m2_increment02_verify.sh
+  ./scripts/archlinux_m2_increment02_verify.sh  # Expected host-guard rejection on Debian; exit 2, not an Arch verification.
+
+Graphics-enabled configure attempt:
+  cmake -S . -B artifacts/m2/increment-02/graphics-configure-debian-blocked -G Ninja -DMENGINE_BUILD_GRAPHICS=ON -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_GRAPHICS_RUNTIME_TESTS=ON
+  Result: blocked at find_package(SDL3 3.2 CONFIG REQUIRED); SDL3 development package metadata is absent. Vulkan headers are also absent. No graphics translation unit was compiled.

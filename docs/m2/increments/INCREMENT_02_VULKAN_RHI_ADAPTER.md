@@ -51,14 +51,14 @@ mengine_gpu_report --gpu integrated --output gpu-capabilities-surface.json
 mengine_gpu_report --validation required --output gpu-capabilities-validated.json
 ```
 
-Exit codes: `0` selected logical device created and report written (and the surface swapchain smoke succeeded when surface-backed); `1` initialization/query/report I/O failure; `2` command-line error; `3` no compatible selected device (a report is written); `4` surface swapchain smoke failed (a report is written); `77` no physical device enumerated, SDL surface unavailable or drawable extent capability-limited (where possible a partial report is written). A headless report never claims presentation compatibility.
+Exit codes in the current source: `0` selected logical device created and report written (and the surface swapchain smoke succeeded when surface-backed); `1` Vulkan initialization/query or report I/O failure; `2` command-line error; `3` no compatible selected device (a report is written); `4` surface swapchain smoke failed (a report is written); `77` no physical Vulkan device enumerated, SDL initialization/window creation failure, or a valid surface has a capability-limited zero drawable extent (where possible a partial report is written). Static review flagged that the SDL initialization failure currently shares the CTest skip code `77`; this may hide a real SDL/runtime failure as a skip and is pending correlation with the unavailable Arch run logs. A headless report never claims presentation compatibility.
 
 ## Verification status and limitations
 
 - Debian CPU-only build/test of the serializer, portable RHI contracts, selection policies and public-header boundary is performed and recorded under `artifacts/m2/increment-02/`.
 - The Vulkan adapter and SDL3 source were statically reviewed, but **were not compiled** in this Debian workspace because SDL3 development metadata and Vulkan headers are absent.
 - No Vulkan runtime device, physical GPU, SDL surface, logical device or capability report containing actual device data was produced in this workspace.
-- The supplied Arch environment is not accessible from this workspace. Graphics build, runtime enumeration, surface, validation and M1 regression require user execution of the Arch verification script.
+- The supplied Arch environment is not accessible from this workspace. The user reports a run with `PASS=15 FAIL=6 SKIPPED/PENDING=2` at run ID `20261222T101917Z-30908`, but its raw report/log directory was not present in the supplied project archive or accessible file library. Individual failures cannot yet be diagnosed. See `INCREMENT_02_FAILURE_ANALYSIS.md`.
 - The source implementation is not declared complete/accepted until graphics compilation and runtime smoke tests pass on Arch.
 
 ## Capability semantics and build identity
@@ -66,3 +66,9 @@ Exit codes: `0` selected logical device created and report written (and the surf
 The report's `build_identity` is populated from the configured engine version and CMake build configuration (for example `0.1.0-Debug`) when provided at compile time. It is not a Git commit identifier. The backend object target is compiled with hidden symbol visibility so its implementation classes do not expand the installed public SDK ABI.
 
 A compute-capable queue family is a physical queue capability. `compute_commands` may therefore be `supported=true` while `enabled=false`: Increment 2 creates/discovers queue topology but does not expose command recording, submission or dispatch. The typed `IComputeCommands`/execution path remains deferred to Increment 5. Similar distinctions apply to asynchronous transfer submission and timestamp-query execution.
+
+## Arch failure-analysis status (2026-12-22)
+
+The user reports run `20261222T101917Z-30908` with `PASS=15 FAIL=6 SKIPPED/PENDING=2`. Its raw evidence was not included in the latest source archive or accessible Library material. The six operation names, exact subcommands, exit codes, error messages and two skip identities remain unknown. See `INCREMENT_02_FAILURE_ANALYSIS.md`; no Vulkan adapter correction is attributed to these unknown results.
+
+Static inspection flagged one independent CLI status issue: failure to initialize/create the hidden SDL3 window currently returns skip code `77`, which could mask a real SDL/runtime failure when a display is available. No C++ change was made without the requested Arch operation-level failure evidence. After the raw logs are available, distinguish no-display capability absence from an SDL/window failure and add a targeted regression. The verifier report's skip/exit classification was improved separately.

@@ -1,0 +1,142 @@
+{
+  "run_id": "20261222T114109Z-37334",
+  "host_os_id": "arch",
+  "host_os_name": "Arch Linux",
+  "host_architecture": "x86_64",
+  "arch_guard_passed": true,
+  "scope": "M2 Increment 2 Vulkan backend and capability report",
+  "passed_operations": 15,
+  "failed_operations": 6,
+  "skipped_or_pending": 2,
+  "overall": "FAIL",
+  "exit_code": 1,
+  "operations": [
+    {
+      "status": "PASS",
+      "name": "host",
+      "detail": "Arch Linux x86_64 detected"
+    },
+    {
+      "status": "PASS",
+      "name": "toolchain",
+      "detail": "GCC, Clang, CMake, Ninja and Python are available"
+    },
+    {
+      "status": "PASS",
+      "name": "sdl3",
+      "detail": "SDL3 3.4.22"
+    },
+    {
+      "status": "PASS",
+      "name": "vulkan",
+      "detail": "Vulkan 1.4.370"
+    },
+    {
+      "status": "PASS",
+      "name": "vulkan-headers",
+      "detail": "Vulkan headers present"
+    },
+    {
+      "status": "FAIL",
+      "name": "vulkan-loader",
+      "detail": "Vulkan loader shared library not found by ldconfig"
+    },
+    {
+      "status": "PASS",
+      "name": "shader-tool",
+      "detail": "Shader compiler available"
+    },
+    {
+      "status": "PASS",
+      "name": "spirv-val",
+      "detail": "SPIR-V validator available"
+    },
+    {
+      "status": "PASS",
+      "name": "vulkaninfo",
+      "detail": "vulkaninfo --summary completed"
+    },
+    {
+      "status": "PASS",
+      "name": "icd-manifests",
+      "detail": "ICD manifests found; contents preserved"
+    },
+    {
+      "status": "PASS",
+      "name": "validation-layer",
+      "detail": "Khronos validation layer manifest found"
+    },
+    {
+      "status": "PASS",
+      "name": "drm",
+      "detail": "DRM nodes listed; see drm-permissions.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-debug-configure",
+      "detail": "Fresh graphics-enabled CMake configuration; compiler cache captured"
+    },
+    {
+      "status": "FAIL",
+      "name": "gcc-debug-build",
+      "detail": "See gcc-debug-build-verbose.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-release-configure",
+      "detail": "Fresh graphics-enabled CMake configuration; compiler cache captured"
+    },
+    {
+      "status": "FAIL",
+      "name": "gcc-release-build",
+      "detail": "See gcc-release-build-verbose.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-debug-configure",
+      "detail": "Fresh graphics-enabled CMake configuration; compiler cache captured"
+    },
+    {
+      "status": "FAIL",
+      "name": "clang-debug-build",
+      "detail": "See clang-debug-build-verbose.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-release-configure",
+      "detail": "Fresh graphics-enabled CMake configuration; compiler cache captured"
+    },
+    {
+      "status": "FAIL",
+      "name": "clang-release-build",
+      "detail": "See clang-release-build-verbose.log"
+    },
+    {
+      "status": "FAIL",
+      "name": "gpu-report-headless",
+      "detail": "GPU report executable missing from GCC Debug build"
+    },
+    {
+      "status": "SKIPPED",
+      "name": "gpu-report-surface",
+      "detail": "No display variables or GPU report executable"
+    },
+    {
+      "status": "SKIPPED",
+      "name": "m1-direct-triangle",
+      "detail": "Set MENGINE_RUN_M1_TRIANGLE=1 in a graphical session to run the interactive M1 regression"
+    }
+  ],
+  "log_files": [
+    "clang-debug-build-verbose.log",
+    "clang-debug-configure.log",
+    "clang-release-build-verbose.log",
+    "clang-release-configure.log",
+    "gcc-debug-build-verbose.log",
+    "gcc-debug-configure.log",
+    "gcc-release-build-verbose.log",
+    "gcc-release-configure.log",
+    "vulkaninfo-summary.log"
+  ],
+  "results_file": "results.tsv"
+}

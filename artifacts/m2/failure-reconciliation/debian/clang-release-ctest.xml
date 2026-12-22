@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="9"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-12-22T10:32:39"
+	>
+	<testcase name="mengine.core-input-lifecycle" classname="mengine.core-input-lifecycle" time="0.00188011" status="run">
+		<properties/>
+		<system-out>[INFO] [core] Engine initialized (/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/src/core/engine.cpp:135)
+[INFO] [core] Engine initialized (/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/src/core/engine.cpp:135)
+core, input-state and lifecycle tests passed
+</system-out>
+	</testcase>
+	<testcase name="mengine.gpu-selection-policy" classname="mengine.gpu-selection-policy" time="0.00195869" status="run">
+		<properties/>
+		<system-out>synthetic GPU selection policy tests passed
+</system-out>
+	</testcase>
+	<testcase name="mengine.queue-family-selection" classname="mengine.queue-family-selection" time="0.00188434" status="run">
+		<properties/>
+		<system-out>Queue-family selection tests passed (4 scenarios)
+</system-out>
+	</testcase>
+	<testcase name="mengine.vulkan-capability-report-serializer" classname="mengine.vulkan-capability-report-serializer" time="0.00159485" status="run">
+		<properties/>
+		<system-out>Capability JSON serializer tests passed (escaping, nullability, deterministic output).
+</system-out>
+	</testcase>
+	<testcase name="mengine.vulkan-capability-report-json-valid" classname="mengine.vulkan-capability-report-json-valid" time="0.816346" status="run">
+		<properties/>
+		<system-out>Validated capability report JSON: /mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/artifacts/m2/failure-reconciliation/debian/build/clang-release/vulkan-capability-report-fixture.json (1 device records)
+</system-out>
+	</testcase>
+	<testcase name="mengine.rhi-portable-contracts" classname="mengine.rhi-portable-contracts" time="0.00279824" status="run">
+		<properties/>
+		<system-out>RHI portable contract tests passed (7 groups)
+</system-out>
+	</testcase>
+	<testcase name="mengine.rhi-public-header-native-boundary" classname="mengine.rhi-public-header-native-boundary" time="0.0103264" status="run">
+		<properties/>
+		<system-out>-- Public RHI header boundary passed (/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/include/mengine/rendering/backend.hpp;/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/include/mengine/rendering/capabilities.hpp;/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/include/mengine/rendering/device.hpp;/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/include/mengine/rendering/error.hpp;/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/include/mengine/rendering/execution.hpp;/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/include/mengine/rendering/extensions.hpp;/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/include/mengine/rendering/pipeline.hpp;/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/include/mengine/rendering/presentation.hpp;/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/include/mengine/rendering/render_pass.hpp;/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/include/mengine/rendering/resource.hpp;/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/include/mengine/rendering/rhi.hpp)
+</system-out>
+	</testcase>
+	<testcase name="mengine.c-abi-static" classname="mengine.c-abi-static" time="0.00191414" status="run">
+		<properties/>
+		<system-out>[INFO] [core] Engine initialized (/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/src/core/engine.cpp:135)
+C ABI tests passed
+</system-out>
+	</testcase>
+	<testcase name="mengine.c-abi-shared" classname="mengine.c-abi-shared" time="0.00252962" status="run">
+		<properties/>
+		<system-out>[INFO] [core] Engine initialized (/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/src/core/engine.cpp:135)
+C ABI tests passed
+</system-out>
+	</testcase>
+</testsuite>

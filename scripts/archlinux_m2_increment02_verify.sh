@@ -73,20 +73,8 @@ capture_environment() {
 }
 
 write_report() {
-    cat > "$OUT/REPORT.md" <<REPORT
-# MEngine M2 Increment 2 — Arch Linux Verification
-
-- Run ID: $RUN_ID
-- Host: $HOST_PRETTY_NAME ($HOST_ARCH); Arch host guard must pass before this is Arch verification evidence
-- Scope: Vulkan RHI adapter, physical-device discovery/selection, SDL surface and runtime GPU capability JSON.
-- PASS operations: $passed
-- FAIL operations: $failed
-- SKIPPED/PENDING operations: $skipped
-
-Individual operations and exact logs are indexed by results.tsv. Compiler configure/build logs, CTest logs/XML, SDK installation and consumer logs, and real runtime JSON reports are preserved in this directory.
-
-No skipped operation is treated as passed. A headless report does not establish presentation compatibility. Surface checks require the running display session. A report is physical runtime evidence only when a real Vulkan loader and ICD successfully enumerate the device.
-REPORT
+    # Keep the human and machine reports self-contained: every operation and
+    # its exact detail is copied from results.tsv into REPORT.json and REPORT.md.
     python3 - "$OUT" "$RUN_ID" "$passed" "$failed" "$skipped" <<'PY'
 import json, pathlib, platform, sys
 out = pathlib.Path(sys.argv[1])
@@ -98,19 +86,59 @@ try:
             os_release[key] = value.strip().strip('"')
 except OSError:
     pass
+operations = []
+results_path = out / "results.tsv"
+if results_path.exists():
+    for line in results_path.read_text(encoding="utf-8").splitlines():
+        parts = line.split("\t", 2)
+        if len(parts) == 3:
+            operations.append({"status": parts[0], "name": parts[1], "detail": parts[2]})
+failed = int(sys.argv[4])
+skipped = int(sys.argv[5])
+arch_guard_passed = os_release.get("ID") == "arch" and platform.system() == "Linux" and platform.machine() == "x86_64"
+exit_code = 2 if not arch_guard_passed else (1 if failed else (3 if skipped else 0))
 report = {
     "run_id": sys.argv[2],
     "host_os_id": os_release.get("ID", "unknown"),
     "host_os_name": os_release.get("PRETTY_NAME", platform.system()),
     "host_architecture": platform.machine(),
-    "arch_guard_passed": os_release.get("ID") == "arch" and platform.system() == "Linux" and platform.machine() == "x86_64",
+    "arch_guard_passed": arch_guard_passed,
     "scope": "M2 Increment 2 Vulkan backend and capability report",
     "passed_operations": int(sys.argv[3]),
-    "failed_operations": int(sys.argv[4]),
-    "skipped_or_pending": int(sys.argv[5]),
-    "overall": "FAIL" if int(sys.argv[4]) else ("PASS_WITH_SKIPS" if int(sys.argv[5]) else "PASS"),
+    "failed_operations": failed,
+    "skipped_or_pending": skipped,
+    "overall": "FAIL" if failed else ("INCOMPLETE_SKIPPED_OR_PENDING" if skipped else "PASS"),
+    "exit_code": exit_code,
+    "operations": operations,
+    "log_files": sorted(p.name for p in out.glob("*.log")),
+    "results_file": "results.tsv",
 }
 (out / "REPORT.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+md = [
+    "# MEngine M2 Increment 2 — Verification Report",
+    "",
+    f"- Run ID: {sys.argv[2]}",
+    f"- Host: {report['host_os_name']} ({report['host_architecture']})",
+    f"- Arch host guard: {'PASS' if report['arch_guard_passed'] else 'FAIL'}",
+    f"- PASS operations: {sys.argv[3]}",
+    f"- FAIL operations: {sys.argv[4]}",
+    f"- SKIPPED/PENDING operations: {sys.argv[5]}",
+    f"- Overall: {report['overall']}",
+    f"- Script exit code: {exit_code}",
+    "",
+    "| Status | Operation | Detail |",
+    "|---|---|---|",
+]
+for op in operations:
+    detail = op["detail"].replace("|", "\\|")
+    md.append(f"| {op['status']} | {op['name']} | {detail} |")
+md += [
+    "",
+    "Individual command logs and CTest XML are retained in this run directory.",
+    "Skipped operations are not passes. A run with skips is INCOMPLETE and exits 3 when there are no failures.",
+    "A headless report does not establish presentation compatibility. A physical-device result requires actual loader/ICD enumeration.",
+]
+(out / "REPORT.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 PY
 }
 
@@ -276,5 +304,7 @@ fi
 write_report
 printf 'Increment 2 evidence: %s\nPASS=%s FAIL=%s SKIPPED/PENDING=%s\n' "$OUT" "$passed" "$failed" "$skipped"
 if ((failed)); then exit 1; fi
-if ((skipped)); then exit 0; fi
+# A run with skipped/pending requirements is not a fully successful run.
+# Exit 3 is distinct from operation failure (1) and host guard failure (2).
+if ((skipped)); then exit 3; fi
 exit 0

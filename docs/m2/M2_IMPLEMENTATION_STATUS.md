@@ -1,7 +1,7 @@
 # M2 Implementation Status
 
 **Overall:** `IN_PROGRESS — M1 ACCEPTED / M2 NOT ACCEPTED`  
-**Completed increments:** 1 complete; 2 source implemented with graphics verification pending  
+**Completed increments:** 1 complete; 2 source implemented with graphics verification pending; reported Arch run has six failures and two skipped/pending operations whose raw evidence is not yet available  
 **Development environment:** Debian GNU/Linux 13 x86-64  
 **Target environment:** user-managed Arch Linux x86-64; not accessible from this workspace.
 
@@ -10,7 +10,7 @@
 | Increment | Work package | Status | Evidence boundary |
 |---:|---|---|---|
 | 1 | Portable RHI contracts, backend identities and capabilities | `COMPLETED — CPU TESTED (DEBIAN)` | Four GCC/Clang Debug/Release core-only builds; 9/9 CTests each in the current combined suite; installed consumer evidence in increment-02 matrix |
-| 2 | Vulkan 1.1 backend adapter and runtime capability report | `SOURCE IMPLEMENTED — CPU SERIALIZER/POLICY TESTED; GRAPHICS BUILD/RUNTIME PENDING ARCH` | Real Vulkan/SDL3 implementation source exists in private backend modules; capability JSON serializer and synthetic fixture tested. Graphics configure stopped at missing SDL3 package; native translation units not compiled. No Vulkan device report generated in Debian. |
+| 2 | Vulkan 1.1 backend adapter and runtime capability report | `SOURCE IMPLEMENTED — ARCH RUN REPORTED 15 PASS / 6 FAIL / 2 SKIPPED; FAILURE ANALYSIS OPEN` | The user reports Arch run `20261222T101917Z-30908` as 15/6/2, but raw `REPORT.md`, `REPORT.json`, `results.tsv` and operation logs are absent from the supplied package. The six failures and two skips cannot be diagnosed without them. On Debian, the core-only matrix passes; SDL3/Vulkan translation units remain uncompiled because required development packages are absent. |
 | 3 | Resource identity registry and CPU/GPU ownership bookkeeping | `PENDING` | Resource identity value types exist from Increment 1; registry/ownership behavior is not implemented |
 | 4 | Vulkan buffers, textures, views, samplers and allocation | `PENDING` | No full Vulkan resource implementation |
 | 5 | Command context, queue/executor, frame contexts and completion | `PENDING` | No command submission/completion implementation |
@@ -65,3 +65,11 @@ The script writes to `artifacts/m2/archlinux/<UTC-run-id>/` and uses no sudo, pa
 - The accepted M1 archive SHA-256 remains `be5927b242223422a99b90912afe9d53f4245fe8af5ec9572fe7da6c1ae3ef4e`.
 - `dependencies/lock.json` remains unchanged and `NOT_FROZEN`.
 - No Git/GitHub operation was performed.
+
+## User-reported Arch Increment 2 run — raw evidence pending
+
+The user reports Arch run `20261222T101917Z-30908` as `PASS=15 FAIL=6 SKIPPED/PENDING=2`. The target path is `/home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T101917Z-30908`, which is on the user's separate Arch computer and is not mounted in this Debian workspace. The supplied M2 ZIP and available library files did not contain that run's `REPORT.md`, `REPORT.json`, `results.tsv` or individual failure logs. Therefore all six failures and both skips remain unclassified. No cause is inferred from the aggregate. The exact missing-evidence requirements and packaging command are in `docs/m2/increments/INCREMENT_02_FAILURE_ANALYSIS.md`.
+
+A separate static source-review issue remains open: `mengine_gpu_report` currently returns CTest skip code `77` for SDL initialization/window-creation errors. This could mask a real runtime error as a skip when a display is available. It was not changed without the missing Arch operation-level evidence and is not attributed to any of the six failures. The Arch verifier's final report includes per-operation detail and returns `3` for a no-failure run containing skips/pending operations; its JSON overall status is `INCOMPLETE_SKIPPED_OR_PENDING`.
+
+Latest Debian-only verification rerun: GCC Debug/Release and Clang Debug/Release each pass 9/9 CTests (36/36); all eight installed static/shared SDK consumers pass. Graphics-enabled compilation remains blocked by absent SDL3 development metadata/headers and Vulkan headers. See `artifacts/m2/failure-reconciliation/debian/`.

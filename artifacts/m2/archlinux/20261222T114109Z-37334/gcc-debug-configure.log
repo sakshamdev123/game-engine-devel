@@ -1,0 +1,25 @@
+$ cmake -S /home/peel/Music/MEngine -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T114109Z-37334/build/gcc-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DMENGINE_BUILD_GRAPHICS=ON -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_GRAPHICS_RUNTIME_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+-- The C compiler identification is GNU 16.2.1
+-- The CXX compiler identification is GNU 16.2.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found PkgConfig: /usr/bin/pkg-config (found version "3.0.11")
+-- Found Vulkan: /usr/lib/libvulkan.so (found suitable version "1.4.370", minimum required is "1.1") found components: glslc glslangValidator
+-- MEngine graphics: ON
+-- MEngine shader compiler: glslc
+-- Configuring done (0.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T114109Z-37334/build/gcc-debug
+
+EXIT_CODE=0

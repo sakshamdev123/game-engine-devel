@@ -101,6 +101,14 @@ The formal criteria from ADR-020 are met based on the supplied Arch graphics mat
 | 12 — Minimal forward 3D renderer | Pending | Not implemented |
 | 13 — Benchmarks, captures and backend conformance | Pending | Not implemented |
 
+### Increment 2 Arch failure reconciliation
+
+The user reports the Arch run `20261222T101917Z-30908` as `PASS=15 FAIL=6 SKIPPED/PENDING=2`. The raw run directory and individual logs were not included in the supplied project archive or available file library. The six failures and two skipped operations remain unclassified and are not represented as Debian results. See `docs/m2/increments/INCREMENT_02_FAILURE_ANALYSIS.md`.
+
+Static review flagged that SDL initialization/window creation failure in `mengine_gpu_report` currently returns skip code `77`, potentially hiding a genuine runtime failure. This remains open pending correlation with the raw Arch logs; no speculative graphics-source change was made. The verifier now labels skipped runs `INCOMPLETE_SKIPPED_OR_PENDING` and returns exit `3` if there are skips and no failures.
+
+Debian verification remains core-only: GCC Debug/Release and Clang Debug/Release each pass 9/9 CTests, with 8/8 installed static/shared downstream consumers. Graphics compilation/runtime remain pending actual Arch logs.
+
 ### Increment 2 implementation scope
 
 Implemented source includes the internal `rhi_vulkan` CMake object target, actual Vulkan 1.1 instance and physical-device discovery, identity/UUID/driver/queue/format/memory/limit/feature/extension/surface capability queries, vendor-neutral selection, request-feature validation before device ranking, logical-device and queue creation, an SDL3 surface provider bridge, optional validation/debug messaging and the `mengine_gpu_report` command-line tool with versioned JSON output and schema. A synthetic report fixture and serializer/JSON tests are included. The common public RHI headers do not include Vulkan, SDL, GL, GLES, WebGPU or browser SDK headers.

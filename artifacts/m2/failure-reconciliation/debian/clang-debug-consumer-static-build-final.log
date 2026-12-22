@@ -1,0 +1,5 @@
+Change Dir: '/mnt/data/MEngine-M2-Dev-Inc02-audit/MEngine/artifacts/m2/failure-reconciliation/debian/consumers/clang-debug-static'
+
+Run Build Command(s): /usr/bin/ninja -v -j 2
+ninja: no work to do.
+

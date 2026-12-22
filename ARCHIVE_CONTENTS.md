@@ -42,3 +42,10 @@ The Increment 2 report command is source-implemented. The Debian environment use
 - No Increment 3–13 implementation is included.
 - No Git/GitHub operations were performed; Git history is not needed for this source-only handoff.
 - Build caches, object files, staging prefixes and temporary binaries are excluded.
+
+
+## Increment 2 failure reconciliation
+
+- `docs/m2/increments/INCREMENT_02_FAILURE_ANALYSIS.md` records the user-reported Arch 15/6/2 summary and the missing per-operation evidence.
+- `artifacts/m2/failure-reconciliation/debian/` contains fresh Debian-only core test and downstream consumer evidence.
+- No raw Arch run `20261222T101917Z-30908` is included because it was not supplied to this workspace.

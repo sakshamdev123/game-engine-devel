@@ -1,0 +1,4 @@
+# ninja log v7
+2	558	1797939679670533292	CMakeFiles/rhi_vulkan.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o	26d9e58f36d9d5cd
+558	1508	1797939680225829687	CMakeFiles/mengine_shared.dir/src/core/log.cpp.o	ee2e073fc6ecd369
+1508	2862	1797939681175395766	CMakeFiles/mengine_shared.dir/src/core/engine.cpp.o	68af9f069aee4c37

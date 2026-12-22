@@ -1,0 +1,15 @@
+OS="Debian GNU/Linux 13 (trixie)"
+KERNEL=Linux 6.18.64
+GCC=gcc (Debian 14.2.0-19) 14.2.0
+GXX=g++ (Debian 14.2.0-19) 14.2.0
+CLANG=clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+CLANGXX=clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+CMAKE=cmake version 3.31.6
+NINJA=1.12.1
+SDL3=Package sdl3 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `sdl3.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'sdl3', required by 'virtual:world', not found
+VULKAN_HEADER=no
+VULKAN_LOADER=	libvulkan.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libvulkan.so.1
+DRM=no

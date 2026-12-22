@@ -1,0 +1,40 @@
+Run ID: 20261222T114109Z-37334
+UTC: 2026-12-22T11:41:09+00:00
+OS: Arch Linux
+Architecture: x86_64
+Kernel: Linux 7.3.8-arch1-1
+gcc: gcc (GCC) 16.2.1 20260810
+g++: g++ (GCC) 16.2.1 20260810
+clang: clang version 23.1.7
+clang++: clang version 23.1.7
+cmake: cmake version 4.5.2
+ninja: /usr/bin/ninja
+python3: /usr/bin/python3
+pkg-config: /usr/bin/pkg-config
+vulkaninfo: 
+glslc: 2026.5
+glslangValidator: Glslang Version: 11:16.7.0
+spirv-val: SPIRV-Tools v2026.5 v2026.5-0-g340b4c41f
+SDL3 pkg-config: 3.4.22
+Vulkan pkg-config: 1.4.370
+WAYLAND_DISPLAY: wayland-1
+DISPLAY: :0
+XDG_SESSION_TYPE: wayland
+DRM nodes: by-path card1 renderD128 
+ICD manifests:
+/usr/share/vulkan/icd.d/intel_hasvk_icd.json
+/usr/share/vulkan/icd.d/intel_icd.json
+Explicit layer manifests:
+/usr/share/vulkan/explicit_layer.d/VkLayer_khronos_validation.json
+Package records (informational; no package manager mutation):
+gcc 16.2.1+r23+gd564253eb6c8-1
+clang 23.1.7-4
+cmake 4.5.2-1
+ninja 1.13.2-3
+sdl3 3.4.22-1
+vulkan-headers 1:1.4.370.0-1
+vulkan-icd-loader 1.4.370.0-1
+vulkan-tools 1.4.370.0-1
+vulkan-validation-layers 1.4.370.0-1
+glslang 1:1.4.370.0-1
+shaderc 2026.5-1

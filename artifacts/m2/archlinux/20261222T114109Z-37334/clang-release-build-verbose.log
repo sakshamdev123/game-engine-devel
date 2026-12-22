@@ -1,0 +1,22 @@
+$ cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T114109Z-37334/build/clang-release --verbose -j2
+Change Dir: '/home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T114109Z-37334/build/clang-release'
+
+Run Build Command(s): /usr/bin/ninja -v -j 2
+[1/50] /usr/bin/clang++ -DMENGINE_BUILD_IDENTITY=\"0.1.0-Release\" -I/home/peel/Music/MEngine/include -I/home/peel/Music/MEngine/src -O3 -DNDEBUG -std=c++20 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/rhi_vulkan.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o -MF CMakeFiles/rhi_vulkan.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o.d -o CMakeFiles/rhi_vulkan.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o -c /home/peel/Music/MEngine/src/graphics/vulkan/vulkan_capability_report.cpp
+/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_capability_report.cpp:14:33: warning: implicit conversion changes signedness: 'const char' to 'const unsigned char' [-Wsign-conversion]
+   14 |     for (const unsigned char ch : value) {
+      |                              ~~ ^
+1 warning generated.
+[2/50] /usr/bin/clang++ -DMENGINE_C_BUILD=1 -DMENGINE_C_SHARED=1 -DMENGINE_HAS_SDL3=1 -DMENGINE_HAS_VULKAN=1 -DMENGINE_SHARED_BUILD=1 -Dmengine_shared_EXPORTS -I/home/peel/Music/MEngine/include -I/home/peel/Music/MEngine/src -O3 -DNDEBUG -std=c++20 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/mengine_shared.dir/src/core/log.cpp.o -MF CMakeFiles/mengine_shared.dir/src/core/log.cpp.o.d -o CMakeFiles/mengine_shared.dir/src/core/log.cpp.o -c /home/peel/Music/MEngine/src/core/log.cpp
+[3/50] /usr/bin/clang++ -DMENGINE_BUILD_IDENTITY=\"0.1.0-Release\" -I/home/peel/Music/MEngine/include -I/home/peel/Music/MEngine/src -O3 -DNDEBUG -std=c++20 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/rhi_vulkan.dir/src/graphics/vulkan/vulkan_backend.cpp.o -MF CMakeFiles/rhi_vulkan.dir/src/graphics/vulkan/vulkan_backend.cpp.o.d -o CMakeFiles/rhi_vulkan.dir/src/graphics/vulkan/vulkan_backend.cpp.o -c /home/peel/Music/MEngine/src/graphics/vulkan/vulkan_backend.cpp
+FAILED: [code=1] CMakeFiles/rhi_vulkan.dir/src/graphics/vulkan/vulkan_backend.cpp.o 
+/usr/bin/clang++ -DMENGINE_BUILD_IDENTITY=\"0.1.0-Release\" -I/home/peel/Music/MEngine/include -I/home/peel/Music/MEngine/src -O3 -DNDEBUG -std=c++20 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/rhi_vulkan.dir/src/graphics/vulkan/vulkan_backend.cpp.o -MF CMakeFiles/rhi_vulkan.dir/src/graphics/vulkan/vulkan_backend.cpp.o.d -o CMakeFiles/rhi_vulkan.dir/src/graphics/vulkan/vulkan_backend.cpp.o -c /home/peel/Music/MEngine/src/graphics/vulkan/vulkan_backend.cpp
+/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_backend.cpp:1228:27: error: no member named 'priority' in 'mengine::rendering::DeviceRejection'
+ 1228 |             if (rejection.priority == RequirementPriority::Required) reasons.push_back(rejection.reason);
+      |                 ~~~~~~~~~ ^
+1 error generated.
+[4/50] /usr/bin/clang++ -DMENGINE_C_BUILD=1 -DMENGINE_C_SHARED=1 -DMENGINE_HAS_SDL3=1 -DMENGINE_HAS_VULKAN=1 -DMENGINE_SHARED_BUILD=1 -Dmengine_shared_EXPORTS -I/home/peel/Music/MEngine/include -I/home/peel/Music/MEngine/src -O3 -DNDEBUG -std=c++20 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpedantic -Wconversion -Wshadow -MD -MT CMakeFiles/mengine_shared.dir/src/core/engine.cpp.o -MF CMakeFiles/mengine_shared.dir/src/core/engine.cpp.o.d -o CMakeFiles/mengine_shared.dir/src/core/engine.cpp.o -c /home/peel/Music/MEngine/src/core/engine.cpp
+ninja: build stopped: subcommand failed.
+
+
+EXIT_CODE=1

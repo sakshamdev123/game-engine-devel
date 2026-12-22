@@ -1,0 +1,8 @@
+gcc-debug	static	PASS
+gcc-debug	shared	PASS
+gcc-release	static	PASS
+gcc-release	shared	PASS
+clang-debug	static	PASS
+clang-debug	shared	PASS
+clang-release	static	PASS
+clang-release	shared	PASS
