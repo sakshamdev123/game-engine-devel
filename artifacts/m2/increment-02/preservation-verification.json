@@ -1,0 +1,28 @@
+{
+  "phase0_1_files_expected": 53,
+  "phase0_1_files_matching": 53,
+  "phase0_1_all_match": true,
+  "m1_archive_present": true,
+  "m1_archive_sha256": "be5927b242223422a99b90912afe9d53f4245fe8af5ec9572fe7da6c1ae3ef4e",
+  "m1_archive_sha256_matches_accepted": true,
+  "m1_original_files_unchanged_from_increment01": {
+    "src/graphics/vulkan/vulkan_context.cpp": true,
+    "src/core/engine.cpp": true,
+    "src/core/log.cpp": true,
+    "src/core/c_api.cpp": true,
+    "artifacts/m1/M1_VERIFICATION_REPORT.md": true
+  },
+  "m1_core_renderer_and_acceptance_unchanged": true,
+  "dependency_lock_sha256": "cb2d9550838b39e412239df1da701abca0c9b971a94506e4066dfb5b900931e0",
+  "dependency_lock_unchanged_from_increment01": true,
+  "dependency_lock_state": "NOT_FROZEN",
+  "sdl3_platform_surface_bridge_changed": true,
+  "source_manifest_scope": "Project source, public headers, tests, examples, scripts, CMake and documentation; generated artifacts/ are validated separately.",
+  "source_manifest_entries": 158,
+  "source_manifest_counts": {
+    "ADDED": 15,
+    "MODIFIED": 14,
+    "REMOVED": 0,
+    "UNCHANGED": 129
+  }
+}

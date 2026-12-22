@@ -72,6 +72,32 @@ if(MENGINE_BUILD_GRAPHICS)
         src/platform/sdl3_window.cpp
         src/graphics/vulkan/vulkan_context.cpp
     )
+
+    # Phase 0.1 requires independent graphics backend build targets. Keep the
+    # Vulkan adapter and its private capability-report serializer in a separate
+    # backend compilation target, then link its objects into the existing SDK
+    # variants. Native Vulkan types remain private under src/.
+    add_library(rhi_vulkan OBJECT
+        src/graphics/vulkan/vulkan_backend.cpp
+        src/graphics/vulkan/vulkan_capability_report.cpp
+    )
+    target_include_directories(rhi_vulkan PRIVATE
+        "${PROJECT_SOURCE_DIR}/include"
+        "${PROJECT_SOURCE_DIR}/src"
+    )
+    target_compile_features(rhi_vulkan PRIVATE cxx_std_20)
+    target_compile_definitions(rhi_vulkan PRIVATE
+        "MENGINE_BUILD_IDENTITY=\"${PROJECT_VERSION}-$<CONFIG>\"")
+    target_link_libraries(rhi_vulkan PRIVATE SDL3::SDL3 Vulkan::Vulkan)
+    set_target_properties(rhi_vulkan PROPERTIES
+        POSITION_INDEPENDENT_CODE ON
+        CXX_VISIBILITY_PRESET hidden
+        VISIBILITY_INLINES_HIDDEN YES)
+    if(MSVC)
+        target_compile_options(rhi_vulkan PRIVATE /W4 /permissive-)
+    else()
+        target_compile_options(rhi_vulkan PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
+    endif()
 endif()
 
 function(mengine_configure_library target)
@@ -89,6 +115,7 @@ function(mengine_configure_library target)
         VISIBILITY_INLINES_HIDDEN YES
     )
     if(MENGINE_BUILD_GRAPHICS)
+        target_sources(${target} PRIVATE $<TARGET_OBJECTS:rhi_vulkan>)
         target_compile_definitions(${target} PRIVATE MENGINE_HAS_SDL3=1 MENGINE_HAS_VULKAN=1)
         target_link_libraries(${target} PRIVATE SDL3::SDL3 Vulkan::Vulkan)
     endif()
@@ -133,6 +160,12 @@ if(MENGINE_BUILD_GRAPHICS)
     )
     add_dependencies(mengine_triangle mengine_shaders)
 
+    add_executable(mengine_gpu_report examples/gpu_report/main.cpp)
+    target_include_directories(mengine_gpu_report PRIVATE "${PROJECT_SOURCE_DIR}/src")
+    target_link_libraries(mengine_gpu_report PRIVATE mengine_static SDL3::SDL3 Vulkan::Vulkan)
+    install(TARGETS mengine_gpu_report RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+    install(FILES docs/m2/schemas/vulkan-capability-report-v1.schema.json
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/mengine/schemas)
 endif()
 
 if(MENGINE_BUILD_TESTS)
@@ -154,6 +187,28 @@ if(MENGINE_BUILD_TESTS)
     target_link_libraries(mengine_gpu_selection_tests PRIVATE mengine_static)
     mengine_enable_test_assertions(mengine_gpu_selection_tests)
     add_test(NAME mengine.gpu-selection-policy COMMAND mengine_gpu_selection_tests)
+
+    add_executable(mengine_queue_family_selection_tests tests/test_queue_family_selection.cpp)
+    target_link_libraries(mengine_queue_family_selection_tests PRIVATE mengine_static)
+    mengine_enable_test_assertions(mengine_queue_family_selection_tests)
+    add_test(NAME mengine.queue-family-selection COMMAND mengine_queue_family_selection_tests)
+
+    add_executable(mengine_vulkan_report_json_tests
+        tests/test_vulkan_capability_report.cpp
+        src/graphics/vulkan/vulkan_capability_report.cpp)
+    target_include_directories(mengine_vulkan_report_json_tests PRIVATE "${PROJECT_SOURCE_DIR}/src")
+    target_compile_features(mengine_vulkan_report_json_tests PRIVATE cxx_std_20)
+    mengine_enable_test_assertions(mengine_vulkan_report_json_tests)
+    add_test(NAME mengine.vulkan-capability-report-serializer
+        COMMAND mengine_vulkan_report_json_tests "${CMAKE_CURRENT_BINARY_DIR}/vulkan-capability-report-fixture.json")
+    set_tests_properties(mengine.vulkan-capability-report-serializer PROPERTIES FIXTURES_SETUP vulkan_report_json)
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(Python3_Interpreter_FOUND)
+        add_test(NAME mengine.vulkan-capability-report-json-valid
+            COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/validate_vulkan_capability_report.py"
+                    "${CMAKE_CURRENT_BINARY_DIR}/vulkan-capability-report-fixture.json")
+        set_tests_properties(mengine.vulkan-capability-report-json-valid PROPERTIES FIXTURES_REQUIRED vulkan_report_json)
+    endif()
 
     add_executable(mengine_rhi_contract_tests tests/rhi_cpu/test_rhi_contracts.cpp)
     target_link_libraries(mengine_rhi_contract_tests PRIVATE mengine_static)
@@ -223,6 +278,12 @@ if(MENGINE_BUILD_TESTS)
             PROPERTIES TIMEOUT 150 SKIP_RETURN_CODE 77
                        LABELS "requires-sdl3;requires-vulkan-surface;software-or-hardware"
         )
+        add_test(NAME mengine.vulkan-gpu-report-headless
+            COMMAND mengine_gpu_report --headless --output "${CMAKE_CURRENT_BINARY_DIR}/vulkan-capabilities-headless.json")
+        set_tests_properties(mengine.vulkan-gpu-report-headless PROPERTIES TIMEOUT 60 SKIP_RETURN_CODE 77 LABELS "requires-vulkan-loader;physical-or-software")
+        add_test(NAME mengine.vulkan-gpu-report-sdl-surface
+            COMMAND mengine_gpu_report --output "${CMAKE_CURRENT_BINARY_DIR}/vulkan-capabilities-surface.json")
+        set_tests_properties(mengine.vulkan-gpu-report-sdl-surface PROPERTIES TIMEOUT 60 SKIP_RETURN_CODE 77 LABELS "requires-sdl3;requires-vulkan-surface;physical-or-software")
     endif()
 endif()
 

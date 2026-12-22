@@ -1,0 +1,52 @@
+MEngine M2 Increment 2 — command and evidence ledger
+Host: Debian GNU/Linux 13 (trixie), x86_64
+GCC: /usr/bin/gcc 14.2.0; /usr/bin/g++ 14.2.0
+Clang: /usr/local/swift/usr/bin/clang 17.0.0; /usr/local/swift/usr/bin/clang++ 17.0.0
+CMake: 3.31.6; Ninja: 1.12.1; Python: 3.13.5
+
+Fresh CMake build configurations (all used MENGINE_BUILD_GRAPHICS=OFF, MENGINE_BUILD_TESTS=ON, MENGINE_BUILD_SHARED=ON):
+  cmake -S /mnt/data/m2inc02/MEngine -B /mnt/data/m2inc02/build-gcc-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+  cmake -S /mnt/data/m2inc02/MEngine -B /mnt/data/m2inc02/build-gcc-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+  cmake -S /mnt/data/m2inc02/MEngine -B /mnt/data/m2inc02/build-clang-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/usr/local/swift/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/local/swift/usr/bin/clang++ -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+  cmake -S /mnt/data/m2inc02/MEngine -B /mnt/data/m2inc02/build-clang-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=/usr/local/swift/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/local/swift/usr/bin/clang++ -DMENGINE_BUILD_GRAPHICS=OFF -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON
+
+For each configuration, after the final source changes:
+  cmake --build /mnt/data/m2inc02/build-<configuration> --parallel 2
+  ctest --test-dir /mnt/data/m2inc02/build-<configuration> --output-on-failure --output-junit artifacts/m2/increment-02/<configuration>-final-ctest.xml
+  cmake --install /mnt/data/m2inc02/build-<configuration> --prefix artifacts/m2/increment-02/stage-<configuration>
+
+For each configuration, two independent consumers were built and run outside the engine build tree:
+  cmake -S examples/consumer-static -B /mnt/data/m2inc02/final-consumer-<configuration>-static -G Ninja -DCMAKE_BUILD_TYPE=<Debug|Release> -DCMAKE_CXX_COMPILER=<matching C++ compiler> -DCMAKE_PREFIX_PATH=artifacts/m2/increment-02/stage-<configuration>
+  cmake --build /mnt/data/m2inc02/final-consumer-<configuration>-static --verbose --parallel 2
+  /mnt/data/m2inc02/final-consumer-<configuration>-static/consumer
+  (same commands with examples/consumer-shared and -shared)
+
+Additional executed checks:
+  bash -n scripts/archlinux_m2_increment02_verify.sh
+  ./scripts/archlinux_m2_increment02_verify.sh   # expected Debian host guard exit=2; not Arch verification
+  cmake -S . -B /mnt/data/m2inc02/build-graphics-debian -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DMENGINE_BUILD_GRAPHICS=ON -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_SHARED=ON -DMENGINE_BUILD_GRAPHICS_RUNTIME_TESTS=ON  # blocked at missing SDL3Config.cmake, exit=1
+  /mnt/data/m2inc02/build-gcc-debug/mengine_vulkan_report_json_tests examples/gpu_report/example-report.json  # CPU JSON fixture only
+  python3 tests/validate_vulkan_capability_report.py examples/gpu_report/example-report.json
+  JSON Schema Draft 2020-12 validation using installed jsonschema library
+
+See sibling configure/build/CTest/install/consumer logs and compiler cache files for captured outputs. Graphics-enabled backend compilation and all Vulkan runtime commands were unavailable on Debian and have not been represented as passed.
+
+Final evidence filename note:
+  Build completion logs: <configuration>-final-complete-build.log
+  Final complete CTest console logs: <configuration>-final-complete-ctest.log
+  Matching final 9-test JUnit reports: <configuration>-final-ctest-post-selection.xml
+  CTest XML reports record tests=9, failures=0, skipped=0 for each configuration.
+  The initial Clang Release combined invocation was interrupted by the execution wrapper timeout; the dedicated build was resumed, then all 9 tests passed. See CLANG_RELEASE_RESUME_NOTE.md.
+
+Final verification rerun (after Increment 2 source/documentation freeze):
+  bash -n scripts/archlinux_m2_increment02_verify.sh
+  cmake --list-presets
+  python3 -m json.tool CMakePresets.json
+  python3 tests/validate_vulkan_capability_report.py examples/gpu_report/example-report.json
+  JSON Schema Draft 2020-12 validation of the synthetic example using the installed jsonschema package
+  ctest --test-dir /mnt/data/m2inc02/build-gcc-debug --output-on-failure --output-junit artifacts/m2/increment-02/gcc-debug-final-verified-ctest.xml
+  ctest --test-dir /mnt/data/m2inc02/build-gcc-release --output-on-failure --output-junit artifacts/m2/increment-02/gcc-release-final-verified-ctest.xml
+  ctest --test-dir /mnt/data/m2inc02/build-clang-debug --output-on-failure --output-junit artifacts/m2/increment-02/clang-debug-final-verified-ctest.xml
+  ctest --test-dir /mnt/data/m2inc02/build-clang-release --output-on-failure --output-junit artifacts/m2/increment-02/clang-release-final-verified-ctest.xml
+  All four final verification reruns: 9 tests, 0 failures, 0 skips each (36/36 overall).
+  ./scripts/archlinux_m2_increment02_verify.sh -> expected exit code 2 on Debian; final host-guard evidence: artifacts/m2/archlinux/20261222T095351Z-8020/ (not Arch verification).

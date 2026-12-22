@@ -81,12 +81,43 @@ The formal criteria from ADR-020 are met based on the supplied Arch graphics mat
 - The imported archive contained no previous Git history. The repository starts with a single imported M1 snapshot commit; no earlier history was reconstructed.
 - Full freeze record: `artifacts/m1/M1_BASELINE_FREEZE.md` and `.json`.
 
-## M2 status
+## M2 implementation status
 
-**`IMPLEMENTATION IN PROGRESS — INCREMENT 1 COMPLETE; M2 NOT ACCEPTED`**
+**`M2 IN PROGRESS — INCREMENT 1 COMPLETE; INCREMENT 2 SOURCE IMPLEMENTED; M2 NOT ACCEPTED`**
 
-The user authorized M2 implementation on 2026-12-22. Increment 1 (portable RHI contracts) is implemented in `include/mengine/rendering/` and CPU-tested on Debian. It adds distinct backend identities, feature/capability records, device/queue/command/presentation contracts, resource identity and descriptor types, structured errors, logical binding/pipeline/render-pass descriptors and typed optional extensions. The RHI contracts are native-header-free; individual public headers compile independently.
+| Increment | Status | Evidence boundary |
+|---:|---|---|
+| 1 — Portable RHI contracts | Complete | Debian GCC/Clang Debug/Release CPU-only matrix; 9/9 CTests in each configuration in the current combined suite |
+| 2 — Vulkan adapter and runtime capability report | Source implemented; CPU serializer and policy tested | Vulkan/SDL translation units not compiled on Debian because SDL3/Vulkan development dependencies are absent. Runtime discovery/surface/device JSON is pending Arch execution. |
+| 3 — Resource registry and ownership | Pending | Not implemented |
+| 4 — Vulkan resource allocation | Pending | Not implemented |
+| 5 — Command execution and synchronization | Pending | Not implemented |
+| 6 — Shader tool | Pending | Not implemented |
+| 7 — Pipeline/render-pass backend | Pending | Not implemented |
+| 8 — CPU render-graph builder/compiler | Pending | Not implemented |
+| 9 — Vulkan graph executor | Pending | Not implemented |
+| 10 — Graph-backed triangle and M1 regression gate | Pending | Not implemented; M1 direct renderer retained |
+| 11 — Minimum 2D renderer | Pending | Not implemented |
+| 12 — Minimal forward 3D renderer | Pending | Not implemented |
+| 13 — Benchmarks, captures and backend conformance | Pending | Not implemented |
 
-GCC 14.2 Debug/Release and Clang 17 Debug/Release core-only builds pass. Each configuration passes 6/6 CTests. GCC and Clang installed static/shared SDK consumers build and run (4/4). This does not compile SDL3/Vulkan translation units or verify GPU behavior.
+### Increment 2 implementation scope
 
-The non-privileged `scripts/archlinux_m2_increment01_verify.sh` script is included for a fresh CPU-only Increment 1 verification on the target Arch machine; it was syntax/host-guard tested only on Debian. Increment 2 (Vulkan adapter and runtime capability report) is next and has not started. Increment 3–13 remain pending. See `docs/m2/M2_IMPLEMENTATION_STATUS.md` and `docs/m2/increments/INCREMENT_01_PORTABLE_RHI_CONTRACTS.md`. `dependencies/lock.json` remains `NOT_FROZEN`. The original Phase 0.1 files, M1 direct renderer and M1 acceptance evidence are preserved unchanged.
+Implemented source includes the internal `rhi_vulkan` CMake object target, actual Vulkan 1.1 instance and physical-device discovery, identity/UUID/driver/queue/format/memory/limit/feature/extension/surface capability queries, vendor-neutral selection, request-feature validation before device ranking, logical-device and queue creation, an SDL3 surface provider bridge, optional validation/debug messaging and the `mengine_gpu_report` command-line tool with versioned JSON output and schema. A synthetic report fixture and serializer/JSON tests are included. The common public RHI headers do not include Vulkan, SDL, GL, GLES, WebGPU or browser SDK headers.
+
+### Debian results (not Arch results)
+
+Debian GNU/Linux 13 x86-64; GCC 14.2.0, Clang 17.0.0, CMake 3.31.6 and Ninja 1.12.1. The fresh core-only GCC Debug/Release and Clang Debug/Release builds each passed 9/9 CTests (36/36 total). Eight separate installed static/shared downstream consumers built and ran across the four compiler/configuration combinations. Capability JSON serializer tests, Python structural validation, JSON Schema validation of the synthetic fixture, CMake preset parsing, public-header isolation and shell syntax passed. The Arch verifier's host guard correctly rejected Debian with exit code 2 and recorded `host_os_id=debian`.
+
+A fresh graphics-enabled CMake configuration was attempted and failed at SDL3 package discovery (`SDL3Config.cmake` not installed). `/usr/include/SDL3/SDL.h`, `/usr/include/vulkan/vulkan.h` and `/dev/dri` are absent. Therefore no SDL3/Vulkan translation unit has been compiled on Debian, and no Vulkan runtime device or physical report has been generated here. No Arch result is claimed. The capability example is synthetic and explicitly labelled.
+
+### Arch verification
+
+Run:
+
+```bash
+chmod +x scripts/archlinux_m2_increment02_verify.sh
+./scripts/archlinux_m2_increment02_verify.sh
+```
+
+Evidence will be written to `artifacts/m2/archlinux/<UTC-run-id>/`. The script runs fresh GCC/Clang Debug/Release graphics builds, CTest/XML, SDK installs/consumers and runtime headless/surface GPU-report commands. The surface report does not render a triangle. It creates, inspects and destroys a short-lived swapchain smoke-test object; it does not acquire images or present. For the accepted M1 direct renderer regression, use the optional interactive `MENGINE_RUN_M1_TRIANGLE=1` mode or manually launch the triangle from the generated GCC Debug build. M1 source and acceptance evidence remain the accepted baseline; `Sdl3Window` has only gained the private Vulkan surface-provider bridge needed for adapter integration. AMD/NVIDIA physical verification is still unperformed. `dependencies/lock.json` remains `NOT_FROZEN`.

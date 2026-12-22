@@ -1,0 +1,17 @@
+status	operation	details
+PASS	gcc-debug-core	GNU 14.2.0; graphics OFF; static/shared built; 9/9 CTests; compiler cache and logs retained
+PASS	gcc-release-core	GNU 14.2.0; graphics OFF; static/shared built; 9/9 CTests; compiler cache and logs retained
+PASS	clang-debug-core	Clang 17.0.0; graphics OFF; static/shared built; 9/9 CTests; compiler cache and logs retained
+PASS	clang-release-core	Clang 17.0.0; graphics OFF; static/shared built; 9/9 CTests; compiler cache and logs retained
+PASS	installed-sdk-consumers	8/8 independent installed static/shared consumers configured, built and ran across GCC/Clang Debug/Release
+PASS	capability-json-serializer	CPU serializer, escaping, deterministic JSON, null handling and feature supported/enabled semantics passed
+PASS	capability-json-fixture	Synthetic fixture passed Python structure validator and JSON Schema Draft 2020-12 validation
+PASS	public-header-isolation	RHI public header self-containment and native SDK boundary tests passed
+PASS	arch-script-syntax	bash -n scripts/archlinux_m2_increment02_verify.sh passed
+BLOCKED	graphics-configure-debian	Fresh graphics-enabled CMake configure stopped at missing SDL3Config.cmake; Vulkan headers also absent
+BLOCKED	arch-verifier-host-guard	Executed on Debian only; correctly exited 2 (non-Arch); no Arch tests ran
+PENDING	vulkan-source-compilation	SDL3 and Vulkan development packages unavailable on Debian; native backend translation units not compiled
+PENDING	runtime-vulkan-device-report	No Vulkan runtime/ICD verification on this workspace; no physical device JSON generated
+PENDING	sdl-surface-swapchain-smoke	Requires SDL3 display and Vulkan device; not executed on Debian
+PENDING	m1-graphics-regression	Interactive M1 renderer not run in this Debian workspace
+PENDING	amd-nvidia-hardware	No AMD/NVIDIA physical hardware tested

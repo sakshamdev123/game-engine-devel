@@ -1,6 +1,6 @@
 # MEngine — M1 baseline and M2 RHI implementation
 
-MEngine is a C++20 engine runtime with an `EngineHost`, an SDL3 platform boundary, a Vulkan 1.1 rendering backend and monolithic static/shared SDK products. The accepted M1 direct renderer remains the regression baseline while M2 adds portable RHI contracts and, in later increments, the Vulkan adapter and render graph.
+MEngine is a C++20 engine runtime with an `EngineHost`, an SDL3 platform boundary, a Vulkan 1.1 rendering backend and monolithic static/shared SDK products. The accepted M1 direct renderer remains the regression baseline while M2 incrementally adds portable RHI contracts, the Vulkan device adapter and later the render graph.
 
 ## Milestone decision
 
@@ -99,7 +99,9 @@ MEngine-M1/
 ├── examples/consumer-static/             # external static SDK consumer
 ├── examples/consumer-shared/             # external shared SDK consumer
 ├── tests/                                # CPU, policy, ABI and graphics runtime tests
-├── scripts/archlinux_m1_verify.sh        # non-privileged Arch verification workflow
+├── scripts/archlinux_m1_verify.sh        # M1 regression workflow
+├── scripts/archlinux_m2_increment01_verify.sh
+├── scripts/archlinux_m2_increment02_verify.sh # Increment 2 graphics/adapter workflow
 ├── cmake/                                # SDK package/export configuration
 ├── dependencies/                         # dependency manifest and unfrozen lock
 ├── docs/                                 # Arch guide, acceptance and ADRs
@@ -117,6 +119,40 @@ The accepted M1 source snapshot is frozen at Git tag `mengine-m1-accepted` (tagg
 
 ## M2 implementation status
 
-The conformance-audited M2 architecture was explicitly authorized for implementation on 2026-12-22. **Increment 1 — Portable RHI Contracts — is complete and CPU-tested on Debian.** Public interfaces under `include/mengine/rendering/` define backend identities, capabilities, feature requirements, device and queue contracts, resource descriptors/identities, command execution, pipeline/render-pass descriptors, presentation and typed optional extensions. GCC/Clang Debug/Release builds and CPU tests are recorded in `artifacts/m2/increment-01/`.
+**M2 is IN PROGRESS / NOT ACCEPTED.** Increment 1 (portable RHI contracts) remains complete and CPU-tested. Increment 2 source is now implemented: an internal `rhi_vulkan` backend target, real Vulkan 1.1 instance/physical-device inspection and selection, required-feature validation, logical-device/queue creation, SDL3 Vulkan surface bridging, surface-format/present-mode/capability queries, and the `mengine_gpu_report` JSON tool. The common public RHI headers remain free of Vulkan and SDL types. The accepted M1 direct renderer source remains present and unchanged; `Sdl3Window` now additionally implements the private surface-provider bridge used by the adapter.
 
-Run `chmod +x scripts/archlinux_m2_increment01_verify.sh && ./scripts/archlinux_m2_increment01_verify.sh` on Arch Linux for the CPU-only Increment 1 build/install/consumer matrix. Its evidence is written under `artifacts/m2/archlinux/<UTC-run-id>/`. This increment is contracts-only. It does not yet implement the Vulkan RHI backend, registry/deferred destruction, resource allocations, shader tool, render graph, 2D renderer or 3D renderer. SDL3/Vulkan development dependencies are absent in the Debian workspace, so graphics translation units and runtime were not compiled or run. Increment 2 is next. M2 remains **IN PROGRESS / NOT ACCEPTED**. See [`docs/m2/M2_IMPLEMENTATION_STATUS.md`](docs/m2/M2_IMPLEMENTATION_STATUS.md) and the [Increment 1 report](docs/m2/increments/INCREMENT_01_PORTABLE_RHI_CONTRACTS.md). The accepted M1 baseline and all 53 original Phase 0.1 files remain preserved unchanged.
+### Increment 2 verification boundary
+
+Development environment: Debian GNU/Linux 13 x86-64, GCC/G++ 14.2.0, Clang/Clang++ 17.0.0, CMake 3.31.6, Ninja 1.12.1, Python 3.13.5. Fresh core-only Debug/Release builds passed under both compilers (9/9 CTests each; 36/36 total). Eight independent downstream consumer builds/runs passed across static/shared SDKs and both compilers/configurations. The capability JSON serializer and example fixture passed the Python validator and JSON Schema draft 2020-12 validation. Public RHI header boundaries passed.
+
+**Graphics compilation and runtime are not verified in Debian.** This workspace has neither SDL3 development metadata/headers nor Vulkan development headers, and has no `/dev/dri`. A fresh graphics-enabled CMake configure was attempted and stopped at `find_package(SDL3 3.2 CONFIG REQUIRED)`. The Vulkan backend and SDL3 surface-provider translation units therefore have not been compiled here. No actual Vulkan instance, physical device, SDL surface, logical device or device-generated capability JSON was produced on this machine. The example report is synthetic and marked accordingly.
+
+Run the non-privileged target workflow on Arch Linux:
+
+```bash
+chmod +x scripts/archlinux_m2_increment02_verify.sh
+./scripts/archlinux_m2_increment02_verify.sh
+```
+
+The script checks the toolchain, SDL3/Vulkan headers/loader, ICD and validation layer, runs the four fresh graphics build configurations, all CTests, installs SDK variants, compiles/runs independent consumers, executes headless and SDL-surface capability-report modes, and preserves CTest XML and logs under `artifacts/m2/archlinux/<UTC-run-id>/`. It does not install packages, use sudo or change system configuration. A headless report does not prove presentation compatibility. M1's direct triangle regression is optional and interactive; set `MENGINE_RUN_M1_TRIANGLE=1` when launching the verifier in a graphical session, or run the resulting `mengine_triangle --gpu integrated` manually from the run's GCC Debug build directory.
+
+Useful post-build commands (replace `<UTC-run-id>` with the directory created by the verification script):
+
+```bash
+REPORT_BUILD="artifacts/m2/archlinux/<UTC-run-id>/build/gcc-debug"
+"$REPORT_BUILD/mengine_gpu_report" --headless --gpu integrated --output gpu-capabilities-headless.json
+"$REPORT_BUILD/mengine_gpu_report" --gpu integrated --output gpu-capabilities-surface.json
+"$REPORT_BUILD/mengine_gpu_report" --validation required --output gpu-capabilities-validated.json
+```
+
+The surface-backed report creates a hidden SDL3 Vulkan window, queries actual surface support/capabilities/formats/present modes, creates a logical device, then performs a short-lived `VkSwapchainKHR` create/query/destroy smoke test. It does not acquire images, submit drawing commands or present; persistent swapchain ownership and frame execution are deferred to later increments. The accepted M1 direct renderer remains the only established rendering/presentation path. The JSON sample at `examples/gpu_report/example-report.json` is a synthetic CPU serializer fixture, not hardware evidence. `dependencies/lock.json` remains `NOT_FROZEN`.
+
+### Increment status
+
+| Increment | Status |
+|---:|---|
+| 1 — Portable RHI contracts | `COMPLETED — CPU TESTED (DEBIAN)` |
+| 2 — Vulkan backend adapter and capability report | `SOURCE IMPLEMENTED — CPU TESTED; GRAPHICS BUILD/RUNTIME PENDING ARCH` |
+| 3–13 | `PENDING` |
+
+See `docs/m2/M2_IMPLEMENTATION_STATUS.md`, `docs/m2/increments/INCREMENT_02_VULKAN_RHI_ADAPTER.md` and `docs/m2/M2_FILE_CHANGE_REPORT.md`. M1 remains accepted; M2 has not been accepted. The complete original Phase 0.1 files and the dependency lock are preserved.

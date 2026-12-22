@@ -42,9 +42,12 @@ struct FeatureSupport {
     std::string explanation;
     std::vector<std::string> dependencies;
 
-    [[nodiscard]] bool usable() const noexcept {
-        return level != FeatureSupportLevel::Unsupported && enabled;
+    // Support is a physical/backend capability. Enablement is a logical-device
+    // decision made only after a DeviceRequest is evaluated and a device is created.
+    [[nodiscard]] bool supported() const noexcept {
+        return level == FeatureSupportLevel::Supported;
     }
+    [[nodiscard]] bool usable() const noexcept { return supported() && enabled; }
 };
 
 enum class PixelFormat : std::uint16_t {
@@ -154,7 +157,14 @@ struct BackendCapabilities {
         return it == features.end() ? nullptr : &*it;
     }
 
+    // `supports` answers whether the physical device advertises the capability.
+    // Use `enabled`/FeatureSupport::usable after logical-device creation.
     [[nodiscard]] bool supports(FeatureId feature) const noexcept {
+        const auto* item = find_feature(feature);
+        return item != nullptr && item->supported();
+    }
+
+    [[nodiscard]] bool is_enabled(FeatureId feature) const noexcept {
         const auto* item = find_feature(feature);
         return item != nullptr && item->usable();
     }

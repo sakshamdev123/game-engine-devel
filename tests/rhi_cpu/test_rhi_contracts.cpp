@@ -60,9 +60,10 @@ void test_capability_feature_validation() {
     CHECK(caps.supports(FeatureId::Rasterization));
     CHECK(!caps.supports(FeatureId::AsyncTransfer));
     CHECK(!caps.supports(FeatureId::TimestampQueries));
-    auto disabled_core_feature = caps;
-    disabled_core_feature.features.front().enabled = false;
-    CHECK(!disabled_core_feature.supports(FeatureId::Rasterization));
+    auto supported_but_not_enabled = caps;
+    supported_but_not_enabled.features.front().enabled = false;
+    CHECK(supported_but_not_enabled.supports(FeatureId::Rasterization));
+    CHECK(!supported_but_not_enabled.is_enabled(FeatureId::Rasterization));
 
     const std::vector<FeatureRequirement> required{
         {FeatureId::Rasterization, RequirementPriority::Required, "M2 raster baseline"},

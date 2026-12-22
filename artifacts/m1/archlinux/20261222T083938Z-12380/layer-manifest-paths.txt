@@ -1,2 +1,0 @@
-/usr/share/vulkan/explicit_layer.d/VkLayer_khronos_validation.json
-/usr/share/vulkan/implicit_layer.d/VkLayer_MESA_device_select.json

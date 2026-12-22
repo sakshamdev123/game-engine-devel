@@ -1,67 +1,44 @@
-# MEngine M1 Baseline + M2 Planning Review Archive Contents
+# MEngine M1 Baseline + M2 Increment 2 Development Archive Contents
 
-This package preserves the accepted M1 source baseline and adds a Phase 0.1 conformance-audited, documentation-only M2 architecture proposal. The local Git repository, full available Git history and annotated tag `mengine-m1-accepted` are included. The tag points to the imported accepted M1 snapshot. No M2 source implementation, stubs, CMake targets or dependency changes have been added.
+This archive preserves the accepted M1 source/evidence, the complete frozen Phase 0.1 package, the approved/conformance-audited M2 planning package, Increment 1 portable RHI contracts and Increment 2 Vulkan adapter/capability-report source. M2 remains in progress and not accepted.
 
-## M1 baseline
+## M1 baseline preserved
 
-- C++20 engine core and public C++/C API.
-- SDL3 platform adapter and input state.
-- Vulkan 1.1 renderer, triangle shaders/example and vendor-neutral GPU selection.
-- Static/shared SDK products, CMake install package, external consumers and tests.
-- Full approved Phase 0.1 architecture package under `planning/`, preserved byte-for-byte.
-- M1 acceptance report, machine-readable result, ADRs and accepted baseline freeze record.
+- Accepted M1 direct Vulkan 1.1 triangle renderer, SDL3 window/input, EngineHost and public C/C++ API.
+- Static/shared SDK, CMake package configuration, tests, examples and accepted M1 acceptance record.
+- Exact accepted archive under `artifacts/m1/frozen/` with SHA-256 `be5927b242223422a99b90912afe9d53f4245fe8af5ec9572fe7da6c1ae3ef4e`.
+- Original Phase 0.1 architecture package: 53 files, verified against the per-file manifest, unchanged.
 
-## M1 evidence preserved
+The M1 direct renderer source `src/graphics/vulkan/vulkan_context.cpp` remains unchanged. The existing SDL3 platform class gains a private Vulkan surface-provider implementation used by the RHI adapter; the direct M1 renderer continues to use the same platform window/input path.
 
-- Debian core-only GCC/Clang Debug/Release build, CTest, install and downstream consumer logs.
-- User-supplied Arch graphics matrix summary for run `20261221T152430Z-74179`.
-- User-supplied Intel hardware capability, triangle presentation, manual resize/swapchain generation and shutdown summary.
-- Prior automated Vulkan validation summary (zero warnings/errors), clearly separated from the manual console summary.
-- Historical Debian host-guard logs labelled as Debian, not Arch verification.
-- The original raw Arch run folder was not present in the earlier workspace archive; its absence and the provenance of summaries are documented.
+## M2 planning and Increment 1
 
-## Frozen M1 baseline identity
+- Corrected M2 scope, RHI/render-graph architecture, implementation plan, acceptance criteria, regression strategy, risk/dependency assessment, conformance matrix and ADR-027 through ADR-030.
+- Increment 1 public RHI contracts under `include/mengine/rendering/`, synthetic tests and previous build evidence.
 
-- Version: `0.1.0`.
-- Accepted archive SHA-256: `be5927b242223422a99b90912afe9d53f4245fe8af5ec9572fe7da6c1ae3ef4e`.
-- Git tag: `mengine-m1-accepted`.
-- Tagged commit: `707b95291fe1340bac8e4ec29f560ce520f46d46`.
-- Annotated tag object: `80fd92add9a965e92a056cea89d72fbea1885925`.
-- Freeze records: `artifacts/m1/M1_BASELINE_FREEZE.md` and `.json`.
-- Exact original accepted archive preserved at `artifacts/m1/frozen/MEngine-M1-ArchLinux.zip` with adjacent SHA-256 file.
+## M2 Increment 2 source
 
-The tag is an import snapshot because the accepted archive did not contain historical Git metadata. No earlier commit history was fabricated.
+- Internal backend target `rhi_vulkan`.
+- Vulkan 1.1 instance, physical-device/queue/format/memory/feature/extension/surface capability discovery.
+- Vendor-neutral GPU selection and required-feature evaluation; split graphics/presentation queue families.
+- Logical-device and actual queue creation, typed queue topology/presentation-capability extensions.
+- SDL3 Vulkan extension/surface provider bridge.
+- Runtime `mengine_gpu_report` CLI and schema-v1 JSON serializer/schema.
+- Synthetic JSON fixture and CPU serializer/validation tests.
+- Non-privileged Arch Increment 2 graphics build, SDK consumer, GPU report and runtime verification script.
 
-## Original Phase 0.1 architecture
+The Increment 2 report command is source-implemented. The Debian environment used for this package lacks SDL3 and Vulkan development headers, so the new Vulkan/SDL translation units have not been compiled here. The checked-in JSON example is synthetic, not a physical GPU report. No actual Arch build or physical GPU run is claimed by this archive.
 
-- 53 approved files under `planning/`, preserved unchanged from the M1 baseline commit.
-- `artifacts/m2/phase0_1-sha256-manifest.txt` verifies all 53 file paths and SHA-256 digests.
-- The conformance audit references the frozen commit rather than mutable working copies.
+## New verification evidence
 
-## M2 conformance-audited planning package
+`artifacts/m2/increment-02/` contains Debian 13 environment/toolchain information, GCC 14.2 and Clang 17 Debug/Release core-only configure/build logs, CTest text/XML, install logs/manifests, eight external static/shared consumer configure/build/run logs, JSON fixture and schema validation, graphics configure dependency blocker, CMake/compiler identities, and the Arch script syntax/host-guard evidence. The Arch guard report correctly identifies Debian and returns the expected non-Arch exit code.
 
-- `docs/m2/PHASE_0_1_CONFORMANCE_MATRIX.md` — subsystem and all 13 increment traceability.
-- `docs/m2/M2_SCOPE.md` — complete M2 scope and M3–M11 boundaries.
-- `docs/m2/M2_ARCHITECTURE.md` — RHI, backend capabilities, resource lifetime, graph, shader tool, capability report, 2D/3D renderer and diagnostics.
-- `docs/m2/M2_IMPLEMENTATION_PLAN.md` — 13 independently testable increments.
-- `docs/m2/M2_ACCEPTANCE_CRITERIA.md` — M2 acceptance gates, M1 regression, capture and benchmark evidence.
-- `docs/m2/M2_REGRESSION_STRATEGY.md` — retained M1 regression and environment-separated evidence.
-- `docs/m2/M2_RISKS.md` — technical risks and mitigations.
-- `docs/m2/M2_DEPENDENCY_IMPACT.md` — dependency reuse, qualification policy and alternatives.
-- `docs/m2/M2_PROPOSED_SOURCE_TREE.md` — proposed paths only; no source targets exist.
-- `docs/m2/M2_OPEN_DECISIONS.md` — explicit approval questions.
-- `docs/m2/PHASE_0_1_BASELINE_AND_STATUS.md` — baseline identity and status addendum.
-- `docs/m2/CONFORMANCE_AUDIT.md` and `artifacts/m2/CONFORMANCE_AUDIT.json` — audit findings and integrity results.
-- Proposed ADR-027 through ADR-030 under `docs/adr/`; all remain proposed and unaccepted.
+`scripts/archlinux_m2_increment02_verify.sh` writes future actual target results to `artifacts/m2/archlinux/<UTC-run-id>/`. That directory does not contain an Arch runtime result from this workspace.
 
-## Git and dependency state
+## Dependencies and scope
 
-- Includes M1 import snapshot commit, pre-audit M2 proposal commit and a separate M2 conformance-review commit.
-- The M1 annotated tag remains at the original accepted M1 commit.
-- No Git remote is configured; all commits in this package are local.
-- `dependencies/lock.json` remains `NOT_FROZEN`.
-- M2 implementation remains unauthorized and has not begun.
-
-## Excluded generated material
-
-No build caches, object files, staging prefixes or fabricated runtime evidence were added by this planning review. The package retains the accepted M1 project's evidence plus M2 planning documents and the Git metadata needed to preserve the baseline and review history.
+- Existing system dependencies only; no mandatory third-party dependency was added.
+- `dependencies/lock.json` remains `NOT_FROZEN` and unchanged.
+- No Increment 3–13 implementation is included.
+- No Git/GitHub operations were performed; Git history is not needed for this source-only handoff.
+- Build caches, object files, staging prefixes and temporary binaries are excluded.

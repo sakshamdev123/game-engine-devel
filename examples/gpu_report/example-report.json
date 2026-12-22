@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "schema_uri": "https://mengine.invalid/schemas/vulkan-capability-report-v1.json",
+  "metadata": {
+    "engine_version": "0.1.0",
+    "build_identity": "cpu-test-build",
+    "run_id": "fixture-run",
+    "generated_at_utc": "2026-12-22T00:00:00Z",
+    "backend": "Vulkan"
+  },
+  "instance": {
+    "loader_api_version": "not-queried-in-synthetic-fixture",
+    "requested_api_version": "1.1.0",
+    "extensions_available": [
+      "VK_KHR_surface",
+      "VK_EXT_debug_utils"
+    ],
+    "extensions_enabled": [],
+    "validation_layers_available": [],
+    "validation_layers_enabled": [],
+    "validation_enabled": false,
+    "validation_status": "not_requested"
+  },
+  "surface": {
+    "available": false,
+    "platform": null
+  },
+  "selection": {
+    "preference": "automatic",
+    "requested_uuid": null,
+    "selected_device_index": null,
+    "rationale": "GPU said \"hello\"\\path\nsecond line\tcontrol",
+    "logical_device_creation_status": "not_attempted",
+    "logical_device_creation_error": null
+  },
+  "presentation_swapchain_smoke": {
+    "status": "not_requested",
+    "error": null,
+    "width": null,
+    "height": null,
+    "image_count": null,
+    "image_format": null,
+    "color_space": null,
+    "present_mode": null
+  },
+  "devices": [
+    {
+      "name": "SYNTHETIC TEST DEVICE (not enumerated)",
+      "vendor_id": 65535,
+      "vendor_id_hex": "0xffff",
+      "device_id": 65535,
+      "device_id_hex": "0xffff",
+      "device_type": "synthetic",
+      "device_uuid": null,
+      "driver_version_raw": 0,
+      "driver_version": "",
+      "driver_name": null,
+      "driver_information": null,
+      "api_version": "not-queried-in-synthetic-fixture",
+      "compatible": false,
+      "selected": false,
+      "rejection_reasons": [
+        "synthetic CPU test only"
+      ],
+      "limits": {
+        "max_image_dimension_1d": 0,
+        "max_image_dimension_2d": 0,
+        "max_image_dimension_3d": 0,
+        "max_image_array_layers": 0,
+        "max_color_attachments": 0,
+        "max_vertex_input_attributes": 0,
+        "max_vertex_input_bindings": 0,
+        "max_bound_descriptor_sets": 0,
+        "max_uniform_buffer_range": 0,
+        "min_uniform_buffer_offset_alignment": 0,
+        "min_storage_buffer_offset_alignment": 0,
+        "max_storage_buffer_range": 0,
+        "min_texel_buffer_offset_alignment": 0,
+        "max_sampler_anisotropy": 0,
+        "color_sample_counts_raw": 0,
+        "depth_sample_counts_raw": 0
+      },
+      "selected_queue_families": {
+        "graphics": null,
+        "presentation": null,
+        "compute": null,
+        "transfer": null,
+        "graphics_presentation_alias": false
+      },
+      "extensions": {
+        "supported": [],
+        "enabled": []
+      },
+      "queue_families": [
+        {
+          "index": 0,
+          "queue_count": 1,
+          "graphics": true,
+          "compute": true,
+          "transfer": true,
+          "sparse_binding": false,
+          "presentation": false,
+          "timestamp_valid_bits": 0,
+          "timestamp_period_nanoseconds": 0,
+          "logical_queue_id": null
+        }
+      ],
+      "formats": [],
+      "memory": {
+        "types": [],
+        "heaps": []
+      },
+      "features": [
+        {
+          "name": "sampler_anisotropy",
+          "supported": true,
+          "requested": true,
+          "enabled": false,
+          "support_level": "supported",
+          "explanation": "supported but not enabled"
+        },
+        {
+          "name": "compute_commands",
+          "supported": true,
+          "requested": true,
+          "enabled": false,
+          "support_level": "supported",
+          "explanation": "compute-capable queue available; command submission/dispatch deferred to Increment 5"
+        },
+        {
+          "name": "async_transfer",
+          "supported": false,
+          "requested": true,
+          "enabled": false,
+          "support_level": "conditional",
+          "explanation": "conditional queue topology; submission not implemented in Increment 2"
+        }
+      ],
+      "presentation": {
+        "available": false,
+        "min_image_count": 0,
+        "max_image_count": 0,
+        "current_extent": {
+          "width": null,
+          "height": null
+        },
+        "min_extent": {
+          "width": 0,
+          "height": 0
+        },
+        "max_extent": {
+          "width": 0,
+          "height": 0
+        },
+        "supported_usages": [],
+        "formats": [],
+        "present_modes": [],
+        "presentation_queue_families": []
+      }
+    }
+  ],
+  "inspection_failures": [
+    "unavailable: \u0001"
+  ],
+  "evidence_class": "SYNTHETIC_CPU_TEST_FIXTURE_NOT_HARDWARE",
+  "notice": "Schema and JSON-escaping fixture only. No Vulkan loader, physical device, SDL surface, logical device or swapchain was queried or created."
+}

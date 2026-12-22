@@ -1,9 +1,0 @@
-{
-  "run_id": "20261222T083818Z-11353",
-  "host": "Arch Linux x86_64",
-  "scope": "M2 Increment 1 CPU-only RHI contracts",
-  "passed_operations": 26,
-  "failed_operations": 0,
-  "skipped_or_pending": 0,
-  "overall": "PASS"
-}

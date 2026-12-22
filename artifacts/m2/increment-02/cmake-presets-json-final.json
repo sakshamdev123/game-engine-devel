@@ -1,0 +1,172 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 25,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "gcc-debug",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/verification/gcc-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_COMPILER": "gcc",
+                "CMAKE_CXX_COMPILER": "g++",
+                "MENGINE_BUILD_GRAPHICS": "OFF"
+            }
+        },
+        {
+            "name": "gcc-release",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/verification/gcc-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_C_COMPILER": "gcc",
+                "CMAKE_CXX_COMPILER": "g++",
+                "MENGINE_BUILD_GRAPHICS": "OFF"
+            }
+        },
+        {
+            "name": "clang-debug",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/verification/clang-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "MENGINE_BUILD_GRAPHICS": "OFF"
+            }
+        },
+        {
+            "name": "clang-release",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/verification/clang-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "MENGINE_BUILD_GRAPHICS": "OFF"
+            }
+        },
+        {
+            "name": "arch-gcc-debug-graphics",
+            "displayName": "Arch Linux GCC Debug Graphics",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/archlinux/gcc-debug-graphics",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_COMPILER": "gcc",
+                "CMAKE_CXX_COMPILER": "g++",
+                "MENGINE_BUILD_GRAPHICS": "ON",
+                "MENGINE_BUILD_TESTS": "ON",
+                "MENGINE_BUILD_GRAPHICS_RUNTIME_TESTS": "ON",
+                "MENGINE_BUILD_SHARED": "ON"
+            }
+        },
+        {
+            "name": "arch-gcc-release-graphics",
+            "displayName": "Arch Linux GCC Release Graphics",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/archlinux/gcc-release-graphics",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_C_COMPILER": "gcc",
+                "CMAKE_CXX_COMPILER": "g++",
+                "MENGINE_BUILD_GRAPHICS": "ON",
+                "MENGINE_BUILD_TESTS": "ON",
+                "MENGINE_BUILD_GRAPHICS_RUNTIME_TESTS": "ON",
+                "MENGINE_BUILD_SHARED": "ON"
+            }
+        },
+        {
+            "name": "arch-clang-debug-graphics",
+            "displayName": "Arch Linux CLANG Debug Graphics",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/archlinux/clang-debug-graphics",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "MENGINE_BUILD_GRAPHICS": "ON",
+                "MENGINE_BUILD_TESTS": "ON",
+                "MENGINE_BUILD_GRAPHICS_RUNTIME_TESTS": "ON",
+                "MENGINE_BUILD_SHARED": "ON"
+            }
+        },
+        {
+            "name": "arch-clang-release-graphics",
+            "displayName": "Arch Linux CLANG Release Graphics",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/archlinux/clang-release-graphics",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "MENGINE_BUILD_GRAPHICS": "ON",
+                "MENGINE_BUILD_TESTS": "ON",
+                "MENGINE_BUILD_GRAPHICS_RUNTIME_TESTS": "ON",
+                "MENGINE_BUILD_SHARED": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "gcc-debug",
+            "configurePreset": "gcc-debug",
+            "verbose": true
+        },
+        {
+            "name": "gcc-release",
+            "configurePreset": "gcc-release",
+            "verbose": true
+        },
+        {
+            "name": "clang-debug",
+            "configurePreset": "clang-debug",
+            "verbose": true
+        },
+        {
+            "name": "clang-release",
+            "configurePreset": "clang-release",
+            "verbose": true
+        },
+        {
+            "name": "arch-gcc-debug-graphics",
+            "configurePreset": "arch-gcc-debug-graphics",
+            "verbose": true
+        },
+        {
+            "name": "arch-gcc-release-graphics",
+            "configurePreset": "arch-gcc-release-graphics",
+            "verbose": true
+        },
+        {
+            "name": "arch-clang-debug-graphics",
+            "configurePreset": "arch-clang-debug-graphics",
+            "verbose": true
+        },
+        {
+            "name": "arch-clang-release-graphics",
+            "configurePreset": "arch-clang-release-graphics",
+            "verbose": true
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "gcc-debug",
+            "configurePreset": "gcc-debug",
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "clang-debug",
+            "configurePreset": "clang-debug",
+            "output": {
+                "outputOnFailure": true
+            }
+        }
+    ]
+}

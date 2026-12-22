@@ -1,0 +1,4 @@
+JSON Schema Draft 2020-12 validation: PASS
+Evidence class: SYNTHETIC_CPU_TEST_FIXTURE_NOT_HARDWARE
+Surface available (synthetic fixture): True
+Presentation smoke fixture: created_and_destroyed

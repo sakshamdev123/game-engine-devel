@@ -1,0 +1,2 @@
+$ bash -n scripts/archlinux_m2_increment02_verify.sh
+EXIT_CODE=0

@@ -1,0 +1,12 @@
+{
+  "run_id": "20261222T092524Z-4091",
+  "host_os_id": "debian",
+  "host_os_name": "Debian GNU/Linux 13 (trixie)",
+  "host_architecture": "x86_64",
+  "arch_guard_passed": false,
+  "scope": "M2 Increment 2 Vulkan backend and capability report",
+  "passed_operations": 0,
+  "failed_operations": 1,
+  "skipped_or_pending": 0,
+  "overall": "FAIL"
+}

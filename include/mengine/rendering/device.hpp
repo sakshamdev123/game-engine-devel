@@ -9,7 +9,6 @@
 #include <cstdint>
 #include <memory>
 #include <optional>
-#include <memory>
 #include <string>
 #include <vector>
 
@@ -110,9 +109,24 @@ enum class ExtensionId : std::uint16_t {
     ComputeCommands,
     GpuTimestampQueries,
     NativeBackendAccess,
-    ExternalMemoryInterop
+    ExternalMemoryInterop,
+    PresentationCapabilities
 };
 
+// A physical device is an engine-owned description object. Its native handle
+// remains private to the backend and is never exposed through this interface.
+class IPhysicalDevice {
+public:
+    virtual ~IPhysicalDevice() = default;
+    [[nodiscard]] virtual BackendId backend() const noexcept = 0;
+    [[nodiscard]] virtual const PhysicalDeviceDescription& description() const noexcept = 0;
+};
+
+// Incremental device contract: only bootstrap/lifecycle semantics are mandatory.
+// Resource, command, pipeline and presentation factories are typed optional
+// extensions until their corresponding M2 increments are implemented. This
+// prevents a backend from advertising fake operations merely to satisfy a
+// premature monolithic interface.
 class IRenderDevice {
 public:
     virtual ~IRenderDevice() = default;
@@ -120,12 +134,26 @@ public:
     [[nodiscard]] virtual DeviceState state() const noexcept = 0;
     [[nodiscard]] virtual std::uint64_t device_epoch() const noexcept = 0;
     [[nodiscard]] virtual const PhysicalDeviceDescription& description() const noexcept = 0;
+    [[nodiscard]] virtual IDeviceExtension* query_extension(ExtensionId id) noexcept = 0;
+    [[nodiscard]] virtual const IDeviceExtension* query_extension(ExtensionId id) const noexcept = 0;
+};
+
+class ICommandDevice : public IDeviceExtension {
+public:
     [[nodiscard]] virtual ICommandExecutor& command_executor() noexcept = 0;
+};
+
+class IResourceFactory : public IDeviceExtension {
+public:
     [[nodiscard]] virtual RhiResult<BufferHandle> create_buffer(const BufferDesc& desc) = 0;
     [[nodiscard]] virtual RhiResult<TextureHandle> create_texture(const TextureDesc& desc) = 0;
     [[nodiscard]] virtual RhiResult<TextureViewHandle> create_texture_view(
         TextureHandle texture, const TextureViewDesc& desc) = 0;
     [[nodiscard]] virtual RhiResult<SamplerHandle> create_sampler(const SamplerDesc& desc) = 0;
+};
+
+class IPipelineFactory : public IDeviceExtension {
+public:
     [[nodiscard]] virtual RhiResult<ShaderHandle> create_shader_module(const ShaderArtifactDesc& desc) = 0;
     [[nodiscard]] virtual RhiResult<BindingGroupLayoutHandle> create_binding_group_layout(
         const BindingGroupLayoutDesc& desc) = 0;
@@ -136,19 +164,31 @@ public:
         const GraphicsPipelineDesc& desc) = 0;
     [[nodiscard]] virtual RhiResult<RenderPassHandle> create_render_pass(const RenderPassSignature& desc) = 0;
     [[nodiscard]] virtual RhiResult<FramebufferHandle> create_framebuffer(const FramebufferDesc& desc) = 0;
+};
+
+class IPresentationFactory : public IDeviceExtension {
+public:
     [[nodiscard]] virtual RhiResult<std::shared_ptr<IPresentationTarget>> create_presentation_target(
         IPlatformSurface& surface) = 0;
-    [[nodiscard]] virtual IDeviceExtension* query_extension(ExtensionId id) noexcept = 0;
-    [[nodiscard]] virtual const IDeviceExtension* query_extension(ExtensionId id) const noexcept = 0;
 };
 
 class IRenderingBackend {
 public:
     virtual ~IRenderingBackend() = default;
     [[nodiscard]] virtual BackendId backend() const noexcept = 0;
-    [[nodiscard]] virtual RhiResult<std::vector<PhysicalDeviceDescription>> enumerate_devices() = 0;
+    [[nodiscard]] virtual RhiResult<std::vector<std::shared_ptr<IPhysicalDevice>>> enumerate_physical_devices() = 0;
     [[nodiscard]] virtual RhiResult<std::unique_ptr<IRenderDevice>> create_device(
-        const PhysicalDeviceDescription& physical_device, const DeviceRequest& request) = 0;
+        const IPhysicalDevice& physical_device, const DeviceRequest& request) = 0;
+
+    // Convenience projection for tools that need serializable descriptions only.
+    [[nodiscard]] RhiResult<std::vector<PhysicalDeviceDescription>> enumerate_devices() {
+        auto physical = enumerate_physical_devices();
+        if (!physical) return RhiResult<std::vector<PhysicalDeviceDescription>>::failure(physical.error());
+        std::vector<PhysicalDeviceDescription> descriptions;
+        descriptions.reserve(physical.value().size());
+        for (const auto& item : physical.value()) descriptions.push_back(item->description());
+        return RhiResult<std::vector<PhysicalDeviceDescription>>::success(std::move(descriptions));
+    }
 };
 
 template <typename Extension>

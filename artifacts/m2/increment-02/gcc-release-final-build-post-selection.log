@@ -1,0 +1,16 @@
+[1/16] Building CXX object CMakeFiles/mengine_shared.dir/src/core/c_api.cpp.o
+[2/16] Building CXX object CMakeFiles/mengine_shared.dir/src/core/engine.cpp.o
+[3/16] Building CXX object CMakeFiles/mengine_static.dir/src/core/c_api.cpp.o
+[4/16] Linking CXX shared library libmengine_shared.so.0.1.0
+[5/16] Creating library symlink libmengine_shared.so.0 libmengine_shared.so
+[6/16] Building CXX object CMakeFiles/mengine_static.dir/src/core/engine.cpp.o
+[7/16] Linking CXX static library libmengine_static.a
+[8/16] Building CXX object CMakeFiles/mengine_gpu_selection_tests.dir/tests/test_gpu_selection.cpp.o
+[9/16] Building CXX object CMakeFiles/mengine_tests.dir/tests/test_core.cpp.o
+[10/16] Linking CXX executable mengine_tests
+[11/16] Linking CXX executable mengine_gpu_selection_tests
+[12/16] Linking CXX executable mengine_rhi_contract_tests
+[13/16] Linking CXX executable mengine_c_api_tests
+[14/16] Linking CXX executable mengine_c_api_shared_tests
+[15/16] Building CXX object CMakeFiles/mengine_queue_family_selection_tests.dir/tests/test_queue_family_selection.cpp.o
+[16/16] Linking CXX executable mengine_queue_family_selection_tests

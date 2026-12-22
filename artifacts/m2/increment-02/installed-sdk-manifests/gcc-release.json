@@ -1,0 +1,136 @@
+{
+  "configuration": "gcc-release",
+  "file_count": 26,
+  "files": [
+    {
+      "path": "include/mengine/c/mengine.h",
+      "size_bytes": 1083,
+      "sha256": "de64e328a12e276ef4a4f646a58f1c76b7fc95b6830a53f5e355949fb9b57d11"
+    },
+    {
+      "path": "include/mengine/engine.hpp",
+      "size_bytes": 1394,
+      "sha256": "d2ca1c1d0403524e933fdfded0a8774e49278dc6ac78ca72c9c056a0e6f75409"
+    },
+    {
+      "path": "include/mengine/export.h",
+      "size_bytes": 358,
+      "sha256": "43d7bd6f3d81c2d6fcb153e56f1b566987d329dfdbffab2659dbd777a6ee8ba9"
+    },
+    {
+      "path": "include/mengine/graphics/gpu_selection.hpp",
+      "size_bytes": 9405,
+      "sha256": "1807c12800dfe9836646784323e3739ec220753bda1c84ef3a0e47abdcdd9a99"
+    },
+    {
+      "path": "include/mengine/input.hpp",
+      "size_bytes": 5240,
+      "sha256": "4fa4629e5be9a9d74fb99ddd694393a616b7853679b279c75aa164f70b796ba3"
+    },
+    {
+      "path": "include/mengine/log.hpp",
+      "size_bytes": 679,
+      "sha256": "efb5934637290e1d84ade163ecaa8c1297bb2aaac2a52fdb9620d4954b9fac44"
+    },
+    {
+      "path": "include/mengine/rendering/backend.hpp",
+      "size_bytes": 1419,
+      "sha256": "9874bdceba45d76a037a368d5ae06c38f7c3c5d7bdf88eab0834a5e8ce88efa6"
+    },
+    {
+      "path": "include/mengine/rendering/capabilities.hpp",
+      "size_bytes": 8036,
+      "sha256": "8eebc1396f6543aef595f56394feb5e2444d1482f96308eac9f5c9fa04c6652f"
+    },
+    {
+      "path": "include/mengine/rendering/device.hpp",
+      "size_bytes": 8110,
+      "sha256": "63c43275160dc2e807d8d13ad96a0f324ba9ccb8728e39a4d26eb69d59721472"
+    },
+    {
+      "path": "include/mengine/rendering/error.hpp",
+      "size_bytes": 2417,
+      "sha256": "b8efda4eb98a04d8f18b5b4945085b048f1c2801e30c22b184e691cf54b28589"
+    },
+    {
+      "path": "include/mengine/rendering/execution.hpp",
+      "size_bytes": 3873,
+      "sha256": "f938f484ca43e81e0e2b6c9c6b2a34f943f34c5498966599d7d191baba368c3f"
+    },
+    {
+      "path": "include/mengine/rendering/extensions.hpp",
+      "size_bytes": 2063,
+      "sha256": "f797fe7a1d31227f98c3574bcb59c347b63164e845ea0176a2da7cde4b33620f"
+    },
+    {
+      "path": "include/mengine/rendering/pipeline.hpp",
+      "size_bytes": 4229,
+      "sha256": "4eb8bce054663a199df35a20c5c2660316a50ed6ffb7863c815676b50bc7e797"
+    },
+    {
+      "path": "include/mengine/rendering/presentation.hpp",
+      "size_bytes": 2716,
+      "sha256": "50be830a586c833b0a1a44e7ab57f7ad036ee13b620f45f16c1be327fa214f55"
+    },
+    {
+      "path": "include/mengine/rendering/render_pass.hpp",
+      "size_bytes": 1336,
+      "sha256": "9cc1b1b99f688a21cfef892dfdf7e9243fc966b9130e9320e4422ea0422b3924"
+    },
+    {
+      "path": "include/mengine/rendering/resource.hpp",
+      "size_bytes": 8567,
+      "sha256": "18c48b932e5c469096bfc714186e7e6f273fa581df58e7836858d1214c7c904d"
+    },
+    {
+      "path": "include/mengine/rendering/rhi.hpp",
+      "size_bytes": 584,
+      "sha256": "840ca6d29a41a34d5ce4280c5cbccb95a8acc053036a9ab716c2d3f581338244"
+    },
+    {
+      "path": "include/mengine/result.hpp",
+      "size_bytes": 1277,
+      "sha256": "7cd73df90a40f35e18fd491f33e954e525682bb41998dd8cf482d1687a05f587"
+    },
+    {
+      "path": "lib/cmake/MEngine/MEngineConfig.cmake",
+      "size_bytes": 1146,
+      "sha256": "fb39f0c92d1b0cabb7985a917e6b31de6d8f237210f2df76fa6131ba378b908b"
+    },
+    {
+      "path": "lib/cmake/MEngine/MEngineConfigVersion.cmake",
+      "size_bytes": 2762,
+      "sha256": "4440cdfab7c7e4e4fffcf0d81d698fcd80290c4f2a8d32c4f8242993b0af951d"
+    },
+    {
+      "path": "lib/cmake/MEngine/MEngineTargets-release.cmake",
+      "size_bytes": 1365,
+      "sha256": "ec35ad2711b1b6db23e471e6b15dbcc089efaa761969cbc3bf4d8c8c32c92db6"
+    },
+    {
+      "path": "lib/cmake/MEngine/MEngineTargets.cmake",
+      "size_bytes": 4558,
+      "sha256": "fe00c8ec41d40690d42652c227f97df96caed73d721ccf2910f71e09ac2a9ede"
+    },
+    {
+      "path": "lib/libmengine_shared.so",
+      "size_bytes": 35472,
+      "sha256": "93ae0c76a056f607a4a45faff207ff8774f90a7069818bc4e1b94fa6a8539e88"
+    },
+    {
+      "path": "lib/libmengine_shared.so.0",
+      "size_bytes": 35472,
+      "sha256": "93ae0c76a056f607a4a45faff207ff8774f90a7069818bc4e1b94fa6a8539e88"
+    },
+    {
+      "path": "lib/libmengine_shared.so.0.1.0",
+      "size_bytes": 35472,
+      "sha256": "93ae0c76a056f607a4a45faff207ff8774f90a7069818bc4e1b94fa6a8539e88"
+    },
+    {
+      "path": "lib/libmengine_static.a",
+      "size_bytes": 32014,
+      "sha256": "ac4d3d248707ec1229c5485a12227f9c33ddaf3c5749dbbe26a1f70a7416d310"
+    }
+  ]
+}

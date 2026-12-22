@@ -1,3 +1,0 @@
-/home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T083818Z-11353/consumers/clang-debug-static/CMakeFiles/consumer.dir
-/home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T083818Z-11353/consumers/clang-debug-static/CMakeFiles/edit_cache.dir
-/home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T083818Z-11353/consumers/clang-debug-static/CMakeFiles/rebuild_cache.dir

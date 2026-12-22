@@ -75,6 +75,45 @@ void test_incompatible_devices_are_rejected_with_fallback() {
     assert(!mengine::graphics::select_gpu_device({old_device, no_present}));
 }
 
+void test_headless_selection_does_not_invent_presentation_support() {
+    auto headless = make_device("Headless Vulkan device", "00000000000000000000000000000005", GpuKind::Integrated);
+    headless.presentation_required = false;
+    headless.has_swapchain_extension = false;
+    headless.has_surface_formats = false;
+    headless.has_present_modes = false;
+    headless.has_presentation_queue = false;
+    headless.has_graphics_and_presentation_queue = false;
+    const auto selected = mengine::graphics::select_gpu_device({headless});
+    assert(selected && selected->candidate_index == 0);
+
+    // The same device must be rejected when a real presentation surface is required.
+    headless.presentation_required = true;
+    assert(!mengine::graphics::select_gpu_device({headless}));
+}
+
+void test_software_preference_selects_cpu_vulkan_device() {
+    std::vector<PhysicalDeviceCandidate> devices{
+        make_device("Intel integrated", "00000000000000000000000000000006", GpuKind::Integrated),
+        make_device("Software Vulkan", "00000000000000000000000000000007", GpuKind::Cpu)
+    };
+    const auto selected = mengine::graphics::select_gpu_device(
+        devices, {GpuPreference::PreferSoftware, {}});
+    assert(selected && selected->candidate_index == 1);
+}
+
+void test_preferred_features_break_ties_without_overriding_gpu_class_preference() {
+    auto without_preferred = make_device("Integrated A", "00000000000000000000000000000008", GpuKind::Integrated);
+    auto with_preferred = make_device("Integrated B", "00000000000000000000000000000009", GpuKind::Integrated);
+    with_preferred.preferred_feature_score = 2;
+    auto discrete = make_device("Discrete", "0000000000000000000000000000000a", GpuKind::Discrete);
+    const auto feature_tie_break = mengine::graphics::select_gpu_device({without_preferred, with_preferred});
+    assert(feature_tie_break && feature_tie_break->candidate_index == 1);
+    // Two preferred-feature matches do not override the primary discrete preference.
+    auto discrete_preference = mengine::graphics::select_gpu_device(
+        {with_preferred, discrete}, {GpuPreference::PreferDiscrete, {}});
+    assert(discrete_preference && discrete_preference->candidate_index == 1);
+}
+
 void test_split_graphics_present_queues_are_supported() {
     auto split = make_device("Split queue device", "00000000000000000000000000000004", GpuKind::Integrated);
     split.has_graphics_and_presentation_queue = false;
@@ -89,5 +128,8 @@ int main() {
     test_uuid_overrides_ranking_and_is_not_an_index();
     test_incompatible_devices_are_rejected_with_fallback();
     test_split_graphics_present_queues_are_supported();
+    test_headless_selection_does_not_invent_presentation_support();
+    test_software_preference_selects_cpu_vulkan_device();
+    test_preferred_features_break_ties_without_overriding_gpu_class_preference();
     std::cout << "synthetic GPU selection policy tests passed\n";
 }

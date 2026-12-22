@@ -1,3 +1,0 @@
-/home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T083818Z-11353/consumers/gcc-debug-shared/CMakeFiles/consumer.dir
-/home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T083818Z-11353/consumers/gcc-debug-shared/CMakeFiles/edit_cache.dir
-/home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T083818Z-11353/consumers/gcc-debug-shared/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,115 @@
+{
+  "host": "Debian GNU/Linux 13 (trixie)",
+  "architecture": "x86_64",
+  "gcc": "14.2.0",
+  "clang": "17.0.0",
+  "cmake": "3.31.6",
+  "ninja": "1.12.1",
+  "configurations": [
+    {
+      "configuration": "gcc-debug",
+      "compiler": "GNU 14.2.0",
+      "graphics_enabled": false,
+      "ctest_tests": 9,
+      "ctest_failures": 0,
+      "ctest_skipped": 0,
+      "ctest": "PASS",
+      "installed_consumers": [
+        {
+          "kind": "static",
+          "configure": "PASS",
+          "build": "PASS",
+          "run": "PASS"
+        },
+        {
+          "kind": "shared",
+          "configure": "PASS",
+          "build": "PASS",
+          "run": "PASS"
+        }
+      ]
+    },
+    {
+      "configuration": "gcc-release",
+      "compiler": "GNU 14.2.0",
+      "graphics_enabled": false,
+      "ctest_tests": 9,
+      "ctest_failures": 0,
+      "ctest_skipped": 0,
+      "ctest": "PASS",
+      "installed_consumers": [
+        {
+          "kind": "static",
+          "configure": "PASS",
+          "build": "PASS",
+          "run": "PASS"
+        },
+        {
+          "kind": "shared",
+          "configure": "PASS",
+          "build": "PASS",
+          "run": "PASS"
+        }
+      ]
+    },
+    {
+      "configuration": "clang-debug",
+      "compiler": "Clang 17.0.0",
+      "graphics_enabled": false,
+      "ctest_tests": 9,
+      "ctest_failures": 0,
+      "ctest_skipped": 0,
+      "ctest": "PASS",
+      "installed_consumers": [
+        {
+          "kind": "static",
+          "configure": "PASS",
+          "build": "PASS",
+          "run": "PASS"
+        },
+        {
+          "kind": "shared",
+          "configure": "PASS",
+          "build": "PASS",
+          "run": "PASS"
+        }
+      ]
+    },
+    {
+      "configuration": "clang-release",
+      "compiler": "Clang 17.0.0",
+      "graphics_enabled": false,
+      "ctest_tests": 9,
+      "ctest_failures": 0,
+      "ctest_skipped": 0,
+      "ctest": "PASS",
+      "installed_consumers": [
+        {
+          "kind": "static",
+          "configure": "PASS",
+          "build": "PASS",
+          "run": "PASS"
+        },
+        {
+          "kind": "shared",
+          "configure": "PASS",
+          "build": "PASS",
+          "run": "PASS"
+        }
+      ]
+    }
+  ],
+  "cpu_ctest_total": 36,
+  "cpu_ctest_passed": 36,
+  "installed_downstream_consumers": 8,
+  "consumer_runs_passed": 8,
+  "graphics_configure": "BLOCKED",
+  "graphics_blocker": "SDL3Config.cmake unavailable; Vulkan development headers unavailable",
+  "vulkan_backend_translation_units_compiled": false,
+  "gpu_report_runtime_generated": false,
+  "sdl_surface_runtime_tested": false,
+  "physical_gpu_tested": false,
+  "synthetic_fixture": "PASS \u2014 JSON serializer, structural validation and JSON Schema Draft 2020-12; fixture is explicitly not hardware data",
+  "arch_script_host_guard": "Executed on Debian; correctly returned exit 2 and recorded host_os_id=debian; not Arch verification",
+  "dependency_lock_state": "NOT_FROZEN"
+}

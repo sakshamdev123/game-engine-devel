@@ -1,7 +1,0 @@
-Expected C compiler: /usr/bin/clang
-Expected C++ compiler: /usr/bin/clang++
-CMAKE_CXX_COMPILER:STRING=/usr/bin/clang++
-CMAKE_C_COMPILER:STRING=/usr/bin/clang
--- The C compiler identification is Clang 23.1.7
--- The CXX compiler identification is Clang 23.1.7
-Verbose compile command evidence is in build-clang-debug-graphics.log

@@ -1,0 +1,26 @@
+[
+  {
+    "configuration": "gcc-debug",
+    "file_count": 26,
+    "static_library": "lib/libmengine_static.a",
+    "shared_library": "lib/libmengine_shared.so"
+  },
+  {
+    "configuration": "gcc-release",
+    "file_count": 26,
+    "static_library": "lib/libmengine_static.a",
+    "shared_library": "lib/libmengine_shared.so"
+  },
+  {
+    "configuration": "clang-debug",
+    "file_count": 26,
+    "static_library": "lib/libmengine_static.a",
+    "shared_library": "lib/libmengine_shared.so"
+  },
+  {
+    "configuration": "clang-release",
+    "file_count": 26,
+    "static_library": "lib/libmengine_static.a",
+    "shared_library": "lib/libmengine_shared.so"
+  }
+]

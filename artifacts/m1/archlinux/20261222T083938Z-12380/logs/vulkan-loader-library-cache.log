@@ -1,8 +1,0 @@
-COMMAND: bash -c ldconfig\ -p\ \|\ grep\ -E\ \"libvulkan\\.so\"
-STARTED_UTC: 2026-12-22T08:39:40Z
-
-	libvulkan.so.1 (libc6,x86-64) => /usr/lib/libvulkan.so.1
-	libvulkan.so (libc6,x86-64) => /usr/lib/libvulkan.so
-
-EXIT_CODE: 0
-FINISHED_UTC: 2026-12-22T08:39:40Z

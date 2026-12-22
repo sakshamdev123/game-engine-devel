@@ -1,0 +1,35 @@
+CMake presets:
+Available configure presets:
+
+  "gcc-debug"
+  "gcc-release"
+  "clang-debug"
+  "clang-release"
+  "arch-gcc-debug-graphics"     - Arch Linux GCC Debug Graphics
+  "arch-gcc-release-graphics"   - Arch Linux GCC Release Graphics
+  "arch-clang-debug-graphics"   - Arch Linux CLANG Debug Graphics
+  "arch-clang-release-graphics" - Arch Linux CLANG Release Graphics
+
+CMakePresets.json valid JSON; configurePresets= 8
+
+Compiler identity from CMake cache and configure logs:
+[gcc-debug]
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+[1/2] /usr/bin/g++  -I/mnt/data/m2inc02/MEngine/src -g -std=c++20 -fPIE -UNDEBUG -MD -MT CMakeFiles/mengine_vulkan_report_json_tests.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o -MF CMakeFiles/mengine_vulkan_report_json_tests.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o.d -o CMakeFiles/mengine_vulkan_report_json_tests.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o -c /mnt/data/m2inc02/MEngine/src/graphics/vulkan/vulkan_capability_report.cpp
+[2/2] : && /usr/bin/g++ -g -Wl,--dependency-file=CMakeFiles/mengine_vulkan_report_json_tests.dir/link.d CMakeFiles/mengine_vulkan_report_json_tests.dir/tests/test_vulkan_capability_report.cpp.o CMakeFiles/mengine_vulkan_report_json_tests.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o -o mengine_vulkan_report_json_tests   && :
+[gcc-release]
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+[1/2] /usr/bin/g++  -I/mnt/data/m2inc02/MEngine/src -O3 -DNDEBUG -std=c++20 -fPIE -UNDEBUG -MD -MT CMakeFiles/mengine_vulkan_report_json_tests.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o -MF CMakeFiles/mengine_vulkan_report_json_tests.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o.d -o CMakeFiles/mengine_vulkan_report_json_tests.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o -c /mnt/data/m2inc02/MEngine/src/graphics/vulkan/vulkan_capability_report.cpp
+[2/2] : && /usr/bin/g++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/mengine_vulkan_report_json_tests.dir/link.d CMakeFiles/mengine_vulkan_report_json_tests.dir/tests/test_vulkan_capability_report.cpp.o CMakeFiles/mengine_vulkan_report_json_tests.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o -o mengine_vulkan_report_json_tests   && :
+[clang-debug]
+-- The C compiler identification is Clang 17.0.0
+-- The CXX compiler identification is Clang 17.0.0
+[1/2] /usr/local/swift/usr/bin/clang++  -I/mnt/data/m2inc02/MEngine/src -g -std=c++20 -fPIE -UNDEBUG -MD -MT CMakeFiles/mengine_vulkan_report_json_tests.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o -MF CMakeFiles/mengine_vulkan_report_json_tests.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o.d -o CMakeFiles/mengine_vulkan_report_json_tests.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o -c /mnt/data/m2inc02/MEngine/src/graphics/vulkan/vulkan_capability_report.cpp
+[2/2] : && /usr/local/swift/usr/bin/clang++ -g -Xlinker --dependency-file=CMakeFiles/mengine_vulkan_report_json_tests.dir/link.d CMakeFiles/mengine_vulkan_report_json_tests.dir/tests/test_vulkan_capability_report.cpp.o CMakeFiles/mengine_vulkan_report_json_tests.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o -o mengine_vulkan_report_json_tests   && :
+[clang-release]
+-- The C compiler identification is Clang 17.0.0
+-- The CXX compiler identification is Clang 17.0.0
+[1/2] /usr/local/swift/usr/bin/clang++  -I/mnt/data/m2inc02/MEngine/src -O3 -DNDEBUG -std=c++20 -fPIE -UNDEBUG -MD -MT CMakeFiles/mengine_vulkan_report_json_tests.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o -MF CMakeFiles/mengine_vulkan_report_json_tests.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o.d -o CMakeFiles/mengine_vulkan_report_json_tests.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o -c /mnt/data/m2inc02/MEngine/src/graphics/vulkan/vulkan_capability_report.cpp
+[2/2] : && /usr/local/swift/usr/bin/clang++ -O3 -DNDEBUG -Xlinker --dependency-file=CMakeFiles/mengine_vulkan_report_json_tests.dir/link.d CMakeFiles/mengine_vulkan_report_json_tests.dir/tests/test_vulkan_capability_report.cpp.o CMakeFiles/mengine_vulkan_report_json_tests.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o -o mengine_vulkan_report_json_tests   && :

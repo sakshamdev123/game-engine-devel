@@ -1,0 +1,6 @@
+Change Dir: '/mnt/data/m2inc02/consumer-gcc-release-static'
+
+Run Build Command(s): /usr/bin/ninja -v -j 2
+[1/2] /usr/bin/g++  -isystem /mnt/data/m2inc02/MEngine/artifacts/m2/increment-02/stage-gcc-release/include -O3 -DNDEBUG -std=gnu++20 -MD -MT CMakeFiles/consumer.dir/main.cpp.o -MF CMakeFiles/consumer.dir/main.cpp.o.d -o CMakeFiles/consumer.dir/main.cpp.o -c /mnt/data/m2inc02/MEngine/examples/consumer-static/main.cpp
+[2/2] : && /usr/bin/g++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/consumer.dir/link.d CMakeFiles/consumer.dir/main.cpp.o -o consumer  /mnt/data/m2inc02/MEngine/artifacts/m2/increment-02/stage-gcc-release/lib/libmengine_static.a && :
+

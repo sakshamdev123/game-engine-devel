@@ -1,0 +1,6 @@
+[0/1] Re-running CMake...
+-- MEngine graphics: OFF
+-- Configuring done (5.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /mnt/data/m2inc02/build-clang-debug
+ninja: no work to do.

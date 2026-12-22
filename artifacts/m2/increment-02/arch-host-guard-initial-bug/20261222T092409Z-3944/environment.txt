@@ -1,0 +1,32 @@
+Run ID: 20261222T092409Z-3944
+UTC: 2026-12-22T09:24:09+00:00
+OS: Debian GNU/Linux 13 (trixie)
+Architecture: x86_64
+Kernel: Linux 6.18.64
+gcc: gcc (Debian 14.2.0-19) 14.2.0
+g++: g++ (Debian 14.2.0-19) 14.2.0
+clang: clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+clang++: clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+cmake: cmake version 3.31.6
+ninja: /usr/bin/ninja
+python3: /opt/pyvenv/bin/python3
+pkg-config: /usr/bin/pkg-config
+vulkaninfo: unavailable
+glslc: unavailable
+glslangValidator: unavailable
+spirv-val: unavailable
+SDL3 pkg-config: Package sdl3 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `sdl3.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'sdl3', required by 'virtual:world', not found
+Vulkan pkg-config: Package vulkan was not found in the pkg-config search path.
+Perhaps you should add the directory containing `vulkan.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'vulkan', required by 'virtual:world', not found
+WAYLAND_DISPLAY: unset
+DISPLAY: :0
+XDG_SESSION_TYPE: unset
+DRM nodes: 
+ICD manifests:
+Explicit layer manifests:
+Package records (informational; no package manager mutation):

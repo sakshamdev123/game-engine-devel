@@ -5,7 +5,9 @@
 
 #include <chrono>
 #include <cstdint>
+#include <string>
 #include <string_view>
+#include <vector>
 
 namespace mengine::rendering {
 
@@ -38,6 +40,33 @@ public:
     virtual ~IPresentationTarget() = default;
     [[nodiscard]] virtual BackendId backend() const noexcept = 0;
     [[nodiscard]] virtual RhiResult<PresentStatus> present(const PresentationInfo& info) = 0;
+};
+
+
+struct SurfaceFormatDescription {
+    PixelFormat format{PixelFormat::Unknown};
+    std::string color_space;
+};
+
+struct PresentationSurfaceCapabilities {
+    bool available{};
+    std::uint32_t min_image_count{};
+    std::uint32_t max_image_count{}; // zero means no explicit maximum
+    std::uint32_t current_width{};   // zero/undefined when the platform controls extent
+    std::uint32_t current_height{};
+    std::uint32_t min_width{};
+    std::uint32_t min_height{};
+    std::uint32_t max_width{};
+    std::uint32_t max_height{};
+    bool color_attachment_usage{};
+    std::vector<SurfaceFormatDescription> formats;
+    std::vector<std::string> present_modes;
+    std::vector<std::uint32_t> presentation_queue_logical_ids;
+};
+
+class IPresentationCapabilities : public IDeviceExtension {
+public:
+    [[nodiscard]] virtual const PresentationSurfaceCapabilities& surface_capabilities() const noexcept = 0;
 };
 
 // Only backends with explicit image acquisition expose this typed extension.
