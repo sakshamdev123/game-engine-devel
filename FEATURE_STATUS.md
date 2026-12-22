@@ -83,41 +83,35 @@ The formal criteria from ADR-020 are met based on the supplied Arch graphics mat
 
 ## M2 implementation status
 
-**`M2 IN PROGRESS — INCREMENT 1 COMPLETE; INCREMENT 2 SOURCE IMPLEMENTED; M2 NOT ACCEPTED`**
+**`M2 IN PROGRESS — INCREMENT 1 COMPLETE; INCREMENT 2 SOURCE CORRECTIONS APPLIED; M2 NOT ACCEPTED`**
 
 | Increment | Status | Evidence boundary |
 |---:|---|---|
-| 1 — Portable RHI contracts | Complete | Debian GCC/Clang Debug/Release CPU-only matrix; 9/9 CTests in each configuration in the current combined suite |
-| 2 — Vulkan adapter and runtime capability report | Source implemented; CPU serializer and policy tested | Vulkan/SDL translation units not compiled on Debian because SDL3/Vulkan development dependencies are absent. Runtime discovery/surface/device JSON is pending Arch execution. |
-| 3 — Resource registry and ownership | Pending | Not implemented |
-| 4 — Vulkan resource allocation | Pending | Not implemented |
-| 5 — Command execution and synchronization | Pending | Not implemented |
-| 6 — Shader tool | Pending | Not implemented |
-| 7 — Pipeline/render-pass backend | Pending | Not implemented |
-| 8 — CPU render-graph builder/compiler | Pending | Not implemented |
-| 9 — Vulkan graph executor | Pending | Not implemented |
-| 10 — Graph-backed triangle and M1 regression gate | Pending | Not implemented; M1 direct renderer retained |
-| 11 — Minimum 2D renderer | Pending | Not implemented |
-| 12 — Minimal forward 3D renderer | Pending | Not implemented |
-| 13 — Benchmarks, captures and backend conformance | Pending | Not implemented |
+| 1 — Portable RHI contracts | Complete | Debian GCC/Clang Debug/Release core-only matrix; 10/10 CTests per configuration, 40/40 total; eight installed static/shared consumers pass. |
+| 2 — Vulkan adapter and runtime capability report | Source corrections applied; Arch graphics re-verification pending | Actual supplied Arch run `20261222T114109Z-37334`: 15 PASS, 6 FAIL, 2 SKIPPED. The four builds failed on one `DeviceRejection::priority` compile defect; loader detection was a false negative; report executable failure was downstream; surface report was blocked; M1 triangle was opt-in and not run. Exact findings are in `docs/m2/increments/INCREMENT_02_FAILURE_ANALYSIS.md`. |
+| 3 — Resource registry and ownership | Pending | Not implemented. |
+| 4 — Vulkan resource allocation | Pending | Not implemented. |
+| 5 — Command execution and synchronization | Pending | Not implemented. |
+| 6 — Shader tool | Pending | Not implemented. |
+| 7 — Pipeline/render-pass backend | Pending | Not implemented. |
+| 8 — CPU render-graph builder/compiler | Pending | Not implemented. |
+| 9 — Vulkan graph executor | Pending | Not implemented. |
+| 10 — Graph-backed triangle and M1 regression gate | Pending | Not implemented; M1 direct renderer retained. |
+| 11 — Minimum 2D renderer | Pending | Not implemented. |
+| 12 — Minimal forward 3D renderer | Pending | Not implemented. |
+| 13 — Benchmarks, captures and backend conformance | Pending | Not implemented. |
 
-### Increment 2 Arch failure reconciliation
+### Increment 2 failure corrections
 
-The user reports the Arch run `20261222T101917Z-30908` as `PASS=15 FAIL=6 SKIPPED/PENDING=2`. The raw run directory and individual logs were not included in the supplied project archive or available file library. The six failures and two skipped operations remain unclassified and are not represented as Debian results. See `docs/m2/increments/INCREMENT_02_FAILURE_ANALYSIS.md`.
+The source correction removes the invalid access to `DeviceRejection::priority`; the public Increment 1 contract is unchanged. A regression test now covers required/preferred/optional feature evaluation and backend/API/UUID rejection. The JSON escaping signedness warning was corrected. The Arch verifier now resolves the actual loader path, distinguishes missing prerequisites as pending, preserves command/exit/log fields, and uses meaningful run exit codes. The GPU report returns skip 77 only when surface mode has no configured display/video backend or a genuine capability-limited/no-device condition applies; an SDL initialization/window failure with a configured display is a failure.
 
-Static review flagged that SDL initialization/window creation failure in `mengine_gpu_report` currently returns skip code `77`, potentially hiding a genuine runtime failure. This remains open pending correlation with the raw Arch logs; no speculative graphics-source change was made. The verifier now labels skipped runs `INCOMPLETE_SKIPPED_OR_PENDING` and returns exit `3` if there are skips and no failures.
-
-Debian verification remains core-only: GCC Debug/Release and Clang Debug/Release each pass 9/9 CTests, with 8/8 installed static/shared downstream consumers. Graphics compilation/runtime remain pending actual Arch logs.
-
-### Increment 2 implementation scope
-
-Implemented source includes the internal `rhi_vulkan` CMake object target, actual Vulkan 1.1 instance and physical-device discovery, identity/UUID/driver/queue/format/memory/limit/feature/extension/surface capability queries, vendor-neutral selection, request-feature validation before device ranking, logical-device and queue creation, an SDL3 surface provider bridge, optional validation/debug messaging and the `mengine_gpu_report` command-line tool with versioned JSON output and schema. A synthetic report fixture and serializer/JSON tests are included. The common public RHI headers do not include Vulkan, SDL, GL, GLES, WebGPU or browser SDK headers.
+The actual Arch build matrix has not been rerun since these changes. The original six failures are not being called fixed/verified until the corrected source builds on Arch and the downstream runtime stages are exercised.
 
 ### Debian results (not Arch results)
 
-Debian GNU/Linux 13 x86-64; GCC 14.2.0, Clang 17.0.0, CMake 3.31.6 and Ninja 1.12.1. The fresh core-only GCC Debug/Release and Clang Debug/Release builds each passed 9/9 CTests (36/36 total). Eight separate installed static/shared downstream consumers built and ran across the four compiler/configuration combinations. Capability JSON serializer tests, Python structural validation, JSON Schema validation of the synthetic fixture, CMake preset parsing, public-header isolation and shell syntax passed. The Arch verifier's host guard correctly rejected Debian with exit code 2 and recorded `host_os_id=debian`.
+Debian GNU/Linux 13 x86-64; GCC 14.2.0, Clang 17.0.0, CMake 3.31.6 and Ninja 1.12.1. Fresh core-only GCC Debug/Release and Clang Debug/Release configurations each passed 10/10 CTests (40/40 total). Eight independent static/shared installed SDK consumers built and executed. Capability serialization and JSON schema checks, public-header isolation, CMake preset parsing and shell syntax checks passed.
 
-A fresh graphics-enabled CMake configuration was attempted and failed at SDL3 package discovery (`SDL3Config.cmake` not installed). `/usr/include/SDL3/SDL.h`, `/usr/include/vulkan/vulkan.h` and `/dev/dri` are absent. Therefore no SDL3/Vulkan translation unit has been compiled on Debian, and no Vulkan runtime device or physical report has been generated here. No Arch result is claimed. The capability example is synthetic and explicitly labelled.
+A fresh graphics-enabled CMake configure was attempted but stopped at SDL3 package discovery (`SDL3Config.cmake` unavailable). Vulkan development headers and `/dev/dri` are also absent. Therefore Vulkan/SDL translation units have not been compiled in Debian, and no physical-device, logical-device, surface, swapchain or hardware JSON result is claimed.
 
 ### Arch verification
 
@@ -128,4 +122,12 @@ chmod +x scripts/archlinux_m2_increment02_verify.sh
 ./scripts/archlinux_m2_increment02_verify.sh
 ```
 
-Evidence will be written to `artifacts/m2/archlinux/<UTC-run-id>/`. The script runs fresh GCC/Clang Debug/Release graphics builds, CTest/XML, SDK installs/consumers and runtime headless/surface GPU-report commands. The surface report does not render a triangle. It creates, inspects and destroys a short-lived swapchain smoke-test object; it does not acquire images or present. For the accepted M1 direct renderer regression, use the optional interactive `MENGINE_RUN_M1_TRIANGLE=1` mode or manually launch the triangle from the generated GCC Debug build. M1 source and acceptance evidence remain the accepted baseline; `Sdl3Window` has only gained the private Vulkan surface-provider bridge needed for adapter integration. AMD/NVIDIA physical verification is still unperformed. `dependencies/lock.json` remains `NOT_FROZEN`.
+Optionally include the interactive M1 direct triangle regression:
+
+```bash
+MENGINE_RUN_M1_TRIANGLE=1 ./scripts/archlinux_m2_increment02_verify.sh
+```
+
+Results are stored at `artifacts/m2/archlinux/<UTC-run-id>/`. Exit codes: 0 complete with no skips; 1 failures; 2 unsupported host/architecture; 3 no failures but pending/skipped operations remain. The script does not install packages, use sudo or modify system configuration.
+
+The GPU report surface mode creates and destroys a real short-lived swapchain after querying surface formats/capabilities. It does not acquire images, submit commands or present frames. The synthetic JSON example is not hardware evidence. `dependencies/lock.json` remains `NOT_FROZEN`.

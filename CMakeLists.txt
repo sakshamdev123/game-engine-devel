@@ -188,6 +188,11 @@ if(MENGINE_BUILD_TESTS)
     mengine_enable_test_assertions(mengine_gpu_selection_tests)
     add_test(NAME mengine.gpu-selection-policy COMMAND mengine_gpu_selection_tests)
 
+    add_executable(mengine_device_request_tests tests/test_device_request_evaluation.cpp)
+    target_link_libraries(mengine_device_request_tests PRIVATE mengine_static)
+    mengine_enable_test_assertions(mengine_device_request_tests)
+    add_test(NAME mengine.device-request-evaluation COMMAND mengine_device_request_tests)
+
     add_executable(mengine_queue_family_selection_tests tests/test_queue_family_selection.cpp)
     target_link_libraries(mengine_queue_family_selection_tests PRIVATE mengine_static)
     mengine_enable_test_assertions(mengine_queue_family_selection_tests)

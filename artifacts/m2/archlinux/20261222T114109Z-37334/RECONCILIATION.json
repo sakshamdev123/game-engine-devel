@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "source_run_id": "20261222T114109Z-37334",
+  "source_environment": "Arch Linux x86_64 on the user's separate Intel Tiger Lake system",
+  "source_report_counts": {"operations": 23, "pass": 15, "fail": 6, "skipped": 2, "overall": "FAIL", "script_exit_code": 1},
+  "source_archive_sha256": "8b64d16f0720bdc2e645dc0729baf3922a11c1c9d8993907efb2441c28d6710a",
+  "failures": [
+    {
+      "id": "F1", "operation": "vulkan-loader", "status_in_source_run": "FAIL",
+      "command": "ldconfig -p 2>/dev/null | grep -q 'libvulkan.so'",
+      "command_provenance": "Verified in the exact pre-correction verifier script contained in the supplied source ZIP; REPORT.json/results.tsv did not serialize a separate command or exit-code field.",
+      "exit_code": 1,
+      "error": "Vulkan loader shared library not found by ldconfig",
+      "root_cause": "False negative: grep found no ldconfig cache entry (predicate exit 1), while all four CMake configure logs found /usr/lib/libvulkan.so and vulkaninfo --summary exited 0 and enumerated the Intel GPU.",
+      "classification": "script/dependency-detection",
+      "correction": "Resolve libvulkan.so/.so.1 from Vulkan pkg-config libdir and standard linker paths; use ldconfig cache only as fallback.",
+      "regression": "Next target Arch run must resolve an existing loader path; if no actual path and no cache entry exist, retain FAIL.",
+      "status_after_correction": "SOURCE_FIXED_ARCH_REVERIFICATION_PENDING"
+    },
+    {
+      "id": "F2", "operation": "gcc-debug-build", "status_in_source_run": "FAIL",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T114109Z-37334/build/gcc-debug --verbose -j2",
+      "exit_code": 1,
+      "error": "vulkan_backend.cpp:1228:27: DeviceRejection has no member named priority",
+      "root_cause": "Vulkan adapter accessed a field not present in the Increment 1 DeviceRejection type.",
+      "classification": "source/API-contract",
+      "correction": "Use the normalized DeviceRejection::reason entries; do not modify the public contract.",
+      "regression": "New CPU request-evaluation tests plus fresh Arch GCC Debug graphics build.",
+      "status_after_correction": "SOURCE_FIXED_GRAPHICS_BUILD_PENDING"
+    },
+    {
+      "id": "F3", "operation": "gcc-release-build", "status_in_source_run": "FAIL",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T114109Z-37334/build/gcc-release --verbose -j2",
+      "exit_code": 1,
+      "error": "Same DeviceRejection::priority compiler diagnostic as F2.",
+      "root_cause": "Same source/API-contract mismatch as F2, independently reproduced in Release.",
+      "classification": "source/API-contract",
+      "correction": "Same correction as F2.",
+      "regression": "Fresh Arch GCC Release graphics build and CTest.",
+      "status_after_correction": "SOURCE_FIXED_GRAPHICS_BUILD_PENDING"
+    },
+    {
+      "id": "F4", "operation": "clang-debug-build", "status_in_source_run": "FAIL",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T114109Z-37334/build/clang-debug --verbose -j2",
+      "exit_code": 1,
+      "error": "vulkan_backend.cpp:1228:27: no member named priority; an additional non-fatal JSON escaper sign-conversion warning was recorded.",
+      "root_cause": "Same source/API-contract mismatch as F2; warning was a separate conversion issue.",
+      "classification": "source/API-contract",
+      "correction": "Same correction as F2; explicitly convert each char to unsigned char before JSON escaping dispatch.",
+      "regression": "Fresh Arch Clang Debug graphics build; Debian Clang CPU and JSON tests passed.",
+      "status_after_correction": "SOURCE_FIXED_GRAPHICS_BUILD_PENDING"
+    },
+    {
+      "id": "F5", "operation": "clang-release-build", "status_in_source_run": "FAIL",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T114109Z-37334/build/clang-release --verbose -j2",
+      "exit_code": 1,
+      "error": "Same DeviceRejection::priority compiler diagnostic as F2; same non-fatal JSON escaper warning.",
+      "root_cause": "Same source/API-contract mismatch as F2.",
+      "classification": "source/API-contract",
+      "correction": "Same correction as F2 and JSON signedness correction as F4.",
+      "regression": "Fresh Arch Clang Release graphics build and CTest.",
+      "status_after_correction": "SOURCE_FIXED_GRAPHICS_BUILD_PENDING"
+    },
+    {
+      "id": "F6", "operation": "gpu-report-headless", "status_in_source_run": "FAIL",
+      "command": null,
+      "exit_code": null,
+      "error": "GPU report executable missing from GCC Debug build.",
+      "root_cause": "No child command ran. GCC Debug had stopped at F2, so mengine_gpu_report was never linked.",
+      "classification": "verification-prerequisite/cascade",
+      "correction": "Report a missing executable as PENDING/blocked by the failed build; do not launch it and do not count it as a separate runtime defect.",
+      "regression": "Next Arch run should mark this PENDING if the prerequisite build fails, and execute/validate JSON only after the executable exists.",
+      "status_after_correction": "SCRIPT_CORRECTED_RUNTIME_PENDING"
+    }
+  ],
+  "skipped": [
+    {
+      "id": "S1", "operation": "gpu-report-surface", "status_in_source_run": "SKIPPED",
+      "command": null, "exit_code": null,
+      "detail": "No display variables or GPU report executable",
+      "root_cause": "The environment file shows WAYLAND_DISPLAY=wayland-1 and DISPLAY=:0. The missing GPU report executable was the real prerequisite blocker; it was not a compositor limitation.",
+      "classification": "script/prerequisite",
+      "correction": "Record PENDING when display variables exist but the executable was not built. Only skip if no display backend is configured or a genuine zero-drawable capability limitation is reported.",
+      "status_after_correction": "SCRIPT_CORRECTED_SURFACE_RUNTIME_PENDING"
+    },
+    {
+      "id": "S2", "operation": "m1-direct-triangle", "status_in_source_run": "SKIPPED",
+      "command": null, "exit_code": null,
+      "detail": "MENGINE_RUN_M1_TRIANGLE was not set; no interactive command ran.",
+      "root_cause": "Intentional opt-in regression was not requested for this run.",
+      "classification": "optional-interactive-test",
+      "correction": "Keep opt-in and bounded; explicitly request it on the next Arch run if an M1 runtime regression is required.",
+      "status_after_correction": "EXPECTED_SKIP_M1_REGRESSION_NOT_REEXECUTED"
+    }
+  ],
+  "missing_evidence": [
+    "CTest XML/logs",
+    "SDK installation logs",
+    "Independent consumer logs",
+    "MEngine headless capability JSON",
+    "SDL3 surface/swapchain logs",
+    "Vulkan validation output",
+    "M1 interactive triangle output",
+    "Per-operation command and numeric exit fields for the loader/report/skip checks"
+  ],
+  "current_arch_reverification": "PENDING_USER_EXECUTION"
+}

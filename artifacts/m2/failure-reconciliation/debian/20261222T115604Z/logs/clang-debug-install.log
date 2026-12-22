@@ -1,0 +1,33 @@
+-- Install configuration: "Debug"
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/lib/libmengine_static.a
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/lib/libmengine_shared.so.0.1.0
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/lib/libmengine_shared.so.0
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/lib/libmengine_shared.so
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/graphics
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/graphics/gpu_selection.hpp
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/input.hpp
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/engine.hpp
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/rendering
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/rendering/backend.hpp
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/rendering/error.hpp
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/rendering/presentation.hpp
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/rendering/resource.hpp
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/rendering/extensions.hpp
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/rendering/render_pass.hpp
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/rendering/device.hpp
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/rendering/capabilities.hpp
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/rendering/pipeline.hpp
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/rendering/rhi.hpp
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/rendering/execution.hpp
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/export.h
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/c
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/c/mengine.h
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/log.hpp
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include/mengine/result.hpp
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/lib/cmake/MEngine/MEngineTargets.cmake
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/lib/cmake/MEngine/MEngineTargets-debug.cmake
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/lib/cmake/MEngine/MEngineConfig.cmake
+-- Installing: /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/lib/cmake/MEngine/MEngineConfigVersion.cmake
+EXIT_CODE=0

@@ -1224,8 +1224,15 @@ RhiResult<std::shared_ptr<IPhysicalDevice>> VulkanBackend::select_preferred_devi
         const auto& physical = impl_->physical_devices[i];
         auto reasons = rejection_reasons(physical->selection_candidate, impl_->state->has_surface);
         const auto evaluation = evaluate_device_request(physical->description_data, request);
+        // DeviceRejection is intentionally a normalized, blocking rejection
+        // record (device_name + reason). evaluate_device_request() only emits
+        // records for hard failures: backend/API/UUID mismatches and missing
+        // Required features. Preferred/Optional feature gaps are retained in
+        // feature_validation.unavailable_preferences and must not reject a GPU.
         for (const auto& rejection : evaluation.rejections) {
-            if (rejection.priority == RequirementPriority::Required) reasons.push_back(rejection.reason);
+            if (std::find(reasons.begin(), reasons.end(), rejection.reason) == reasons.end()) {
+                reasons.push_back(rejection.reason);
+            }
         }
         for (auto& feature_report : physical->report.features) {
             const auto requested = std::find_if(request.features.begin(), request.features.end(), [&](const auto& item) {

@@ -1,0 +1,349 @@
+{
+  "schema_version": 2,
+  "run_id": "20261222T123640Z-45602",
+  "host_os_id": "arch",
+  "host_os_name": "Arch Linux",
+  "host_architecture": "x86_64",
+  "arch_guard_passed": true,
+  "scope": "M2 Increment 2 Vulkan backend and capability report",
+  "passed_operations": 16,
+  "failed_operations": 4,
+  "skipped_or_pending": 19,
+  "overall": "FAIL",
+  "exit_code": 1,
+  "operations": [
+    {
+      "status": "PASS",
+      "name": "host",
+      "detail": "Arch Linux x86_64 detected",
+      "command": "uname -s; uname -m; grep '^ID=' /etc/os-release",
+      "exit_code": 0,
+      "log": "environment.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "toolchain",
+      "detail": "GCC, Clang, CMake, Ninja, Python, timeout and pkg-config are available",
+      "command": "command -v cmake ninja gcc g++ clang clang++ python3 timeout pkg-config",
+      "exit_code": 0,
+      "log": "environment.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "sdl3",
+      "detail": "SDL3 3.4.22",
+      "command": "pkg-config --exists sdl3 && pkg-config --modversion sdl3",
+      "exit_code": 0,
+      "log": "environment.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "vulkan",
+      "detail": "Vulkan 1.4.370",
+      "command": "pkg-config --exists vulkan && pkg-config --modversion vulkan",
+      "exit_code": 0,
+      "log": "environment.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "vulkan-headers",
+      "detail": "Vulkan headers present",
+      "command": "test -r /usr/include/vulkan/vulkan.h",
+      "exit_code": 0,
+      "log": "environment.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "vulkan-loader",
+      "detail": "Vulkan loader library found at /usr/lib/libvulkan.so",
+      "command": "pkg-config --variable=libdir vulkan; test -e <libvulkan.so|libvulkan.so.1>; optional ldconfig -p fallback",
+      "exit_code": 0,
+      "log": "environment.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "shader-tool",
+      "detail": "Shader compiler available",
+      "command": "command -v glslc || command -v glslangValidator",
+      "exit_code": 0,
+      "log": "environment.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "spirv-val",
+      "detail": "SPIR-V validator available",
+      "command": "command -v spirv-val",
+      "exit_code": 0,
+      "log": "environment.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "vulkaninfo",
+      "detail": "vulkaninfo --summary completed",
+      "command": "timeout 60s vulkaninfo --summary",
+      "exit_code": 0,
+      "log": "vulkaninfo-summary.log"
+    },
+    {
+      "status": "PASS",
+      "name": "icd-manifests",
+      "detail": "ICD manifests found; see icd-manifests.txt",
+      "command": "find /usr/share/vulkan/icd.d -maxdepth 1 -type f -name '*.json'",
+      "exit_code": 0,
+      "log": "icd-manifests.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "validation-layer",
+      "detail": "Khronos validation layer manifest found",
+      "command": "grep -R VK_LAYER_KHRONOS_validation /usr/share/vulkan/explicit_layer.d",
+      "exit_code": 0,
+      "log": "validation-layer-manifests.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "drm",
+      "detail": "DRM nodes listed; see drm-permissions.txt",
+      "command": "ls -l /dev/dri",
+      "exit_code": 0,
+      "log": "drm-permissions.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-debug-configure",
+      "detail": "Fresh graphics-enabled CMake configuration; explicit compiler identity captured",
+      "command": "cmake -S /home/peel/Music/MEngine -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123640Z-45602/build/gcc-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DMENGINE_BUILD_GRAPHICS=ON -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_GRAPHICS_RUNTIME_TESTS=ON -DMENGINE_BUILD_SHARED=ON",
+      "exit_code": 0,
+      "log": "gcc-debug-configure.log"
+    },
+    {
+      "status": "FAIL",
+      "name": "gcc-debug-build",
+      "detail": "Build failed with exit 1; see gcc-debug-build-verbose.log",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123640Z-45602/build/gcc-debug --verbose -j2",
+      "exit_code": 1,
+      "log": "gcc-debug-build-verbose.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "gcc-debug-ctest",
+      "detail": "Blocked because build failed; CTest was not run",
+      "command": null,
+      "exit_code": null,
+      "log": "gcc-debug-ctest.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "gcc-debug-install",
+      "detail": "Blocked because build failed",
+      "command": null,
+      "exit_code": null,
+      "log": "gcc-debug-install.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "gcc-debug-consumer-static",
+      "detail": "Blocked because install did not complete",
+      "command": null,
+      "exit_code": null,
+      "log": "gcc-debug-consumer-static-configure.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "gcc-debug-consumer-shared",
+      "detail": "Blocked because install did not complete",
+      "command": null,
+      "exit_code": null,
+      "log": "gcc-debug-consumer-shared-configure.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-release-configure",
+      "detail": "Fresh graphics-enabled CMake configuration; explicit compiler identity captured",
+      "command": "cmake -S /home/peel/Music/MEngine -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123640Z-45602/build/gcc-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DMENGINE_BUILD_GRAPHICS=ON -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_GRAPHICS_RUNTIME_TESTS=ON -DMENGINE_BUILD_SHARED=ON",
+      "exit_code": 0,
+      "log": "gcc-release-configure.log"
+    },
+    {
+      "status": "FAIL",
+      "name": "gcc-release-build",
+      "detail": "Build failed with exit 1; see gcc-release-build-verbose.log",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123640Z-45602/build/gcc-release --verbose -j2",
+      "exit_code": 1,
+      "log": "gcc-release-build-verbose.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "gcc-release-ctest",
+      "detail": "Blocked because build failed; CTest was not run",
+      "command": null,
+      "exit_code": null,
+      "log": "gcc-release-ctest.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "gcc-release-install",
+      "detail": "Blocked because build failed",
+      "command": null,
+      "exit_code": null,
+      "log": "gcc-release-install.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "gcc-release-consumer-static",
+      "detail": "Blocked because install did not complete",
+      "command": null,
+      "exit_code": null,
+      "log": "gcc-release-consumer-static-configure.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "gcc-release-consumer-shared",
+      "detail": "Blocked because install did not complete",
+      "command": null,
+      "exit_code": null,
+      "log": "gcc-release-consumer-shared-configure.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-debug-configure",
+      "detail": "Fresh graphics-enabled CMake configuration; explicit compiler identity captured",
+      "command": "cmake -S /home/peel/Music/MEngine -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123640Z-45602/build/clang-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DMENGINE_BUILD_GRAPHICS=ON -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_GRAPHICS_RUNTIME_TESTS=ON -DMENGINE_BUILD_SHARED=ON",
+      "exit_code": 0,
+      "log": "clang-debug-configure.log"
+    },
+    {
+      "status": "FAIL",
+      "name": "clang-debug-build",
+      "detail": "Build failed with exit 1; see clang-debug-build-verbose.log",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123640Z-45602/build/clang-debug --verbose -j2",
+      "exit_code": 1,
+      "log": "clang-debug-build-verbose.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "clang-debug-ctest",
+      "detail": "Blocked because build failed; CTest was not run",
+      "command": null,
+      "exit_code": null,
+      "log": "clang-debug-ctest.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "clang-debug-install",
+      "detail": "Blocked because build failed",
+      "command": null,
+      "exit_code": null,
+      "log": "clang-debug-install.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "clang-debug-consumer-static",
+      "detail": "Blocked because install did not complete",
+      "command": null,
+      "exit_code": null,
+      "log": "clang-debug-consumer-static-configure.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "clang-debug-consumer-shared",
+      "detail": "Blocked because install did not complete",
+      "command": null,
+      "exit_code": null,
+      "log": "clang-debug-consumer-shared-configure.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-release-configure",
+      "detail": "Fresh graphics-enabled CMake configuration; explicit compiler identity captured",
+      "command": "cmake -S /home/peel/Music/MEngine -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123640Z-45602/build/clang-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DMENGINE_BUILD_GRAPHICS=ON -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_GRAPHICS_RUNTIME_TESTS=ON -DMENGINE_BUILD_SHARED=ON",
+      "exit_code": 0,
+      "log": "clang-release-configure.log"
+    },
+    {
+      "status": "FAIL",
+      "name": "clang-release-build",
+      "detail": "Build failed with exit 1; see clang-release-build-verbose.log",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123640Z-45602/build/clang-release --verbose -j2",
+      "exit_code": 1,
+      "log": "clang-release-build-verbose.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "clang-release-ctest",
+      "detail": "Blocked because build failed; CTest was not run",
+      "command": null,
+      "exit_code": null,
+      "log": "clang-release-ctest.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "clang-release-install",
+      "detail": "Blocked because build failed",
+      "command": null,
+      "exit_code": null,
+      "log": "clang-release-install.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "clang-release-consumer-static",
+      "detail": "Blocked because install did not complete",
+      "command": null,
+      "exit_code": null,
+      "log": "clang-release-consumer-static-configure.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "clang-release-consumer-shared",
+      "detail": "Blocked because install did not complete",
+      "command": null,
+      "exit_code": null,
+      "log": "clang-release-consumer-shared-configure.log"
+    },
+    {
+      "status": "PENDING",
+      "name": "gpu-report-headless",
+      "detail": "Blocked because GCC Debug did not produce mengine_gpu_report",
+      "command": null,
+      "exit_code": null,
+      "log": "build/gcc-debug/mengine_gpu_report"
+    },
+    {
+      "status": "PENDING",
+      "name": "gpu-report-surface",
+      "detail": "Display variables are configured, but GPU report executable was not built",
+      "command": null,
+      "exit_code": null,
+      "log": "build/gcc-debug/mengine_gpu_report"
+    },
+    {
+      "status": "SKIPPED",
+      "name": "m1-direct-triangle",
+      "detail": "Interactive direct-renderer regression not run; set MENGINE_RUN_M1_TRIANGLE=1 in a graphical session",
+      "command": "MENGINE_RUN_M1_TRIANGLE=1 timeout 600s <mengine_triangle> --gpu integrated",
+      "exit_code": null,
+      "log": "m1-direct-triangle-interactive.log"
+    }
+  ],
+  "evidence_files": [
+    "clang-debug-build-verbose.log",
+    "clang-debug-compiler-cache.txt",
+    "clang-debug-configure.log",
+    "clang-release-build-verbose.log",
+    "clang-release-compiler-cache.txt",
+    "clang-release-configure.log",
+    "drm-permissions.txt",
+    "environment.txt",
+    "gcc-debug-build-verbose.log",
+    "gcc-debug-compiler-cache.txt",
+    "gcc-debug-configure.log",
+    "gcc-release-build-verbose.log",
+    "gcc-release-compiler-cache.txt",
+    "gcc-release-configure.log",
+    "icd-manifests.txt",
+    "results.tsv",
+    "validation-layer-manifests.txt",
+    "vulkaninfo-summary.log"
+  ],
+  "results_file": "results.tsv"
+}

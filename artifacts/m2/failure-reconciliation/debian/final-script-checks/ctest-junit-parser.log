@@ -1,0 +1,5 @@
+clang-debug-ctest.xml skipped= 0
+clang-release-ctest.xml skipped= 0
+gcc-debug-ctest.xml skipped= 0
+gcc-release-ctest.xml skipped= 0
+synthetic parser fixture skipped= 1

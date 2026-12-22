@@ -1,0 +1,26 @@
+bash syntax: PASS
+Available configure presets:
+
+  "gcc-debug"
+  "gcc-release"
+  "clang-debug"
+  "clang-release"
+  "arch-gcc-debug-graphics"     - Arch Linux GCC Debug Graphics
+  "arch-gcc-release-graphics"   - Arch Linux GCC Release Graphics
+  "arch-clang-debug-graphics"   - Arch Linux CLANG Debug Graphics
+  "arch-clang-release-graphics" - Arch Linux CLANG Release Graphics
+cmake preset parsing: PASS
+JSON syntax: PASS
+Validated capability report JSON: examples/gpu_report/example-report.json (1 device records)
+capability fixture structural validation: PASS
+JSON Schema validation: PASS
+gcc-debug: 10/10 pass; skipped=0
+gcc-release: 10/10 pass; skipped=0
+clang-debug: 10/10 pass; skipped=0
+clang-release: 10/10 pass; skipped=0
+CTest XML verification: PASS
+Phase 0.1 manifest: 53 of 53 match
+M1 archive sha:
+be5927b242223422a99b90912afe9d53f4245fe8af5ec9572fe7da6c1ae3ef4e  artifacts/m1/frozen/MEngine-M1-ArchLinux.zip
+Dependency lock sha:
+cb2d9550838b39e412239df1da701abca0c9b971a94506e4066dfb5b900931e0  dependencies/lock.json

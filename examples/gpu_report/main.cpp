@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -164,7 +165,18 @@ int main(int argc, char** argv) {
         if (!initialized) {
             std::cerr << "Unable to initialize a hidden SDL3 Vulkan surface: " << initialized.error().message << '\n'
                       << "Use --headless to run device discovery without a presentation surface.\n";
-            return 77;
+            const auto configured = [](const char* name) {
+                const char* value = std::getenv(name);
+                return value != nullptr && value[0] != '\0';
+            };
+            const bool display_configured = configured("WAYLAND_DISPLAY") ||
+                                            configured("DISPLAY") ||
+                                            configured("SDL_VIDEODRIVER");
+            // With no display/video backend configured, surface mode is not
+            // exercisable on this host and CTest may classify it as skipped.
+            // Once the caller has configured a display/backend, SDL failures
+            // are real runtime failures and must not be hidden by skip code 77.
+            return display_configured ? 1 : 77;
         }
     }
 

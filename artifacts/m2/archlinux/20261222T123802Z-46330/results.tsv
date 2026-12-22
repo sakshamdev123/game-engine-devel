@@ -1,0 +1,40 @@
+status	name	detail	command	exit_code	log
+PASS	host	Arch Linux x86_64 detected	uname -s; uname -m; grep '^ID=' /etc/os-release	0	environment.txt
+PASS	toolchain	GCC, Clang, CMake, Ninja, Python, timeout and pkg-config are available	command -v cmake ninja gcc g++ clang clang++ python3 timeout pkg-config	0	environment.txt
+PASS	sdl3	SDL3 3.4.22	pkg-config --exists sdl3 && pkg-config --modversion sdl3	0	environment.txt
+PASS	vulkan	Vulkan 1.4.370	pkg-config --exists vulkan && pkg-config --modversion vulkan	0	environment.txt
+PASS	vulkan-headers	Vulkan headers present	test -r /usr/include/vulkan/vulkan.h	0	environment.txt
+PASS	vulkan-loader	Vulkan loader library found at /usr/lib/libvulkan.so	pkg-config --variable=libdir vulkan; test -e <libvulkan.so|libvulkan.so.1>; optional ldconfig -p fallback	0	environment.txt
+PASS	shader-tool	Shader compiler available	command -v glslc || command -v glslangValidator	0	environment.txt
+PASS	spirv-val	SPIR-V validator available	command -v spirv-val	0	environment.txt
+PASS	vulkaninfo	vulkaninfo --summary completed	timeout 60s vulkaninfo --summary	0	vulkaninfo-summary.log
+PASS	icd-manifests	ICD manifests found; see icd-manifests.txt	find /usr/share/vulkan/icd.d -maxdepth 1 -type f -name '*.json'	0	icd-manifests.txt
+PASS	validation-layer	Khronos validation layer manifest found	grep -R VK_LAYER_KHRONOS_validation /usr/share/vulkan/explicit_layer.d	0	validation-layer-manifests.txt
+PASS	drm	DRM nodes listed; see drm-permissions.txt	ls -l /dev/dri	0	drm-permissions.txt
+PASS	gcc-debug-configure	Fresh graphics-enabled CMake configuration; explicit compiler identity captured	cmake -S /home/peel/Music/MEngine -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123802Z-46330/build/gcc-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DMENGINE_BUILD_GRAPHICS=ON -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_GRAPHICS_RUNTIME_TESTS=ON -DMENGINE_BUILD_SHARED=ON	0	gcc-debug-configure.log
+FAIL	gcc-debug-build	Build failed with exit 1; see gcc-debug-build-verbose.log	cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123802Z-46330/build/gcc-debug --verbose -j2	1	gcc-debug-build-verbose.log
+PENDING	gcc-debug-ctest	Blocked because build failed; CTest was not run		NOT_RUN	gcc-debug-ctest.log
+PENDING	gcc-debug-install	Blocked because build failed		NOT_RUN	gcc-debug-install.log
+PENDING	gcc-debug-consumer-static	Blocked because install did not complete		NOT_RUN	gcc-debug-consumer-static-configure.log
+PENDING	gcc-debug-consumer-shared	Blocked because install did not complete		NOT_RUN	gcc-debug-consumer-shared-configure.log
+PASS	gcc-release-configure	Fresh graphics-enabled CMake configuration; explicit compiler identity captured	cmake -S /home/peel/Music/MEngine -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123802Z-46330/build/gcc-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DMENGINE_BUILD_GRAPHICS=ON -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_GRAPHICS_RUNTIME_TESTS=ON -DMENGINE_BUILD_SHARED=ON	0	gcc-release-configure.log
+FAIL	gcc-release-build	Build failed with exit 1; see gcc-release-build-verbose.log	cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123802Z-46330/build/gcc-release --verbose -j2	1	gcc-release-build-verbose.log
+PENDING	gcc-release-ctest	Blocked because build failed; CTest was not run		NOT_RUN	gcc-release-ctest.log
+PENDING	gcc-release-install	Blocked because build failed		NOT_RUN	gcc-release-install.log
+PENDING	gcc-release-consumer-static	Blocked because install did not complete		NOT_RUN	gcc-release-consumer-static-configure.log
+PENDING	gcc-release-consumer-shared	Blocked because install did not complete		NOT_RUN	gcc-release-consumer-shared-configure.log
+PASS	clang-debug-configure	Fresh graphics-enabled CMake configuration; explicit compiler identity captured	cmake -S /home/peel/Music/MEngine -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123802Z-46330/build/clang-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DMENGINE_BUILD_GRAPHICS=ON -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_GRAPHICS_RUNTIME_TESTS=ON -DMENGINE_BUILD_SHARED=ON	0	clang-debug-configure.log
+FAIL	clang-debug-build	Build failed with exit 1; see clang-debug-build-verbose.log	cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123802Z-46330/build/clang-debug --verbose -j2	1	clang-debug-build-verbose.log
+PENDING	clang-debug-ctest	Blocked because build failed; CTest was not run		NOT_RUN	clang-debug-ctest.log
+PENDING	clang-debug-install	Blocked because build failed		NOT_RUN	clang-debug-install.log
+PENDING	clang-debug-consumer-static	Blocked because install did not complete		NOT_RUN	clang-debug-consumer-static-configure.log
+PENDING	clang-debug-consumer-shared	Blocked because install did not complete		NOT_RUN	clang-debug-consumer-shared-configure.log
+PASS	clang-release-configure	Fresh graphics-enabled CMake configuration; explicit compiler identity captured	cmake -S /home/peel/Music/MEngine -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123802Z-46330/build/clang-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DMENGINE_BUILD_GRAPHICS=ON -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_GRAPHICS_RUNTIME_TESTS=ON -DMENGINE_BUILD_SHARED=ON	0	clang-release-configure.log
+FAIL	clang-release-build	Build failed with exit 1; see clang-release-build-verbose.log	cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123802Z-46330/build/clang-release --verbose -j2	1	clang-release-build-verbose.log
+PENDING	clang-release-ctest	Blocked because build failed; CTest was not run		NOT_RUN	clang-release-ctest.log
+PENDING	clang-release-install	Blocked because build failed		NOT_RUN	clang-release-install.log
+PENDING	clang-release-consumer-static	Blocked because install did not complete		NOT_RUN	clang-release-consumer-static-configure.log
+PENDING	clang-release-consumer-shared	Blocked because install did not complete		NOT_RUN	clang-release-consumer-shared-configure.log
+PENDING	gpu-report-headless	Blocked because GCC Debug did not produce mengine_gpu_report		NOT_RUN	build/gcc-debug/mengine_gpu_report
+PENDING	gpu-report-surface	Display variables are configured, but GPU report executable was not built		NOT_RUN	build/gcc-debug/mengine_gpu_report
+SKIPPED	m1-direct-triangle	Interactive direct-renderer regression not run; set MENGINE_RUN_M1_TRIANGLE=1 in a graphical session	MENGINE_RUN_M1_TRIANGLE=1 timeout 600s <mengine_triangle> --gpu integrated	NOT_RUN	m1-direct-triangle-interactive.log

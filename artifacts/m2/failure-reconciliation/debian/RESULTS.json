@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "run_id": "20261222T115604Z",
+  "environment": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "architecture": "x86_64",
+    "kernel": "Linux 6.18.64",
+    "gcc": "14.2.0",
+    "clang": "17.0.0",
+    "clang_path": "/usr/local/swift/bin/clang",
+    "clangxx_path": "/usr/local/swift/bin/clang++",
+    "cmake": "3.31.6",
+    "ninja": "1.12.1",
+    "python": "3.13.5"
+  },
+  "graphics_enabled": false,
+  "configurations": [
+    {"compiler":"GCC 14.2.0","configuration":"Debug","static_shared_build":"PASS","ctest_passed":10,"ctest_failed":0,"installed_static_consumer":"PASS","installed_shared_consumer":"PASS"},
+    {"compiler":"GCC 14.2.0","configuration":"Release","static_shared_build":"PASS","ctest_passed":10,"ctest_failed":0,"installed_static_consumer":"PASS","installed_shared_consumer":"PASS"},
+    {"compiler":"Clang 17.0.0","configuration":"Debug","static_shared_build":"PASS","ctest_passed":10,"ctest_failed":0,"installed_static_consumer":"PASS","installed_shared_consumer":"PASS"},
+    {"compiler":"Clang 17.0.0","configuration":"Release","static_shared_build":"PASS","ctest_passed":10,"ctest_failed":0,"installed_static_consumer":"PASS","installed_shared_consumer":"PASS"}
+  ],
+  "totals": {"ctest_passed":40,"ctest_failed":0,"independent_consumer_runs_passed":8,"independent_consumer_runs_failed":0},
+  "additional_checks": {
+    "cmake_preset_parsing":"PASS",
+    "shell_syntax":"PASS",
+    "json_structural_and_schema_validation":"PASS",
+    "public_header_native_sdk_isolation":"PASS",
+    "arch_script_host_guard_on_debian":"EXPECTED_REJECTION_EXIT_2"
+  },
+  "graphics_configure": {
+    "status":"BLOCKED_ENVIRONMENT",
+    "reason":"SDL3Config.cmake unavailable; Vulkan development headers absent; /dev/dri absent",
+    "graphics_translation_units_compiled":false,
+    "runtime_gpu_report_generated":false
+  },
+  "evidence_root":"20261222T115604Z/"
+}

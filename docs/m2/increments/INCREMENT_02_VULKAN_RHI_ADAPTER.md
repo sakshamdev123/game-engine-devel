@@ -1,74 +1,77 @@
 # M2 Increment 2 — Vulkan RHI Adapter and Runtime Capability Report
 
-**Implementation state:** `SOURCE IMPLEMENTED — CPU SERIALIZER TESTED; GRAPHICS BUILD/RUNTIME PENDING ARCH EXECUTION`  
+**Implementation state:** `SOURCE CORRECTIONS APPLIED — ARCH GRAPHICS RE-VERIFICATION REQUIRED`  
 **Scope:** Increment 2 only. Increment 3 and later are not implemented.
 
-## Deliverables
+## Implemented source
 
-- Internal CMake backend target `rhi_vulkan` compiles `VulkanBackend` and the private capability-report serializer separately from the core contract sources. Its object files are linked into the existing static/shared SDK products. Internal backend symbols use hidden visibility and are not added to the public SDK ABI; the report records a CMake version/configuration build identity where available. There are no placeholder targets for other APIs.
-- `VulkanBackend` implements the Increment 1 `IRenderingBackend` discovery and logical-device creation contracts using real Vulkan 1.1 API calls.
-- An internal platform bridge connects an engine-owned `IPlatformSurface` to SDL3's Vulkan extension discovery, surface creation and destruction. SDL3 and Vulkan native types are limited to `src/` modules.
-- Physical-device discovery queries identity, API and driver data, extensions, queue families, graphics/compute/transfer/presentation support, format usages, surface properties, memory types/heaps, resource limits and supported engine features.
-- The adapter reuses the existing vendor-neutral `select_gpu_device` policy and queue-family selection helper. It supports integrated/discrete/automatic preference and stable UUID selection. It does not hardcode a vendor, model or device index.
-- The adapter creates a Vulkan logical device and actual queues for the selected family topology. Separate graphics/presentation families are supported.
-- `mengine_gpu_report` initializes the real backend and writes versioned JSON. Default mode creates a hidden SDL3 Vulkan-capable surface; `--headless` reports graphics-device capabilities without claiming presentation support.
-- Surface-backed device creation performs a one-shot `VkSwapchainKHR` smoke test: it chooses a valid extent/format/FIFO mode, creates the swapchain, queries its real images, and destroys it without image acquisition or command submission. A zero drawable extent is reported as `capability_limited`, not success.
-- Synthetic serializer tests cover JSON escaping, nullability, support-level consistency and deterministic serialization. The JSON validator uses Python's standard library.
-- `scripts/archlinux_m2_increment02_verify.sh` prepares a non-privileged Arch-only build/install/consumer/runtime verification and evidence workflow.
+- Internal CMake backend target `rhi_vulkan` compiles `VulkanBackend` and the private capability-report serializer separately from the core contract sources. Its objects are linked into the existing static/shared SDK products when graphics is enabled. Backend implementation symbols are hidden and the target is not exported as a public SDK target.
+- `VulkanBackend` implements Increment 1 `IRenderingBackend` discovery and logical-device creation contracts using Vulkan 1.1 API calls.
+- A private `IPlatformSurface` bridge connects the engine surface provider to SDL3 Vulkan instance-extension discovery, surface creation and destruction. SDL3 and Vulkan native types remain in private `src/` modules.
+- Physical-device discovery queries API/driver identity, device UUID, extensions, queue families, graphics/compute/transfer/presentation support, format feature bits, memory types/heaps, resource limits and enabled/supported engine feature state.
+- Device selection reuses the vendor-neutral M1 policy. It supports automatic, integrated, discrete and software preferences, stable UUID selection, request evaluation and rejection rationale. Required-feature failures are blocking; Preferred/Optional gaps are diagnostics and are not promoted to hard rejection.
+- Logical-device creation uses actual `vkCreateDevice` and queue retrieval. Separate graphics and presentation families are supported. Native Vulkan family indices remain backend-private; portable queue IDs are engine-owned.
+- `mengine_gpu_report` has headless and SDL surface-backed modes, GPU preference/UUID options and `off`/`optional`/`required` validation policy. It writes versioned JSON using the standard-library serializer and schema.
+- In surface mode, the adapter performs a short-lived `VkSwapchainKHR` smoke operation: query capabilities/formats/modes, choose a valid configuration, create the swapchain, enumerate its images and destroy it. No image acquisition, command submission or presentation occurs in Increment 2.
+- The JSON fixture is synthetic CPU test data and is explicitly labelled. It is not a physical device report.
 
-## Vulkan baseline and enabled features
+## Vulkan runtime baseline
 
-The instance requests Vulkan API 1.1. Device API versions above 1.1 are reported but are not required. The adapter uses Vulkan 1.1 core property/feature queries, binary-compatible queue creation, and no Vulkan 1.2/1.3-only submission or rendering calls. `VK_KHR_swapchain` is required only when an SDL presentation surface is supplied. `VK_EXT_debug_utils` and `VK_LAYER_KHRONOS_validation` are enabled only when available and requested by the validation policy; `required` mode fails if they are absent.
+The instance requests Vulkan API 1.1. A higher physical-device API version is reported but not required. The adapter does not require Vulkan 1.2/1.3, dynamic rendering, synchronization2, timeline semaphores, `vkQueueSubmit2` or `vkCmdPipelineBarrier2`. `VK_KHR_swapchain` is required only when a presentation surface is supplied. `VK_EXT_debug_utils` and `VK_LAYER_KHRONOS_validation` follow the selected validation policy. Required validation fails when unavailable; optional validation continues with an explicit report diagnostic; disabled validation is not enabled.
 
-The `DeviceRequest` feature evaluator runs before `vkCreateDevice`. Optional feature bits (currently sampler anisotropy and independent blend) are enabled only when requested and physically supported. Core capabilities and extension support are distinguished from logical-device enabled state. Features whose execution API is not implemented in Increment 2 remain explicitly disabled even when the device exposes related hardware support (compute command execution, asynchronous transfer submission and timestamp-query execution). A compute-capable queue is reported separately from the availability of an `IComputeCommands` execution extension.
+Supported hardware capability is kept separate from logical-device enabled state and from execution interfaces not yet implemented. For example, discovery of a compute-capable queue does not mean Increment 2 exposes compute command submission.
 
-## Queue identity boundary
+## Queue identity and capability boundary
 
-Native Vulkan queue-family indices are retained only in the private capability report/backend state. Before logical-device creation, the common `BackendCapabilities::queues` vector is empty because no logical queues exist yet. After `vkCreateDevice`, the backend assigns engine-owned logical queue IDs and exposes portable `QueueDescription` values plus the typed `IQueueTopology` extension. The report separately records native family indices and the mapping to logical queue IDs. Vulkan descriptor/resource limits are preserved individually in the backend-specific report. Portable `max_bindings_per_group` and generic `max_buffer_size` remain zero (not mapped) because Vulkan 1.1 has no semantically identical generic limit; `maxStorageBufferRange` is not reported as a generic buffer-size limit.
+Native Vulkan queue-family indices and handles remain in backend-private diagnostics. Before logical-device creation, the portable logical-queue list is empty. After `vkCreateDevice`, the backend publishes engine-owned logical queue IDs and queue descriptions through the typed queue-topology extension. The detailed report maps logical IDs to native family indices. Vulkan limits without a semantically equivalent portable meaning remain in the Vulkan-specific portion of the report; they are not misrepresented as generic portable limits.
 
-## Surface and presentation boundary
+## Surface and swapchain boundary
 
-The default report mode creates an SDL3 Vulkan surface before physical-device enumeration. Each device is queried for `vkGetPhysicalDeviceSurfaceSupportKHR`, `vkGetPhysicalDeviceSurfaceCapabilitiesKHR`, `vkGetPhysicalDeviceSurfaceFormatsKHR` and `vkGetPhysicalDeviceSurfacePresentModesKHR`. The selected logical device enables `VK_KHR_swapchain` when surface-backed.
+In surface mode, SDL3 provides the required Vulkan instance extensions and creates the `VkSurfaceKHR`. The backend checks `vkGetPhysicalDeviceSurfaceSupportKHR`, surface capabilities, formats and present modes. The selected logical device enables `VK_KHR_swapchain` and retrieves a presentation queue, which may be different from the graphics queue.
 
-Increment 2 exposes `IPresentationCapabilities`, not `IExplicitSwapchain`. It creates a short-lived `VkSwapchainKHR` smoke-test object, queries its actual image count, and destroys it immediately without acquiring images, submitting draw commands or presenting. Persistent swapchain ownership, acquire/submit/present and resize recreation remain later command/synchronization work and use the accepted M1 renderer as the regression path. The accepted M1 direct renderer remains the only verified swapchain/render/present implementation and is preserved unchanged. No second renderer or fake presentation interface is introduced.
+The smoke object is created, queried and destroyed. It does not acquire images, record commands, submit, present or persist across frames. `IExplicitSwapchain`/frame execution, image acquisition, submission, synchronization and resize lifetime remain later Increment work. The accepted M1 direct renderer remains the proven presentation/render/resize path and has not been replaced.
 
-## Runtime report
+## Device request evaluation correction
 
-Schema: `docs/m2/schemas/vulkan-capability-report-v1.schema.json`  
-Schema notes: `docs/m2/VULKAN_GPU_CAPABILITY_REPORT.md`  
-Example: `examples/gpu_report/example-report.json` (**synthetic CPU fixture, not hardware evidence**).
+The supplied Arch build exposed an invalid access to `DeviceRejection::priority`; that field is not part of the Increment 1 public type. The adapter now consumes the normalized `DeviceRejection::reason` entries, which already represent blocking request failures. The public contract was not changed. The new CPU regression covers Required-feature rejection, Preferred/Optional non-rejection, and backend/API/UUID mismatches.
 
-Command examples:
+## Capability-report exit semantics
 
-```bash
-# Graphics-device discovery without a platform surface; presentation is not tested.
-mengine_gpu_report --headless --gpu integrated --output gpu-capabilities-headless.json
+- `0`: selected logical device created and report written; in surface mode the swapchain smoke succeeded.
+- `1`: Vulkan/SDL/report I/O failure. When a display/video backend was explicitly configured, SDL initialization/window creation failure is a genuine failure, not a skip.
+- `2`: command-line usage/argument error.
+- `3`: no compatible device satisfies the explicit request; a rejection report is written where possible.
+- `4`: surface swapchain smoke failed; the report is written where possible.
+- `77`: no physical Vulkan device was enumerated, no display/video backend is configured for surface mode, or the actual drawable extent is capability-limited. The report explains the specific condition where possible.
 
-# Actual SDL3 surface and presentation-capability discovery on the current display session.
-mengine_gpu_report --gpu integrated --output gpu-capabilities-surface.json
+An explicitly configured display with an SDL/window initialization failure must not return `77`. A surface creation, logical-device or swapchain API failure must not be converted into a skip. The Arch verifier separately records skipped/pending states and returns `3` when a run has no failures but still contains skipped/pending operations.
 
-# Require Khronos validation rather than silently continuing without it.
-mengine_gpu_report --validation required --output gpu-capabilities-validated.json
-```
+## Arch run failure analysis
 
-Exit codes in the current source: `0` selected logical device created and report written (and the surface swapchain smoke succeeded when surface-backed); `1` Vulkan initialization/query or report I/O failure; `2` command-line error; `3` no compatible selected device (a report is written); `4` surface swapchain smoke failed (a report is written); `77` no physical Vulkan device enumerated, SDL initialization/window creation failure, or a valid surface has a capability-limited zero drawable extent (where possible a partial report is written). Static review flagged that the SDL initialization failure currently shares the CTest skip code `77`; this may hide a real SDL/runtime failure as a skip and is pending correlation with the unavailable Arch run logs. A headless report never claims presentation compatibility.
+The supplied run `20261222T114109Z-37334` recorded 15 PASS, 6 FAIL and 2 SKIPPED. The root causes were:
 
-## Verification status and limitations
+- `vulkan-loader`: the old script's `ldconfig -p`-only check was a false negative; CMake found `/usr/lib/libvulkan.so`, pkg-config found Vulkan 1.4.370 and `vulkaninfo --summary` enumerated the Intel device.
+- All four GCC/Clang Debug/Release builds failed on the same invalid `DeviceRejection::priority` access.
+- `gpu-report-headless` was a downstream prerequisite failure because the build did not link the executable.
+- `gpu-report-surface` was blocked by the missing executable, not by Wayland; Wayland and DISPLAY variables were present.
+- `m1-direct-triangle` was intentionally opt-in and was not enabled in that run.
 
-- Debian CPU-only build/test of the serializer, portable RHI contracts, selection policies and public-header boundary is performed and recorded under `artifacts/m2/increment-02/`.
-- The Vulkan adapter and SDL3 source were statically reviewed, but **were not compiled** in this Debian workspace because SDL3 development metadata and Vulkan headers are absent.
-- No Vulkan runtime device, physical GPU, SDL surface, logical device or capability report containing actual device data was produced in this workspace.
-- The supplied Arch environment is not accessible from this workspace. The user reports a run with `PASS=15 FAIL=6 SKIPPED/PENDING=2` at run ID `20261222T101917Z-30908`, but its raw report/log directory was not present in the supplied project archive or accessible file library. Individual failures cannot yet be diagnosed. See `INCREMENT_02_FAILURE_ANALYSIS.md`.
-- The source implementation is not declared complete/accepted until graphics compilation and runtime smoke tests pass on Arch.
+The complete per-operation analysis is in `INCREMENT_02_FAILURE_ANALYSIS.md`. The original Arch archive is preserved under `artifacts/m2/archlinux/20261222T114109Z-37334/`, with provenance and file hashes. It contains no CTest XML, consumer logs, MEngine GPU report JSON, surface/swapchain logs, validation output or cleanup logs because builds stopped before those stages.
 
-## Capability semantics and build identity
+## Verification boundary
 
-The report's `build_identity` is populated from the configured engine version and CMake build configuration (for example `0.1.0-Debug`) when provided at compile time. It is not a Git commit identifier. The backend object target is compiled with hidden symbol visibility so its implementation classes do not expand the installed public SDK ABI.
+### Debian development workspace
 
-A compute-capable queue family is a physical queue capability. `compute_commands` may therefore be `supported=true` while `enabled=false`: Increment 2 creates/discovers queue topology but does not expose command recording, submission or dispatch. The typed `IComputeCommands`/execution path remains deferred to Increment 5. Similar distinctions apply to asynchronous transfer submission and timestamp-query execution.
+The latest fresh core-only GCC Debug/Release and Clang Debug/Release builds passed 10/10 CTests each (40/40 total). Eight independent installed static/shared SDK consumers passed. CMake preset parsing, JSON structural/schema tests, public-header isolation and shell syntax passed. The graphics configure attempt stopped at missing SDL3 CMake package metadata. Vulkan headers and `/dev/dri` are also absent. The Vulkan and SDL3 adapter translation units have **not** been compiled in Debian; no runtime Vulkan device/surface/swapchain report was produced there.
 
-## Arch failure-analysis status (2026-12-22)
+### Arch target
 
-The user reports run `20261222T101917Z-30908` with `PASS=15 FAIL=6 SKIPPED/PENDING=2`. Its raw evidence was not included in the latest source archive or accessible Library material. The six operation names, exact subcommands, exit codes, error messages and two skip identities remain unknown. See `INCREMENT_02_FAILURE_ANALYSIS.md`; no Vulkan adapter correction is attributed to these unknown results.
+The corrections have not yet been re-run on the user's Arch machine. Arch graphics compilation, logical-device creation, actual capability JSON, SDL surface creation, swapchain smoke, validation/cleanup and M1 direct-renderer regression remain pending the next user-executed verification.
 
-Static inspection flagged one independent CLI status issue: failure to initialize/create the hidden SDL3 window currently returns skip code `77`, which could mask a real SDL/runtime failure when a display is available. No C++ change was made without the requested Arch operation-level failure evidence. After the raw logs are available, distinguish no-display capability absence from an SDL/window failure and add a targeted regression. The verifier report's skip/exit classification was improved separately.
+## Capability report references
+
+- Schema: `docs/m2/schemas/vulkan-capability-report-v1.schema.json`
+- Schema notes: `docs/m2/VULKAN_GPU_CAPABILITY_REPORT.md`
+- Example: `examples/gpu_report/example-report.json` (synthetic CPU fixture only).
+
+Increment 2 is **NOT COMPLETE** until the fixed graphics builds and runtime acceptance operations succeed on the target environment. Increment 3 has not started.

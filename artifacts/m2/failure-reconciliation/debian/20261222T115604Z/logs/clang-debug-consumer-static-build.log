@@ -1,0 +1,7 @@
+Change Dir: '/mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/consumers/clang-debug-static'
+
+Run Build Command(s): /usr/bin/ninja -v -j 2
+[1/2] /usr/local/swift/usr/bin/clang++  -isystem /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/include -g -std=gnu++20 -MD -MT CMakeFiles/consumer.dir/main.cpp.o -MF CMakeFiles/consumer.dir/main.cpp.o.d -o CMakeFiles/consumer.dir/main.cpp.o -c /mnt/data/work/inc02-source/MEngine/examples/consumer-static/main.cpp
+[2/2] : && /usr/local/swift/usr/bin/clang++ -g -Xlinker --dependency-file=CMakeFiles/consumer.dir/link.d CMakeFiles/consumer.dir/main.cpp.o -o consumer  /mnt/data/work/inc02-source/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T115604Z/stage/clang-debug/lib/libmengine_static.a && :
+
+EXIT_CODE=0

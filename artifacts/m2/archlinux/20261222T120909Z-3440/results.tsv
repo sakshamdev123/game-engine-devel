@@ -1,0 +1,2 @@
+status	name	detail	command	exit_code	log
+FAIL	host	Requires Arch Linux; detected non-Arch OS	grep -q '^ID=arch$' /etc/os-release	1	environment.txt

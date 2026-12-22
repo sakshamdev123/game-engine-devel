@@ -1,0 +1,9 @@
+Latest Debian core-only verification: 20261222T115604Z
+GCC Debug: build/install PASS; CTest 10/10; static/shared installed consumers PASS
+GCC Release: build/install PASS; CTest 10/10; static/shared installed consumers PASS
+Clang Debug: build/install PASS; CTest 10/10; static/shared installed consumers PASS
+Clang Release: build/install PASS; CTest 10/10; static/shared installed consumers PASS
+TOTAL: CTest 40/40; installed consumer combinations 8/8
+Graphics-enabled configure: BLOCKED at SDL3Config.cmake missing; Vulkan headers and /dev/dri absent.
+No graphics-enabled translation unit was compiled; no Vulkan runtime test was performed on Debian.
+See logs/ for exact logs and CTest XML, sdk-manifests/ for install manifests, and commands.txt for commands.

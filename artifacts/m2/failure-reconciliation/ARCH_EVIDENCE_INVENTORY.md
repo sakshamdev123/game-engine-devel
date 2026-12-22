@@ -1,16 +1,11 @@
-# Available Arch-verifier evidence inventory
+# Arch evidence inventory and provenance
 
-All report directories currently present under `artifacts/m2/archlinux/` were inspected. The target user run `20261222T101917Z-30908` is not present. The reports below are Debian host-guard runs and are not Arch results.
+The latest user-supplied Arch verification run is preserved at:
 
-| Available run ID | Host OS ID | Reported overall |
-|---|---|---|
-| `20261222T092524Z-4091` | `debian` | `FAIL` |
-| `20261222T093354Z-5316` | `debian` | `FAIL` |
-| `20261222T094001Z-6318` | `debian` | `FAIL` |
-| `20261222T095351Z-8020` | `debian` | `FAIL` |
-| `20261222T103431Z-2187` | `debian` | `FAIL` |
-| `20261222T103621Z-2399` | `debian` | `FAIL` |
-| `20261222T103655Z-2493` | `debian` | `FAIL` |
-| `20261222T104125Z-3096` | `debian` | `FAIL` |
+`artifacts/m2/archlinux/20261222T114109Z-37334/`
 
-Target run requested by user: `20261222T101917Z-30908` — **not found in the project snapshot, archive, or file library search**. The user-supplied path is on the separate Arch computer and cannot be read from this workspace.
+It is the actual Arch Linux x86-64 run supplied in this conversation. Its original tar archive SHA-256 is recorded in `PROVENANCE.md`; selected original logs are copied byte-for-byte and verified by `SOURCE_EVIDENCE_SHA256SUMS.txt`. The run reports 15 PASS, 6 FAIL and 2 SKIPPED, overall FAIL, exit code 1. Operation-level diagnosis is in `RECONCILIATION.md` and `RECONCILIATION.json`.
+
+Other run directories under `artifacts/m2/archlinux/` are local Debian host-guard checks from prior script syntax/report tests; they are not Arch build/runtime evidence. The latest final host-guard check is `20261222T120909Z-3440`, with `host_os_id=debian` and expected script exit code 2. It does not execute any graphics build.
+
+An earlier user-reported run ID `20261222T101917Z-30908` was not included in the supplied files at the time and is superseded for this analysis by the later raw evidence run `20261222T114109Z-37334`.

@@ -1,0 +1,5 @@
+compiler	version	configuration	graphics	static_shared_build	ctest_passed	ctest_failed	consumer_static	consumer_shared	environment
+GCC	14.2.0	Debug	OFF	PASS	9	0	PASS	PASS	Debian GNU/Linux 13 x86-64
+GCC	14.2.0	Release	OFF	PASS	9	0	PASS	PASS	Debian GNU/Linux 13 x86-64
+Clang	17.0.0	Debug	OFF	PASS	9	0	PASS	PASS	Debian GNU/Linux 13 x86-64
+Clang	17.0.0	Release	OFF	PASS	9	0	PASS	PASS	Debian GNU/Linux 13 x86-64

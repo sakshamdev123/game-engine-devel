@@ -1,0 +1,24 @@
+# ninja log v7
+3	767	1797943084103188974	CMakeFiles/rhi_vulkan.dir/src/graphics/vulkan/vulkan_capability_report.cpp.o	554f04b0026d618e
+767	1903	1797943084867194906	CMakeFiles/mengine_shared.dir/src/core/log.cpp.o	915f50c1316e54ce
+1903	3740	1797943086001858965	CMakeFiles/mengine_shared.dir/src/core/engine.cpp.o	36244aa50f7d885b
+3740	4478	1797943087838855757	CMakeFiles/mengine_shared.dir/src/core/c_api.cpp.o	9010295e291cab07
+3	5302	1797943084101887174	CMakeFiles/rhi_vulkan.dir/src/graphics/vulkan/vulkan_backend.cpp.o	4710a4b795de7d3c
+4479	6225	1797943088577860755	CMakeFiles/mengine_shared.dir/src/platform/sdl3_window.cpp.o	b0b38069806e438
+6225	6386	1797943090469888103	shaders/triangle.frag.spv	5e20dc52d4db6d1c
+6225	6386	1797943090469888103	/home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123802Z-46330/build/gcc-debug/shaders/triangle.frag.spv	5e20dc52d4db6d1c
+6386	6547	1797943090629891354	shaders/triangle.vert.spv	100491e75db9d42
+6386	6547	1797943090629891354	/home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123802Z-46330/build/gcc-debug/shaders/triangle.vert.spv	100491e75db9d42
+6547	7747	1797943090645891679	CMakeFiles/mengine_static.dir/src/core/log.cpp.o	c9aef33083e5e85d
+5302	8189	1797943089400869957	CMakeFiles/mengine_shared.dir/src/graphics/vulkan/vulkan_context.cpp.o	4d0a8dbfb03e7b07
+8189	8942	1797943092287934264	CMakeFiles/mengine_static.dir/src/core/c_api.cpp.o	41bc75e978160b4a
+7747	9599	1797943091845921086	CMakeFiles/mengine_static.dir/src/core/engine.cpp.o	45bc360cdb715f86
+8942	10827	1797943093040958383	CMakeFiles/mengine_static.dir/src/platform/sdl3_window.cpp.o	fc9c1a07cf2d3cf7
+10827	11036	1797943094926033382	libmengine_shared.so.0.1.0	41c066d1b4652f73
+11036	11041	1797943095135042928	CMakeFiles/mengine_validate_shaders	7813efaf2f7be8ab
+11036	11041	1797943095135042928	/home/peel/Music/MEngine/artifacts/m2/archlinux/20261222T123802Z-46330/build/gcc-debug/CMakeFiles/mengine_validate_shaders	7813efaf2f7be8ab
+11041	11053	1797943095141043212	libmengine_shared.so.0	f89b925139a9694
+11041	11053	1797943095141043212	libmengine_shared.so	f89b925139a9694
+9599	12772	1797943093697982836	CMakeFiles/mengine_static.dir/src/graphics/vulkan/vulkan_context.cpp.o	50ab72940b1442ac
+12772	12873	1797943096871129661	libmengine_static.a	dea9edba17d5b7fa
+12873	13985	1797943096972134958	CMakeFiles/mengine_tests.dir/tests/test_core.cpp.o	33b8cbada91316fb

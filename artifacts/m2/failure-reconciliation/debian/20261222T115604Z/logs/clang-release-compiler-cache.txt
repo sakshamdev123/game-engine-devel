@@ -1,0 +1,3 @@
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CXX_COMPILER:STRING=/usr/local/swift/usr/bin/clang++
+CMAKE_C_COMPILER:STRING=/usr/local/swift/usr/bin/clang
