@@ -1,3 +1,5 @@
+> Historical analysis for the earlier run `20261222T114109Z-37334`. The later two-run evidence supplied in `INCREMENT_02_ARCH_FAILURE_ANALYSIS.md` supersedes it for the latest target result; this file is retained as historical evidence and is not the latest failure assessment.
+
 # M2 Increment 2 — Arch Failure Analysis
 
 ## Evidence source and integrity

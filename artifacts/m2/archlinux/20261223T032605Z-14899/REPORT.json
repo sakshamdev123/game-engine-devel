@@ -1,0 +1,703 @@
+{
+  "schema_version": 3,
+  "run_id": "20261223T032605Z-14899",
+  "host_os_id": "arch",
+  "host_os_name": "Arch Linux",
+  "host_architecture": "x86_64",
+  "arch_guard_passed": true,
+  "scope": "M2 Increment 2 Vulkan backend and capability report",
+  "passed_operations": 62,
+  "failed_operations": 1,
+  "blocked_operations": 0,
+  "pending_operations": 0,
+  "skipped_operations": 4,
+  "capability_limited_operations": 0,
+  "not_applicable_operations": 0,
+  "skipped_or_pending": 4,
+  "status_counts": {
+    "PASS": 62,
+    "FAIL": 1,
+    "BLOCKED": 0,
+    "PENDING": 0,
+    "SKIPPED": 4,
+    "CAPABILITY_LIMITED": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "overall": "FAIL",
+  "exit_code": 1,
+  "operations": [
+    {
+      "status": "PASS",
+      "name": "host",
+      "detail": "Arch Linux x86_64 detected",
+      "command": "uname -s; uname -m; grep '^ID=' /etc/os-release",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "environment.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "m1-triangle-gate-tests",
+      "detail": "M1 interactive regression gate correctly distinguishes unrequested, blocked, capability-limited and runnable states",
+      "command": "bash /home/peel/Music/MEngine/tests/scripts/test_m1_triangle_gate.sh",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "m1-triangle-gate-tests.log"
+    },
+    {
+      "status": "PASS",
+      "name": "toolchain",
+      "detail": "GCC, Clang, CMake, Ninja, Python, timeout and pkg-config are available",
+      "command": "command -v cmake ninja gcc g++ clang clang++ python3 timeout pkg-config",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "environment.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "sdl3",
+      "detail": "SDL3 3.4.22",
+      "command": "pkg-config --exists sdl3 && pkg-config --modversion sdl3",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "environment.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "vulkan",
+      "detail": "Vulkan 1.4.370",
+      "command": "pkg-config --exists vulkan && pkg-config --modversion vulkan",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "environment.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "vulkan-headers",
+      "detail": "Vulkan headers present",
+      "command": "test -r /usr/include/vulkan/vulkan.h",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "environment.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "vulkan-loader",
+      "detail": "Vulkan loader library found at /usr/lib/libvulkan.so",
+      "command": "pkg-config --variable=libdir vulkan; test -e <libvulkan.so|libvulkan.so.1>; optional ldconfig -p fallback",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "environment.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "shader-tool",
+      "detail": "Shader compiler available",
+      "command": "command -v glslc || command -v glslangValidator",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "environment.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "spirv-val",
+      "detail": "SPIR-V validator available (availability only; shader-tool work is not part of Increment 2)",
+      "command": "command -v spirv-val",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "environment.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "vulkaninfo",
+      "detail": "vulkaninfo --summary completed",
+      "command": "timeout 60s vulkaninfo --summary",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "vulkaninfo-summary.log"
+    },
+    {
+      "status": "PASS",
+      "name": "icd-manifests",
+      "detail": "ICD manifests found; see icd-manifests.txt",
+      "command": "find /usr/share/vulkan/icd.d -maxdepth 1 -type f -name '*.json'",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "icd-manifests.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "validation-layer",
+      "detail": "Khronos validation layer manifest found",
+      "command": "grep -R VK_LAYER_KHRONOS_validation /usr/share/vulkan/explicit_layer.d",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "validation-layer-manifests.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "drm",
+      "detail": "DRM nodes listed; see drm-permissions.txt",
+      "command": "ls -l /dev/dri",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "drm-permissions.txt"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-debug-configure",
+      "detail": "Fresh graphics-enabled CMake configuration; explicit compiler identity captured",
+      "command": "cmake -S /home/peel/Music/MEngine -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DMENGINE_BUILD_GRAPHICS=ON -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_GRAPHICS_RUNTIME_TESTS=ON -DMENGINE_BUILD_SHARED=ON",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-debug-configure.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-debug-build",
+      "detail": "Static/shared SDK and graphics targets compiled and linked",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug --verbose -j2",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-debug-build-verbose.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-debug-ctest",
+      "detail": "CTest process completed; per-test outcomes are recorded in JUnit XML",
+      "command": "ctest --test-dir /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug --output-on-failure --timeout 180 --output-junit /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/gcc-debug-ctest.xml",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-debug-ctest.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-debug-ctest-junit-parse",
+      "detail": "Parsed JUnit XML; skipped test cases counted separately",
+      "command": "python3 -c import\\ sys\\,xml.etree.ElementTree\\ as\\ ET\\;\\ root=ET.parse\\(sys.argv\\[1\\]\\).getroot\\(\\)\\;\\ cases=root.findall\\(\\\".//testcase\\\"\\)\\;\\ print\\(sum\\(1\\ for\\ case\\ in\\ cases\\ if\\ case.find\\(\\\"skipped\\\"\\)\\ is\\ not\\ None\\)\\) /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/gcc-debug-ctest.xml",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-debug-ctest-skip-count.log"
+    },
+    {
+      "status": "SKIPPED",
+      "name": "gcc-debug-ctest-skipped-tests",
+      "detail": "1 CTest test(s) were skipped; they are not counted as passed",
+      "command": "ctest --test-dir /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug --output-on-failure --timeout 180 --output-junit /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/gcc-debug-ctest.xml",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-debug-ctest.xml"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-debug-install",
+      "detail": "Graphics-enabled static/shared SDK installed to a clean prefix",
+      "command": "cmake --install /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug --prefix /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-debug",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-debug-install.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-debug-consumer-static-configure",
+      "detail": "Independent consumer configured against the installed package",
+      "command": "cmake -S /home/peel/Music/MEngine/examples/consumer-static -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/gcc-debug-static -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DCMAKE_PREFIX_PATH=/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-debug",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-debug-consumer-static-configure.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-debug-consumer-static-build",
+      "detail": "Independent installed consumer compiled and linked",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/gcc-debug-static --verbose -j2",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-debug-consumer-static-build.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-debug-consumer-static-run",
+      "detail": "Independent installed consumer executed",
+      "command": "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/gcc-debug-static/consumer",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-debug-consumer-static-run.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-debug-consumer-shared-configure",
+      "detail": "Independent consumer configured against the installed package",
+      "command": "cmake -S /home/peel/Music/MEngine/examples/consumer-shared -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/gcc-debug-shared -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DCMAKE_PREFIX_PATH=/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-debug",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-debug-consumer-shared-configure.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-debug-consumer-shared-build",
+      "detail": "Independent installed consumer compiled and linked",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/gcc-debug-shared --verbose -j2",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-debug-consumer-shared-build.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-debug-consumer-shared-run",
+      "detail": "Independent installed consumer executed",
+      "command": "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/gcc-debug-shared/consumer",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-debug-consumer-shared-run.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-release-configure",
+      "detail": "Fresh graphics-enabled CMake configuration; explicit compiler identity captured",
+      "command": "cmake -S /home/peel/Music/MEngine -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DMENGINE_BUILD_GRAPHICS=ON -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_GRAPHICS_RUNTIME_TESTS=ON -DMENGINE_BUILD_SHARED=ON",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-release-configure.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-release-build",
+      "detail": "Static/shared SDK and graphics targets compiled and linked",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-release --verbose -j2",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-release-build-verbose.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-release-ctest",
+      "detail": "CTest process completed; per-test outcomes are recorded in JUnit XML",
+      "command": "ctest --test-dir /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-release --output-on-failure --timeout 180 --output-junit /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/gcc-release-ctest.xml",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-release-ctest.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-release-ctest-junit-parse",
+      "detail": "Parsed JUnit XML; skipped test cases counted separately",
+      "command": "python3 -c import\\ sys\\,xml.etree.ElementTree\\ as\\ ET\\;\\ root=ET.parse\\(sys.argv\\[1\\]\\).getroot\\(\\)\\;\\ cases=root.findall\\(\\\".//testcase\\\"\\)\\;\\ print\\(sum\\(1\\ for\\ case\\ in\\ cases\\ if\\ case.find\\(\\\"skipped\\\"\\)\\ is\\ not\\ None\\)\\) /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/gcc-release-ctest.xml",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-release-ctest-skip-count.log"
+    },
+    {
+      "status": "SKIPPED",
+      "name": "gcc-release-ctest-skipped-tests",
+      "detail": "1 CTest test(s) were skipped; they are not counted as passed",
+      "command": "ctest --test-dir /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-release --output-on-failure --timeout 180 --output-junit /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/gcc-release-ctest.xml",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-release-ctest.xml"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-release-install",
+      "detail": "Graphics-enabled static/shared SDK installed to a clean prefix",
+      "command": "cmake --install /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-release --prefix /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-release-install.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-release-consumer-static-configure",
+      "detail": "Independent consumer configured against the installed package",
+      "command": "cmake -S /home/peel/Music/MEngine/examples/consumer-static -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/gcc-release-static -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DCMAKE_PREFIX_PATH=/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-release-consumer-static-configure.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-release-consumer-static-build",
+      "detail": "Independent installed consumer compiled and linked",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/gcc-release-static --verbose -j2",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-release-consumer-static-build.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-release-consumer-static-run",
+      "detail": "Independent installed consumer executed",
+      "command": "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/gcc-release-static/consumer",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-release-consumer-static-run.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-release-consumer-shared-configure",
+      "detail": "Independent consumer configured against the installed package",
+      "command": "cmake -S /home/peel/Music/MEngine/examples/consumer-shared -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/gcc-release-shared -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DCMAKE_PREFIX_PATH=/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-release-consumer-shared-configure.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-release-consumer-shared-build",
+      "detail": "Independent installed consumer compiled and linked",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/gcc-release-shared --verbose -j2",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-release-consumer-shared-build.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gcc-release-consumer-shared-run",
+      "detail": "Independent installed consumer executed",
+      "command": "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/gcc-release-shared/consumer",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gcc-release-consumer-shared-run.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-debug-configure",
+      "detail": "Fresh graphics-enabled CMake configuration; explicit compiler identity captured",
+      "command": "cmake -S /home/peel/Music/MEngine -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/clang-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DMENGINE_BUILD_GRAPHICS=ON -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_GRAPHICS_RUNTIME_TESTS=ON -DMENGINE_BUILD_SHARED=ON",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-debug-configure.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-debug-build",
+      "detail": "Static/shared SDK and graphics targets compiled and linked",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/clang-debug --verbose -j2",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-debug-build-verbose.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-debug-ctest",
+      "detail": "CTest process completed; per-test outcomes are recorded in JUnit XML",
+      "command": "ctest --test-dir /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/clang-debug --output-on-failure --timeout 180 --output-junit /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/clang-debug-ctest.xml",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-debug-ctest.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-debug-ctest-junit-parse",
+      "detail": "Parsed JUnit XML; skipped test cases counted separately",
+      "command": "python3 -c import\\ sys\\,xml.etree.ElementTree\\ as\\ ET\\;\\ root=ET.parse\\(sys.argv\\[1\\]\\).getroot\\(\\)\\;\\ cases=root.findall\\(\\\".//testcase\\\"\\)\\;\\ print\\(sum\\(1\\ for\\ case\\ in\\ cases\\ if\\ case.find\\(\\\"skipped\\\"\\)\\ is\\ not\\ None\\)\\) /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/clang-debug-ctest.xml",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-debug-ctest-skip-count.log"
+    },
+    {
+      "status": "SKIPPED",
+      "name": "clang-debug-ctest-skipped-tests",
+      "detail": "1 CTest test(s) were skipped; they are not counted as passed",
+      "command": "ctest --test-dir /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/clang-debug --output-on-failure --timeout 180 --output-junit /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/clang-debug-ctest.xml",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-debug-ctest.xml"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-debug-install",
+      "detail": "Graphics-enabled static/shared SDK installed to a clean prefix",
+      "command": "cmake --install /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/clang-debug --prefix /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/clang-debug",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-debug-install.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-debug-consumer-static-configure",
+      "detail": "Independent consumer configured against the installed package",
+      "command": "cmake -S /home/peel/Music/MEngine/examples/consumer-static -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/clang-debug-static -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_PREFIX_PATH=/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/clang-debug",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-debug-consumer-static-configure.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-debug-consumer-static-build",
+      "detail": "Independent installed consumer compiled and linked",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/clang-debug-static --verbose -j2",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-debug-consumer-static-build.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-debug-consumer-static-run",
+      "detail": "Independent installed consumer executed",
+      "command": "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/clang-debug-static/consumer",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-debug-consumer-static-run.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-debug-consumer-shared-configure",
+      "detail": "Independent consumer configured against the installed package",
+      "command": "cmake -S /home/peel/Music/MEngine/examples/consumer-shared -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/clang-debug-shared -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_PREFIX_PATH=/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/clang-debug",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-debug-consumer-shared-configure.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-debug-consumer-shared-build",
+      "detail": "Independent installed consumer compiled and linked",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/clang-debug-shared --verbose -j2",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-debug-consumer-shared-build.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-debug-consumer-shared-run",
+      "detail": "Independent installed consumer executed",
+      "command": "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/clang-debug-shared/consumer",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-debug-consumer-shared-run.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-release-configure",
+      "detail": "Fresh graphics-enabled CMake configuration; explicit compiler identity captured",
+      "command": "cmake -S /home/peel/Music/MEngine -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/clang-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DMENGINE_BUILD_GRAPHICS=ON -DMENGINE_BUILD_TESTS=ON -DMENGINE_BUILD_GRAPHICS_RUNTIME_TESTS=ON -DMENGINE_BUILD_SHARED=ON",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-release-configure.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-release-build",
+      "detail": "Static/shared SDK and graphics targets compiled and linked",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/clang-release --verbose -j2",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-release-build-verbose.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-release-ctest",
+      "detail": "CTest process completed; per-test outcomes are recorded in JUnit XML",
+      "command": "ctest --test-dir /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/clang-release --output-on-failure --timeout 180 --output-junit /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/clang-release-ctest.xml",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-release-ctest.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-release-ctest-junit-parse",
+      "detail": "Parsed JUnit XML; skipped test cases counted separately",
+      "command": "python3 -c import\\ sys\\,xml.etree.ElementTree\\ as\\ ET\\;\\ root=ET.parse\\(sys.argv\\[1\\]\\).getroot\\(\\)\\;\\ cases=root.findall\\(\\\".//testcase\\\"\\)\\;\\ print\\(sum\\(1\\ for\\ case\\ in\\ cases\\ if\\ case.find\\(\\\"skipped\\\"\\)\\ is\\ not\\ None\\)\\) /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/clang-release-ctest.xml",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-release-ctest-skip-count.log"
+    },
+    {
+      "status": "SKIPPED",
+      "name": "clang-release-ctest-skipped-tests",
+      "detail": "1 CTest test(s) were skipped; they are not counted as passed",
+      "command": "ctest --test-dir /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/clang-release --output-on-failure --timeout 180 --output-junit /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/clang-release-ctest.xml",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-release-ctest.xml"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-release-install",
+      "detail": "Graphics-enabled static/shared SDK installed to a clean prefix",
+      "command": "cmake --install /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/clang-release --prefix /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/clang-release",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-release-install.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-release-consumer-static-configure",
+      "detail": "Independent consumer configured against the installed package",
+      "command": "cmake -S /home/peel/Music/MEngine/examples/consumer-static -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/clang-release-static -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_PREFIX_PATH=/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/clang-release",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-release-consumer-static-configure.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-release-consumer-static-build",
+      "detail": "Independent installed consumer compiled and linked",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/clang-release-static --verbose -j2",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-release-consumer-static-build.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-release-consumer-static-run",
+      "detail": "Independent installed consumer executed",
+      "command": "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/clang-release-static/consumer",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-release-consumer-static-run.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-release-consumer-shared-configure",
+      "detail": "Independent consumer configured against the installed package",
+      "command": "cmake -S /home/peel/Music/MEngine/examples/consumer-shared -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/clang-release-shared -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_PREFIX_PATH=/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/clang-release",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-release-consumer-shared-configure.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-release-consumer-shared-build",
+      "detail": "Independent installed consumer compiled and linked",
+      "command": "cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/clang-release-shared --verbose -j2",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-release-consumer-shared-build.log"
+    },
+    {
+      "status": "PASS",
+      "name": "clang-release-consumer-shared-run",
+      "detail": "Independent installed consumer executed",
+      "command": "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/clang-release-shared/consumer",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "clang-release-consumer-shared-run.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gpu-report-headless-run",
+      "detail": "Headless capability report command completed",
+      "command": "timeout 120s /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/mengine_gpu_report --headless --gpu integrated --output /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/gpu-capabilities-headless.json",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gpu-report-headless.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gpu-report-headless-json",
+      "detail": "Headless capability JSON passed schema validation; no presentation support is inferred",
+      "command": "python3 /home/peel/Music/MEngine/tests/validate_vulkan_capability_report.py /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/gpu-capabilities-headless.json",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gpu-report-headless-validate.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gpu-report-surface-run",
+      "detail": "SDL-backed Vulkan capability-report command completed",
+      "command": "timeout 120s /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/mengine_gpu_report --gpu integrated --output /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/gpu-capabilities-surface.json",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gpu-report-surface.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gpu-report-surface-json",
+      "detail": "Surface capability JSON passed schema validation",
+      "command": "python3 /home/peel/Music/MEngine/tests/validate_vulkan_capability_report.py /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/gpu-capabilities-surface.json",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gpu-report-surface-validate.log"
+    },
+    {
+      "status": "PASS",
+      "name": "gpu-report-surface-swapchain",
+      "detail": "Real Vulkan swapchain was created, queried and destroyed",
+      "command": "python3 -c import\\ json\\,sys\\;\\ print\\(json.load\\(open\\(sys.argv\\[1\\]\\,\\ encoding=\\\"utf-8\\\"\\)\\)\\[\\\"presentation_swapchain_smoke\\\"\\]\\[\\\"status\\\"\\]\\) /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/gpu-capabilities-surface.json",
+      "execution_status": "LAUNCHED",
+      "exit_code": 0,
+      "log": "gpu-report-surface-status.log"
+    },
+    {
+      "status": "FAIL",
+      "name": "m1-direct-triangle",
+      "detail": "Interactive M1 triangle exited/timed out with code 124",
+      "command": "timeout 600s /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/mengine_triangle --gpu integrated",
+      "execution_status": "LAUNCHED",
+      "exit_code": 124,
+      "log": "m1-direct-triangle-interactive.log"
+    }
+  ],
+  "evidence_files": [
+    "clang-debug-build-verbose.log",
+    "clang-debug-compiler-cache.txt",
+    "clang-debug-configure.log",
+    "clang-debug-consumer-shared-build.log",
+    "clang-debug-consumer-shared-configure.log",
+    "clang-debug-consumer-shared-run.log",
+    "clang-debug-consumer-static-build.log",
+    "clang-debug-consumer-static-configure.log",
+    "clang-debug-consumer-static-run.log",
+    "clang-debug-ctest-skip-count.log",
+    "clang-debug-ctest.log",
+    "clang-debug-ctest.xml",
+    "clang-debug-install.log",
+    "clang-release-build-verbose.log",
+    "clang-release-compiler-cache.txt",
+    "clang-release-configure.log",
+    "clang-release-consumer-shared-build.log",
+    "clang-release-consumer-shared-configure.log",
+    "clang-release-consumer-shared-run.log",
+    "clang-release-consumer-static-build.log",
+    "clang-release-consumer-static-configure.log",
+    "clang-release-consumer-static-run.log",
+    "clang-release-ctest-skip-count.log",
+    "clang-release-ctest.log",
+    "clang-release-ctest.xml",
+    "clang-release-install.log",
+    "drm-permissions.txt",
+    "environment.txt",
+    "gcc-debug-build-verbose.log",
+    "gcc-debug-compiler-cache.txt",
+    "gcc-debug-configure.log",
+    "gcc-debug-consumer-shared-build.log",
+    "gcc-debug-consumer-shared-configure.log",
+    "gcc-debug-consumer-shared-run.log",
+    "gcc-debug-consumer-static-build.log",
+    "gcc-debug-consumer-static-configure.log",
+    "gcc-debug-consumer-static-run.log",
+    "gcc-debug-ctest-skip-count.log",
+    "gcc-debug-ctest.log",
+    "gcc-debug-ctest.xml",
+    "gcc-debug-install.log",
+    "gcc-release-build-verbose.log",
+    "gcc-release-compiler-cache.txt",
+    "gcc-release-configure.log",
+    "gcc-release-consumer-shared-build.log",
+    "gcc-release-consumer-shared-configure.log",
+    "gcc-release-consumer-shared-run.log",
+    "gcc-release-consumer-static-build.log",
+    "gcc-release-consumer-static-configure.log",
+    "gcc-release-consumer-static-run.log",
+    "gcc-release-ctest-skip-count.log",
+    "gcc-release-ctest.log",
+    "gcc-release-ctest.xml",
+    "gcc-release-install.log",
+    "gpu-capabilities-headless.json",
+    "gpu-capabilities-surface.json",
+    "gpu-report-headless-validate.log",
+    "gpu-report-headless.log",
+    "gpu-report-surface-status.log",
+    "gpu-report-surface-validate.log",
+    "gpu-report-surface.log",
+    "icd-manifests.txt",
+    "m1-direct-triangle-interactive.log",
+    "m1-triangle-gate-tests.log",
+    "results.tsv",
+    "validation-layer-manifests.txt",
+    "vulkaninfo-summary.log"
+  ],
+  "results_file": "results.tsv"
+}

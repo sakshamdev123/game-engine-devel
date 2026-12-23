@@ -1,0 +1,37 @@
+$ cmake --install /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-release --prefix /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release
+-- Install configuration: "Release"
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/bin/mengine_gpu_report
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/share/mengine/schemas/vulkan-capability-report-v1.schema.json
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/lib/libmengine_static.a
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/lib/libmengine_shared.so.0.1.0
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/lib/libmengine_shared.so.0
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/lib/libmengine_shared.so
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/c
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/c/mengine.h
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/result.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/export.h
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/engine.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/input.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/rendering
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/rendering/backend.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/rendering/resource.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/rendering/presentation.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/rendering/pipeline.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/rendering/extensions.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/rendering/error.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/rendering/render_pass.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/rendering/device.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/rendering/execution.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/rendering/rhi.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/rendering/capabilities.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/graphics
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/graphics/gpu_selection.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include/mengine/log.hpp
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/lib/cmake/MEngine/MEngineTargets.cmake
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/lib/cmake/MEngine/MEngineTargets-release.cmake
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/lib/cmake/MEngine/MEngineConfig.cmake
+-- Installing: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/lib/cmake/MEngine/MEngineConfigVersion.cmake
+
+EXIT_CODE=0

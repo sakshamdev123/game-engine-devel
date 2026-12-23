@@ -34,4 +34,4 @@ All four ADRs are proposed and remain subject to approval. They do not supersede
 - [Increment 1 report](increments/INCREMENT_01_PORTABLE_RHI_CONTRACTS.md) — portable public RHI contracts and Debian CPU verification.
 - `scripts/archlinux_m2_increment01_verify.sh` — non-privileged target-Arch CPU-only Increment 1 verification script.
 
-Explicit user authorization to begin M2 implementation was received on 2026-12-22. The first increment is complete. Increment 2 has not begun. `dependencies/lock.json` remains `NOT_FROZEN`; M1 direct-renderer source remains the regression baseline. No Arch or physical GPU verification is claimed for M2.
+Explicit user authorization to begin M2 implementation was received on 2026-12-22. Increment 1 is complete and CPU-tested. Increment 2 source is implemented with the namespace correction from the two supplied Arch runs, but the corrected graphics matrix and Vulkan runtime operations still require a fresh user-executed Arch verification. `dependencies/lock.json` remains `NOT_FROZEN`; M1 direct-renderer source remains the regression baseline. No new Arch or physical GPU result is claimed by this Debian workspace.

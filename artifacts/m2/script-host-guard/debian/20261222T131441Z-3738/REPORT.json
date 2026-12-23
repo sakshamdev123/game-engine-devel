@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "run_id": "20261222T131441Z-3738",
+  "host_os_id": "debian",
+  "host_os_name": "Debian GNU/Linux 13 (trixie)",
+  "host_architecture": "x86_64",
+  "arch_guard_passed": false,
+  "scope": "M2 Increment 2 Vulkan backend and capability report",
+  "passed_operations": 0,
+  "failed_operations": 1,
+  "blocked_operations": 0,
+  "pending_operations": 0,
+  "skipped_operations": 0,
+  "capability_limited_operations": 0,
+  "not_applicable_operations": 0,
+  "skipped_or_pending": 0,
+  "status_counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "BLOCKED": 0,
+    "PENDING": 0,
+    "SKIPPED": 0,
+    "CAPABILITY_LIMITED": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "overall": "FAIL",
+  "exit_code": 2,
+  "operations": [
+    {
+      "status": "FAIL",
+      "name": "host",
+      "detail": "Requires Arch Linux; detected non-Arch OS",
+      "command": "grep -q '^ID=arch$' /etc/os-release",
+      "execution_status": "LAUNCHED",
+      "exit_code": 1,
+      "log": "environment.txt"
+    }
+  ],
+  "evidence_files": [
+    "environment.txt",
+    "results.tsv"
+  ],
+  "results_file": "results.tsv"
+}

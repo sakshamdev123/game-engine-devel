@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="14"
+	failures="0"
+	disabled="0"
+	skipped="1"
+	hostname=""
+	time="5"
+	timestamp="2026-12-23T08:56:27"
+	>
+	<testcase name="mengine.core-input-lifecycle" classname="mengine.core-input-lifecycle" time="0.00195236" status="run">
+		<properties/>
+		<system-out>[INFO] [core] Engine initialized (/home/peel/Music/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/home/peel/Music/MEngine/src/core/engine.cpp:135)
+[INFO] [core] Engine initialized (/home/peel/Music/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/home/peel/Music/MEngine/src/core/engine.cpp:135)
+core, input-state and lifecycle tests passed
+</system-out>
+	</testcase>
+	<testcase name="mengine.gpu-selection-policy" classname="mengine.gpu-selection-policy" time="0.0013761" status="run">
+		<properties/>
+		<system-out>synthetic GPU selection policy tests passed
+</system-out>
+	</testcase>
+	<testcase name="mengine.device-request-evaluation" classname="mengine.device-request-evaluation" time="0.0012644" status="run">
+		<properties/>
+		<system-out>device request evaluation tests passed
+</system-out>
+	</testcase>
+	<testcase name="mengine.queue-family-selection" classname="mengine.queue-family-selection" time="0.00129108" status="run">
+		<properties/>
+		<system-out>Queue-family selection tests passed (4 scenarios)
+</system-out>
+	</testcase>
+	<testcase name="mengine.vulkan-capability-report-serializer" classname="mengine.vulkan-capability-report-serializer" time="0.00129438" status="run">
+		<properties/>
+		<system-out>Capability JSON serializer tests passed (escaping, nullability, deterministic output).
+</system-out>
+	</testcase>
+	<testcase name="mengine.vulkan-capability-report-json-valid" classname="mengine.vulkan-capability-report-json-valid" time="0.0247745" status="run">
+		<properties/>
+		<system-out>Validated capability report JSON: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/vulkan-capability-report-fixture.json (1 device records)
+</system-out>
+	</testcase>
+	<testcase name="mengine.rhi-portable-contracts" classname="mengine.rhi-portable-contracts" time="0.00154832" status="run">
+		<properties/>
+		<system-out>RHI portable contract tests passed (7 groups)
+</system-out>
+	</testcase>
+	<testcase name="mengine.rhi-public-header-native-boundary" classname="mengine.rhi-public-header-native-boundary" time="0.0064921" status="run">
+		<properties/>
+		<system-out>-- Public RHI header boundary passed (/home/peel/Music/MEngine/include/mengine/rendering/backend.hpp;/home/peel/Music/MEngine/include/mengine/rendering/capabilities.hpp;/home/peel/Music/MEngine/include/mengine/rendering/device.hpp;/home/peel/Music/MEngine/include/mengine/rendering/error.hpp;/home/peel/Music/MEngine/include/mengine/rendering/execution.hpp;/home/peel/Music/MEngine/include/mengine/rendering/extensions.hpp;/home/peel/Music/MEngine/include/mengine/rendering/pipeline.hpp;/home/peel/Music/MEngine/include/mengine/rendering/presentation.hpp;/home/peel/Music/MEngine/include/mengine/rendering/render_pass.hpp;/home/peel/Music/MEngine/include/mengine/rendering/resource.hpp;/home/peel/Music/MEngine/include/mengine/rendering/rhi.hpp)
+</system-out>
+	</testcase>
+	<testcase name="mengine.c-abi-static" classname="mengine.c-abi-static" time="0.00156401" status="run">
+		<properties/>
+		<system-out>[INFO] [core] Engine initialized (/home/peel/Music/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/home/peel/Music/MEngine/src/core/engine.cpp:135)
+C ABI tests passed
+</system-out>
+	</testcase>
+	<testcase name="mengine.c-abi-shared" classname="mengine.c-abi-shared" time="0.00135765" status="run">
+		<properties/>
+		<system-out>[INFO] [core] Engine initialized (/home/peel/Music/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/home/peel/Music/MEngine/src/core/engine.cpp:135)
+C ABI tests passed
+</system-out>
+	</testcase>
+	<testcase name="mengine.graphics-runtime-core" classname="mengine.graphics-runtime-core" time="0.198891" status="run">
+		<properties>
+			<property name="cmake_labels" value="requires-sdl3;requires-vulkan-surface;software-or-hardware"/>
+		</properties>
+		<system-out>[INFO] [vulkan.loader] Vulkan loader API 1.4.370 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:201)
+[INFO] [vulkan.validation] Khronos validation layer spec=1.4.370, implementation=1 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:243)
+[INFO] [vulkan.gpu] Intel(R) UHD Graphics (TGL GT2): compatible [selected] (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:492)
+[INFO] [vulkan.gpu] GPU decision: preferred integrated GPU by configuration; UUID=8680789a010000000002000000000000; graphics queue=0; present queue=0 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:496)
+[INFO] [vulkan.swapchain] Created swapchain format=50, colorSpace=0, presentMode=MAILBOX, extent=628x708, images=4 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1131)
+[INFO] [vulkan] Swapchain and Vulkan 1.1 render-pass resources created; generation=1 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1146)
+[INFO] [vulkan.loader] Vulkan loader API 1.4....
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="mengine.graphics-window-manager" classname="mengine.graphics-window-manager" time="5.15576" status="notrun">
+		<skipped message="SKIP_RETURN_CODE=77"/>
+		<properties>
+			<property name="cmake_labels" value="requires-sdl3;requires-vulkan-surface;software-or-hardware"/>
+		</properties>
+		<system-out>[INFO] [vulkan.loader] Vulkan loader API 1.4.370 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:201)
+[INFO] [vulkan.validation] Khronos validation layer spec=1.4.370, implementation=1 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:243)
+[INFO] [vulkan.gpu] Intel(R) UHD Graphics (TGL GT2): compatible [selected] (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:492)
+[INFO] [vulkan.gpu] GPU decision: preferred integrated GPU by configuration; UUID=8680789a010000000002000000000000; graphics queue=0; present queue=0 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:496)
+[INFO] [vulkan.swapchain] Created swapchain format=50, colorSpace=0, presentMode=MAILBOX, extent=628x708, images=4 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1131)
+[INFO] [vulkan] Swapchain and Vulkan 1.1 render-pass resources created; generation=1 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1146)
+MENGINE_WM_SUBTEST resize-window-size PASS: observed logical window size 631x726 (requested 788x828); resize event=yes; compositor/window manager adjusted the requested size; SDL accepted the size request
+[INFO] [vulkan.swapchain] Created swapchain format=50, colorSpace=0, presentMode=MAILBOX, extent=631x726, images=4 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1131)
+[INFO] [vulkan] Swapchain and Vulkan 1.1 render-pass resources created; generation=2 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1146)
+MENGINE_WM_SUBTEST resize-drawable-size PASS: observed drawable size 631x726; swapchain generation 1 -&gt; 2
+MENGINE_WM_SUBTEST swapchain-recreation PASS: observed drawable size 631x726; swapchain generation 1 -&gt; 2
+MENGINE_WM_SUBTEST minimize CAPABILITY_LIMITED: no minimized flag or zero drawable was observed within 5 seconds; request SDL accepted the request but no minimized state was observed
+MENGINE_WM_SUBTEST restore PENDING: restore transition cannot be exercised because the window never entered an observed minimized state
+SDL3/Vulkan window-manager-dependent subtests completed; validation warnings=0, errors=0
+MENGINE_WM_RESULT CAPABILITY_LIMITED: one or more compositor-dependent operations were not exercised; inspect the per-operation statuses above
+</system-out>
+	</testcase>
+	<testcase name="mengine.vulkan-gpu-report-headless" classname="mengine.vulkan-gpu-report-headless" time="0.028341" status="run">
+		<properties>
+			<property name="cmake_labels" value="physical-or-software;requires-vulkan-loader"/>
+		</properties>
+		<system-out>Vulkan 1.1 logical device created: Intel(R) UHD Graphics (TGL GT2) (vendor=0x8086, device=0x9a78)
+Presentation compatibility was not tested (headless run).
+Swapchain smoke=not_requested
+Validation warnings=0 errors=0
+</system-out>
+	</testcase>
+	<testcase name="mengine.vulkan-gpu-report-sdl-surface" classname="mengine.vulkan-gpu-report-sdl-surface" time="0.0320243" status="run">
+		<properties>
+			<property name="cmake_labels" value="physical-or-software;requires-sdl3;requires-vulkan-surface"/>
+		</properties>
+		<system-out>Vulkan 1.1 logical device created: Intel(R) UHD Graphics (TGL GT2) (vendor=0x8086, device=0x9a78)
+SDL3 Vulkan surface, presentation support and surface capabilities were queried.
+Swapchain smoke=created_and_destroyed
+Validation warnings=0 errors=0
+</system-out>
+	</testcase>
+</testsuite>

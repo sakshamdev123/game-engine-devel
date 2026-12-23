@@ -1,0 +1,285 @@
+Start testing: Dec 23 08:56 IST
+----------------------------------------------------------
+1/14 Testing: mengine.core-input-lifecycle
+1/14 Test: mengine.core-input-lifecycle
+Command: "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/mengine_tests"
+Directory: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug
+"mengine.core-input-lifecycle" start time: Dec 23 08:56 IST
+Output:
+----------------------------------------------------------
+[INFO] [core] Engine initialized (/home/peel/Music/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/home/peel/Music/MEngine/src/core/engine.cpp:135)
+[INFO] [core] Engine initialized (/home/peel/Music/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/home/peel/Music/MEngine/src/core/engine.cpp:135)
+core, input-state and lifecycle tests passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"mengine.core-input-lifecycle" end time: Dec 23 08:56 IST
+"mengine.core-input-lifecycle" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/14 Testing: mengine.gpu-selection-policy
+2/14 Test: mengine.gpu-selection-policy
+Command: "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/mengine_gpu_selection_tests"
+Directory: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug
+"mengine.gpu-selection-policy" start time: Dec 23 08:56 IST
+Output:
+----------------------------------------------------------
+synthetic GPU selection policy tests passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"mengine.gpu-selection-policy" end time: Dec 23 08:56 IST
+"mengine.gpu-selection-policy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/14 Testing: mengine.device-request-evaluation
+3/14 Test: mengine.device-request-evaluation
+Command: "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/mengine_device_request_tests"
+Directory: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug
+"mengine.device-request-evaluation" start time: Dec 23 08:56 IST
+Output:
+----------------------------------------------------------
+device request evaluation tests passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"mengine.device-request-evaluation" end time: Dec 23 08:56 IST
+"mengine.device-request-evaluation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/14 Testing: mengine.queue-family-selection
+4/14 Test: mengine.queue-family-selection
+Command: "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/mengine_queue_family_selection_tests"
+Directory: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug
+"mengine.queue-family-selection" start time: Dec 23 08:56 IST
+Output:
+----------------------------------------------------------
+Queue-family selection tests passed (4 scenarios)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"mengine.queue-family-selection" end time: Dec 23 08:56 IST
+"mengine.queue-family-selection" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/14 Testing: mengine.vulkan-capability-report-serializer
+5/14 Test: mengine.vulkan-capability-report-serializer
+Command: "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/mengine_vulkan_report_json_tests" "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/vulkan-capability-report-fixture.json"
+Directory: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug
+"mengine.vulkan-capability-report-serializer" start time: Dec 23 08:56 IST
+Output:
+----------------------------------------------------------
+Capability JSON serializer tests passed (escaping, nullability, deterministic output).
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"mengine.vulkan-capability-report-serializer" end time: Dec 23 08:56 IST
+"mengine.vulkan-capability-report-serializer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/14 Testing: mengine.vulkan-capability-report-json-valid
+6/14 Test: mengine.vulkan-capability-report-json-valid
+Command: "/usr/bin/python3.14" "/home/peel/Music/MEngine/tests/validate_vulkan_capability_report.py" "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/vulkan-capability-report-fixture.json"
+Directory: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug
+"mengine.vulkan-capability-report-json-valid" start time: Dec 23 08:56 IST
+Output:
+----------------------------------------------------------
+Validated capability report JSON: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/vulkan-capability-report-fixture.json (1 device records)
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"mengine.vulkan-capability-report-json-valid" end time: Dec 23 08:56 IST
+"mengine.vulkan-capability-report-json-valid" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/14 Testing: mengine.rhi-portable-contracts
+7/14 Test: mengine.rhi-portable-contracts
+Command: "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/mengine_rhi_contract_tests"
+Directory: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug
+"mengine.rhi-portable-contracts" start time: Dec 23 08:56 IST
+Output:
+----------------------------------------------------------
+RHI portable contract tests passed (7 groups)
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"mengine.rhi-portable-contracts" end time: Dec 23 08:56 IST
+"mengine.rhi-portable-contracts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/14 Testing: mengine.rhi-public-header-native-boundary
+8/14 Test: mengine.rhi-public-header-native-boundary
+Command: "/usr/bin/cmake" "-DMENGINE_PUBLIC_INCLUDE_DIR=/home/peel/Music/MEngine/include" "-P" "/home/peel/Music/MEngine/tests/rhi_cpu/check_public_header_boundary.cmake"
+Directory: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug
+"mengine.rhi-public-header-native-boundary" start time: Dec 23 08:56 IST
+Output:
+----------------------------------------------------------
+-- Public RHI header boundary passed (/home/peel/Music/MEngine/include/mengine/rendering/backend.hpp;/home/peel/Music/MEngine/include/mengine/rendering/capabilities.hpp;/home/peel/Music/MEngine/include/mengine/rendering/device.hpp;/home/peel/Music/MEngine/include/mengine/rendering/error.hpp;/home/peel/Music/MEngine/include/mengine/rendering/execution.hpp;/home/peel/Music/MEngine/include/mengine/rendering/extensions.hpp;/home/peel/Music/MEngine/include/mengine/rendering/pipeline.hpp;/home/peel/Music/MEngine/include/mengine/rendering/presentation.hpp;/home/peel/Music/MEngine/include/mengine/rendering/render_pass.hpp;/home/peel/Music/MEngine/include/mengine/rendering/resource.hpp;/home/peel/Music/MEngine/include/mengine/rendering/rhi.hpp)
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"mengine.rhi-public-header-native-boundary" end time: Dec 23 08:56 IST
+"mengine.rhi-public-header-native-boundary" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/14 Testing: mengine.c-abi-static
+9/14 Test: mengine.c-abi-static
+Command: "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/mengine_c_api_tests"
+Directory: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug
+"mengine.c-abi-static" start time: Dec 23 08:56 IST
+Output:
+----------------------------------------------------------
+[INFO] [core] Engine initialized (/home/peel/Music/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/home/peel/Music/MEngine/src/core/engine.cpp:135)
+C ABI tests passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"mengine.c-abi-static" end time: Dec 23 08:56 IST
+"mengine.c-abi-static" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/14 Testing: mengine.c-abi-shared
+10/14 Test: mengine.c-abi-shared
+Command: "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/mengine_c_api_shared_tests"
+Directory: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug
+"mengine.c-abi-shared" start time: Dec 23 08:56 IST
+Output:
+----------------------------------------------------------
+[INFO] [core] Engine initialized (/home/peel/Music/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/home/peel/Music/MEngine/src/core/engine.cpp:135)
+C ABI tests passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"mengine.c-abi-shared" end time: Dec 23 08:56 IST
+"mengine.c-abi-shared" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/14 Testing: mengine.graphics-runtime-core
+11/14 Test: mengine.graphics-runtime-core
+Command: "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/mengine_graphics_runtime_tests"
+Directory: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug
+"mengine.graphics-runtime-core" start time: Dec 23 08:56 IST
+Output:
+----------------------------------------------------------
+[INFO] [vulkan.loader] Vulkan loader API 1.4.370 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:201)
+[INFO] [vulkan.validation] Khronos validation layer spec=1.4.370, implementation=1 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:243)
+[INFO] [vulkan.gpu] Intel(R) UHD Graphics (TGL GT2): compatible [selected] (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:492)
+[INFO] [vulkan.gpu] GPU decision: preferred integrated GPU by configuration; UUID=8680789a010000000002000000000000; graphics queue=0; present queue=0 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:496)
+[INFO] [vulkan.swapchain] Created swapchain format=50, colorSpace=0, presentMode=MAILBOX, extent=628x708, images=4 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1131)
+[INFO] [vulkan] Swapchain and Vulkan 1.1 render-pass resources created; generation=1 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1146)
+[INFO] [vulkan.loader] Vulkan loader API 1.4.370 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:201)
+[INFO] [vulkan.validation] Khronos validation layer spec=1.4.370, implementation=1 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:243)
+[INFO] [vulkan.gpu] Intel(R) UHD Graphics (TGL GT2): compatible [selected] (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:492)
+[INFO] [vulkan.gpu] GPU decision: preferred integrated GPU by configuration; UUID=8680789a010000000002000000000000; graphics queue=0; present queue=0 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:496)
+[INFO] [vulkan.swapchain] Created swapchain format=50, colorSpace=0, presentMode=MAILBOX, extent=628x708, images=4 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1131)
+[INFO] [vulkan] Swapchain and Vulkan 1.1 render-pass resources created; generation=1 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1146)
+[INFO] [core] Engine initialized (/home/peel/Music/MEngine/src/core/engine.cpp:71)
+[INFO] [vulkan.swapchain] Created swapchain format=50, colorSpace=0, presentMode=MAILBOX, extent=628x708, images=4 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1131)
+[INFO] [vulkan] Swapchain and Vulkan 1.1 render-pass resources created; generation=2 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1146)
+[INFO] [vulkan.swapchain] Created swapchain format=50, colorSpace=0, presentMode=MAILBOX, extent=631x726, images=4 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1131)
+[INFO] [vulkan] Swapchain and Vulkan 1.1 render-pass resources created; generation=3 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1146)
+[INFO] [core] Engine shut down (/home/peel/Music/MEngine/src/core/engine.cpp:135)
+SDL3 + Vulkan core runtime passed; validation warnings=0, errors=0
+EngineHost integration passed; validation warnings=0, errors=0
+<end of output>
+Test time =   0.20 sec
+----------------------------------------------------------
+Test Passed.
+"mengine.graphics-runtime-core" end time: Dec 23 08:56 IST
+"mengine.graphics-runtime-core" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/14 Testing: mengine.graphics-window-manager
+12/14 Test: mengine.graphics-window-manager
+Command: "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/mengine_graphics_runtime_tests" "--window-manager"
+Directory: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug
+"mengine.graphics-window-manager" start time: Dec 23 08:56 IST
+Output:
+----------------------------------------------------------
+[INFO] [vulkan.loader] Vulkan loader API 1.4.370 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:201)
+[INFO] [vulkan.validation] Khronos validation layer spec=1.4.370, implementation=1 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:243)
+[INFO] [vulkan.gpu] Intel(R) UHD Graphics (TGL GT2): compatible [selected] (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:492)
+[INFO] [vulkan.gpu] GPU decision: preferred integrated GPU by configuration; UUID=8680789a010000000002000000000000; graphics queue=0; present queue=0 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:496)
+[INFO] [vulkan.swapchain] Created swapchain format=50, colorSpace=0, presentMode=MAILBOX, extent=628x708, images=4 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1131)
+[INFO] [vulkan] Swapchain and Vulkan 1.1 render-pass resources created; generation=1 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1146)
+MENGINE_WM_SUBTEST resize-window-size PASS: observed logical window size 631x726 (requested 788x828); resize event=yes; compositor/window manager adjusted the requested size; SDL accepted the size request
+[INFO] [vulkan.swapchain] Created swapchain format=50, colorSpace=0, presentMode=MAILBOX, extent=631x726, images=4 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1131)
+[INFO] [vulkan] Swapchain and Vulkan 1.1 render-pass resources created; generation=2 (/home/peel/Music/MEngine/src/graphics/vulkan/vulkan_context.cpp:1146)
+MENGINE_WM_SUBTEST resize-drawable-size PASS: observed drawable size 631x726; swapchain generation 1 -> 2
+MENGINE_WM_SUBTEST swapchain-recreation PASS: observed drawable size 631x726; swapchain generation 1 -> 2
+MENGINE_WM_SUBTEST minimize CAPABILITY_LIMITED: no minimized flag or zero drawable was observed within 5 seconds; request SDL accepted the request but no minimized state was observed
+MENGINE_WM_SUBTEST restore PENDING: restore transition cannot be exercised because the window never entered an observed minimized state
+SDL3/Vulkan window-manager-dependent subtests completed; validation warnings=0, errors=0
+MENGINE_WM_RESULT CAPABILITY_LIMITED: one or more compositor-dependent operations were not exercised; inspect the per-operation statuses above
+<end of output>
+Test time =   5.16 sec
+----------------------------------------------------------
+Test Passed.
+"mengine.graphics-window-manager" end time: Dec 23 08:56 IST
+"mengine.graphics-window-manager" time elapsed: 00:00:05
+----------------------------------------------------------
+
+13/14 Testing: mengine.vulkan-gpu-report-headless
+13/14 Test: mengine.vulkan-gpu-report-headless
+Command: "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/mengine_gpu_report" "--headless" "--output" "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/vulkan-capabilities-headless.json"
+Directory: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug
+"mengine.vulkan-gpu-report-headless" start time: Dec 23 08:56 IST
+Output:
+----------------------------------------------------------
+Vulkan 1.1 logical device created: Intel(R) UHD Graphics (TGL GT2) (vendor=0x8086, device=0x9a78)
+Presentation compatibility was not tested (headless run).
+Swapchain smoke=not_requested
+Validation warnings=0 errors=0
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"mengine.vulkan-gpu-report-headless" end time: Dec 23 08:56 IST
+"mengine.vulkan-gpu-report-headless" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/14 Testing: mengine.vulkan-gpu-report-sdl-surface
+14/14 Test: mengine.vulkan-gpu-report-sdl-surface
+Command: "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/mengine_gpu_report" "--output" "/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/vulkan-capabilities-surface.json"
+Directory: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug
+"mengine.vulkan-gpu-report-sdl-surface" start time: Dec 23 08:56 IST
+Output:
+----------------------------------------------------------
+Vulkan 1.1 logical device created: Intel(R) UHD Graphics (TGL GT2) (vendor=0x8086, device=0x9a78)
+SDL3 Vulkan surface, presentation support and surface capabilities were queried.
+Swapchain smoke=created_and_destroyed
+Validation warnings=0 errors=0
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"mengine.vulkan-gpu-report-sdl-surface" end time: Dec 23 08:56 IST
+"mengine.vulkan-gpu-report-sdl-surface" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 23 08:56 IST
+
+physical-or-software =   0.06 sec*proc
+
+requires-sdl3 =   5.39 sec*proc
+
+requires-vulkan-loader =   0.03 sec*proc
+
+requires-vulkan-surface =   5.39 sec*proc
+
+software-or-hardware =   5.35 sec*proc
+

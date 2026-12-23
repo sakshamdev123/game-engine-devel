@@ -1,0 +1,11 @@
+$ cmake --list-presets
+Available configure presets:
+
+  "gcc-debug"
+  "gcc-release"
+  "clang-debug"
+  "clang-release"
+  "arch-gcc-debug-graphics"     - Arch Linux GCC Debug Graphics
+  "arch-gcc-release-graphics"   - Arch Linux GCC Release Graphics
+  "arch-clang-debug-graphics"   - Arch Linux CLANG Debug Graphics
+  "arch-clang-release-graphics" - Arch Linux CLANG Release Graphics

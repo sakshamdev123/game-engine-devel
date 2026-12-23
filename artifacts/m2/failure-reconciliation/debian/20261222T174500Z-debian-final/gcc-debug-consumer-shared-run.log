@@ -1,0 +1,4 @@
+$ /mnt/data/m2_increment02_project/MEngine/artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/consumers/gcc-debug-shared/consumer
+[INFO] [core] Engine initialized (/mnt/data/m2_increment02_project/MEngine/src/core/engine.cpp:71)
+[INFO] [core] Engine shut down (/mnt/data/m2_increment02_project/MEngine/src/core/engine.cpp:135)
+0.1.0 | Vulkan

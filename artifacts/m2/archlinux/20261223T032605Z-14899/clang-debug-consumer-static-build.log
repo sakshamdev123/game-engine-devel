@@ -1,0 +1,9 @@
+$ cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/clang-debug-static --verbose -j2
+Change Dir: '/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/clang-debug-static'
+
+Run Build Command(s): /usr/bin/ninja -v -j 2
+[1/2] /usr/bin/clang++  -isystem /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/clang-debug/include -g -std=gnu++20 -MD -MT CMakeFiles/consumer.dir/main.cpp.o -MF CMakeFiles/consumer.dir/main.cpp.o.d -o CMakeFiles/consumer.dir/main.cpp.o -c /home/peel/Music/MEngine/examples/consumer-static/main.cpp
+[2/2] : && /usr/bin/clang++ -g -Xlinker --dependency-file=CMakeFiles/consumer.dir/link.d CMakeFiles/consumer.dir/main.cpp.o -o consumer  /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/clang-debug/lib/libmengine_static.a  /usr/lib/libSDL3.so.0.4.22  /usr/lib/libvulkan.so && :
+
+
+EXIT_CODE=0

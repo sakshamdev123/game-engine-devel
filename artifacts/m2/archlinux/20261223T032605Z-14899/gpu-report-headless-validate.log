@@ -1,0 +1,4 @@
+$ python3 /home/peel/Music/MEngine/tests/validate_vulkan_capability_report.py /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/gpu-capabilities-headless.json
+Validated capability report JSON: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/gpu-capabilities-headless.json (1 device records)
+
+EXIT_CODE=0

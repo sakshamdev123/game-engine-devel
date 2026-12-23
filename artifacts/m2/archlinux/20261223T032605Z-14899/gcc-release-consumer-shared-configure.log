@@ -1,0 +1,17 @@
+$ cmake -S /home/peel/Music/MEngine/examples/consumer-shared -B /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/gcc-release-shared -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DCMAKE_PREFIX_PATH=/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release
+-- The CXX compiler identification is GNU 16.2.1
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found PkgConfig: /usr/bin/pkg-config (found version "3.0.11")
+-- Found Vulkan: /usr/lib/libvulkan.so (found suitable version "1.4.370", minimum required is "1.1") found components: glslc glslangValidator
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/gcc-release-shared
+
+EXIT_CODE=0

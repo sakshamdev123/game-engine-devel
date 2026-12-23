@@ -1,0 +1,46 @@
+$ ctest --test-dir /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug --output-on-failure --timeout 180 --output-junit /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/gcc-debug-ctest.xml
+Test project /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug
+      Start  1: mengine.core-input-lifecycle
+ 1/14 Test  #1: mengine.core-input-lifecycle ..................   Passed    0.00 sec
+      Start  2: mengine.gpu-selection-policy
+ 2/14 Test  #2: mengine.gpu-selection-policy ..................   Passed    0.00 sec
+      Start  3: mengine.device-request-evaluation
+ 3/14 Test  #3: mengine.device-request-evaluation .............   Passed    0.00 sec
+      Start  4: mengine.queue-family-selection
+ 4/14 Test  #4: mengine.queue-family-selection ................   Passed    0.00 sec
+      Start  5: mengine.vulkan-capability-report-serializer
+ 5/14 Test  #5: mengine.vulkan-capability-report-serializer ...   Passed    0.00 sec
+      Start  6: mengine.vulkan-capability-report-json-valid
+ 6/14 Test  #6: mengine.vulkan-capability-report-json-valid ...   Passed    0.02 sec
+      Start  7: mengine.rhi-portable-contracts
+ 7/14 Test  #7: mengine.rhi-portable-contracts ................   Passed    0.00 sec
+      Start  8: mengine.rhi-public-header-native-boundary
+ 8/14 Test  #8: mengine.rhi-public-header-native-boundary .....   Passed    0.01 sec
+      Start  9: mengine.c-abi-static
+ 9/14 Test  #9: mengine.c-abi-static ..........................   Passed    0.00 sec
+      Start 10: mengine.c-abi-shared
+10/14 Test #10: mengine.c-abi-shared ..........................   Passed    0.00 sec
+      Start 11: mengine.graphics-runtime-core
+11/14 Test #11: mengine.graphics-runtime-core .................   Passed    0.20 sec
+      Start 12: mengine.graphics-window-manager
+12/14 Test #12: mengine.graphics-window-manager ...............***Skipped   5.16 sec
+      Start 13: mengine.vulkan-gpu-report-headless
+13/14 Test #13: mengine.vulkan-gpu-report-headless ............   Passed    0.03 sec
+      Start 14: mengine.vulkan-gpu-report-sdl-surface
+14/14 Test #14: mengine.vulkan-gpu-report-sdl-surface .........   Passed    0.03 sec
+
+100% tests passed out of 14
+
+Label Time Summary:
+physical-or-software       =   0.06 sec*proc (2 tests)
+requires-sdl3              =   5.39 sec*proc (3 tests)
+requires-vulkan-loader     =   0.03 sec*proc (1 test)
+requires-vulkan-surface    =   5.39 sec*proc (3 tests)
+software-or-hardware       =   5.35 sec*proc (2 tests)
+
+Total Test time (real) =   5.46 sec
+
+The following tests did not run:
+	 12 - mengine.graphics-window-manager (Skipped)
+
+EXIT_CODE=0

@@ -1,6 +1,6 @@
 # M2 Increment 2 — Vulkan RHI Adapter and Runtime Capability Report
 
-**Implementation state:** `SOURCE CORRECTIONS APPLIED — ARCH GRAPHICS RE-VERIFICATION REQUIRED`  
+**Implementation state:** `SOURCE NAMESPACE CORRECTION APPLIED — ARCH GRAPHICS RE-VERIFICATION REQUIRED`  
 **Scope:** Increment 2 only. Increment 3 and later are not implemented.
 
 ## Implemented source
@@ -46,17 +46,9 @@ The supplied Arch build exposed an invalid access to `DeviceRejection::priority`
 
 An explicitly configured display with an SDL/window initialization failure must not return `77`. A surface creation, logical-device or swapchain API failure must not be converted into a skip. The Arch verifier separately records skipped/pending states and returns `3` when a run has no failures but still contains skipped/pending operations.
 
-## Arch run failure analysis
+## Latest Arch run failure analysis
 
-The supplied run `20261222T114109Z-37334` recorded 15 PASS, 6 FAIL and 2 SKIPPED. The root causes were:
-
-- `vulkan-loader`: the old script's `ldconfig -p`-only check was a false negative; CMake found `/usr/lib/libvulkan.so`, pkg-config found Vulkan 1.4.370 and `vulkaninfo --summary` enumerated the Intel device.
-- All four GCC/Clang Debug/Release builds failed on the same invalid `DeviceRejection::priority` access.
-- `gpu-report-headless` was a downstream prerequisite failure because the build did not link the executable.
-- `gpu-report-surface` was blocked by the missing executable, not by Wayland; Wayland and DISPLAY variables were present.
-- `m1-direct-triangle` was intentionally opt-in and was not enabled in that run.
-
-The complete per-operation analysis is in `INCREMENT_02_FAILURE_ANALYSIS.md`. The original Arch archive is preserved under `artifacts/m2/archlinux/20261222T114109Z-37334/`, with provenance and file hashes. It contains no CTest XML, consumer logs, MEngine GPU report JSON, surface/swapchain logs, validation output or cleanup logs because builds stopped before those stages.
+The latest user-supplied two-run evidence is documented in `INCREMENT_02_ARCH_FAILURE_ANALYSIS.md` and `INCREMENT_02_ARCH_EVIDENCE_INVENTORY.md`. Both runs (`20261222T123640Z-45602` and `20261222T123802Z-46330`) have identical operation outcomes: 16 PASS, 4 FAIL, 18 PENDING and 1 SKIPPED. All four graphics builds in each run fail because `examples/gpu_report/main.cpp:158` uses unqualified `Sdl3Window`; its declaration is `mengine::platform::Sdl3Window`. That is now corrected in source. The GPU-report and M1 triangle executables were absent; no headless/surface report or interactive M1 process launched. Run 2 was described by the user as opt-in, but the old environment record did not capture the flag and the operation is recorded `NOT_RUN`; it is now classified as blocked if requested but not built.
 
 ## Verification boundary
 

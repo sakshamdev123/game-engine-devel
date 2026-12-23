@@ -1,0 +1,7 @@
+$ timeout 120s /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/build/gcc-debug/mengine_gpu_report --gpu integrated --output /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/gpu-capabilities-surface.json
+Vulkan 1.1 logical device created: Intel(R) UHD Graphics (TGL GT2) (vendor=0x8086, device=0x9a78)
+SDL3 Vulkan surface, presentation support and surface capabilities were queried.
+Swapchain smoke=created_and_destroyed
+Validation warnings=0 errors=0
+
+EXIT_CODE=0

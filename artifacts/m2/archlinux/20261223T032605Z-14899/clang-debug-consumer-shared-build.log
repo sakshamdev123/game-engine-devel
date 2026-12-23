@@ -1,0 +1,9 @@
+$ cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/clang-debug-shared --verbose -j2
+Change Dir: '/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/clang-debug-shared'
+
+Run Build Command(s): /usr/bin/ninja -v -j 2
+[1/2] /usr/bin/clang++ -DMENGINE_C_SHARED=1 -DMENGINE_SHARED_USE=1 -isystem /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/clang-debug/include -g -std=gnu++20 -MD -MT CMakeFiles/consumer.dir/main.cpp.o -MF CMakeFiles/consumer.dir/main.cpp.o.d -o CMakeFiles/consumer.dir/main.cpp.o -c /home/peel/Music/MEngine/examples/consumer-shared/main.cpp
+[2/2] : && /usr/bin/clang++ -g -Xlinker --dependency-file=CMakeFiles/consumer.dir/link.d CMakeFiles/consumer.dir/main.cpp.o -o consumer  -Wl,-rpath,/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/clang-debug/lib  /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/clang-debug/lib/libmengine_shared.so.0.1.0 && :
+
+
+EXIT_CODE=0

@@ -1,0 +1,412 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mengine.invalid/schemas/vulkan-capability-report-v1.json",
+  "title": "MEngine Vulkan Capability Report",
+  "description": "Runtime Vulkan device and surface capability report. Values are sourced from the Vulkan loader/driver queried by the running process; null means not available or not queried.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "schema_uri",
+    "metadata",
+    "instance",
+    "surface",
+    "selection",
+    "presentation_swapchain_smoke",
+    "devices",
+    "inspection_failures"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "schema_uri": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "engine_version",
+        "build_identity",
+        "run_id",
+        "generated_at_utc",
+        "backend"
+      ],
+      "properties": {
+        "engine_version": {
+          "type": "string"
+        },
+        "build_identity": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "generated_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "backend": {
+          "const": "Vulkan"
+        }
+      },
+      "additionalProperties": true
+    },
+    "instance": {
+      "type": "object",
+      "required": [
+        "loader_api_version",
+        "requested_api_version",
+        "extensions_available",
+        "extensions_enabled",
+        "validation_layers_available",
+        "validation_layers_enabled",
+        "validation_enabled",
+        "validation_status"
+      ],
+      "properties": {
+        "loader_api_version": {
+          "type": "string"
+        },
+        "requested_api_version": {
+          "const": "1.1.0"
+        },
+        "extensions_available": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "extensions_enabled": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "validation_layers_available": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "validation_layers_enabled": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "validation_enabled": {
+          "type": "boolean"
+        },
+        "validation_status": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "surface": {
+      "type": "object",
+      "required": [
+        "available",
+        "platform"
+      ],
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "platform": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "selection": {
+      "type": "object",
+      "required": [
+        "preference",
+        "requested_uuid",
+        "selected_device_index",
+        "rationale",
+        "logical_device_creation_status",
+        "logical_device_creation_error"
+      ],
+      "properties": {
+        "preference": {
+          "type": "string"
+        },
+        "requested_uuid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "selected_device_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "logical_device_creation_status": {
+          "enum": [
+            "not_attempted",
+            "created",
+            "failed"
+          ]
+        },
+        "logical_device_creation_error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "vendor_id",
+          "device_id",
+          "device_type",
+          "device_uuid",
+          "api_version",
+          "compatible",
+          "selected",
+          "rejection_reasons",
+          "extensions",
+          "selected_queue_families",
+          "queue_families",
+          "formats",
+          "memory",
+          "features",
+          "presentation"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "vendor_id": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "device_id": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "device_type": {
+            "type": "string"
+          },
+          "device_uuid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "driver_version_raw": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "driver_version": {
+            "type": "string"
+          },
+          "driver_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "driver_information": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "api_version": {
+            "type": "string"
+          },
+          "compatible": {
+            "type": "boolean"
+          },
+          "selected": {
+            "type": "boolean"
+          },
+          "rejection_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "extensions": {
+            "type": "object",
+            "required": [
+              "supported",
+              "enabled"
+            ],
+            "properties": {
+              "supported": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "enabled": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "selected_queue_families": {
+            "type": "object"
+          },
+          "queue_families": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "formats": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "memory": {
+            "type": "object"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "supported",
+                "requested",
+                "enabled",
+                "explanation",
+                "support_level"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "supported": {
+                  "type": "boolean"
+                },
+                "requested": {
+                  "type": "boolean"
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "explanation": {
+                  "type": "string"
+                },
+                "support_level": {
+                  "enum": [
+                    "supported",
+                    "conditional",
+                    "unsupported"
+                  ]
+                }
+              }
+            }
+          },
+          "presentation": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "inspection_failures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "presentation_swapchain_smoke": {
+      "type": "object",
+      "required": [
+        "status",
+        "error",
+        "width",
+        "height",
+        "image_count",
+        "image_format",
+        "color_space",
+        "present_mode"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_requested",
+            "created_and_destroyed",
+            "capability_limited",
+            "failed"
+          ]
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "width": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "height": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "image_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "image_format": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "color_space": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "present_mode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}

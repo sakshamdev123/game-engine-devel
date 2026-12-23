@@ -1,0 +1,7 @@
+$ bash /home/peel/Music/MEngine/tests/scripts/test_m1_triangle_gate.sh
+PASS: optional regression not requested -> SKIPPED
+PASS: requested but executable was not built -> BLOCKED
+PASS: requested but no display is available -> CAPABILITY_LIMITED
+PASS: requested executable and display are available -> RUN
+
+EXIT_CODE=0

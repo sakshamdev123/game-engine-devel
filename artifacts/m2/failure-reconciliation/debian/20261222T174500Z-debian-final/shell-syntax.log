@@ -1,0 +1,2 @@
+$ bash -n scripts/archlinux_m2_increment02_verify.sh scripts/lib/mengine_m1_triangle_gate.sh tests/scripts/test_m1_triangle_gate.sh
+exit_code=0

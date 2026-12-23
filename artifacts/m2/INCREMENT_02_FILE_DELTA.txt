@@ -1,0 +1,158 @@
+# Increment 2 delivery file delta
+
+Baseline source archive: `MEngine-M2-Development.zip`
+Baseline archive SHA-256: `8e886a19ddfd50897234e3c30496895753297dc4c53246473211ba3d6d0d7f49`
+Added files: 132 (includes this manifest)
+Modified files: 9
+Removed files: 0
+
+## Modified files
+
+- `FEATURE_STATUS.md`
+- `README.md`
+- `docs/m2/M2_FILE_CHANGE_REPORT.md`
+- `docs/m2/M2_IMPLEMENTATION_STATUS.md`
+- `docs/m2/README.md`
+- `docs/m2/increments/INCREMENT_02_FAILURE_ANALYSIS.md`
+- `docs/m2/increments/INCREMENT_02_VULKAN_RHI_ADAPTER.md`
+- `examples/gpu_report/main.cpp`
+- `scripts/archlinux_m2_increment02_verify.sh`
+
+## Added files
+
+- `artifacts/m2/INCREMENT_02_FILE_DELTA.txt` — this manifest
+- `artifacts/m2/PHASE0_1_PRESERVATION_CHECK.final.log`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/REPORT.json`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/REPORT.md`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/SHA256SUMS`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/clang-debug-build-verbose.log`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/clang-debug-compiler-cache.txt`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/clang-debug-configure.log`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/clang-release-build-verbose.log`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/clang-release-compiler-cache.txt`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/clang-release-configure.log`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/drm-permissions.txt`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/environment.txt`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/gcc-debug-build-verbose.log`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/gcc-debug-compiler-cache.txt`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/gcc-debug-configure.log`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/gcc-release-build-verbose.log`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/gcc-release-compiler-cache.txt`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/gcc-release-configure.log`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/icd-manifests.txt`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/results.tsv`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/validation-layer-manifests.txt`
+- `artifacts/m2/archlinux/20261222T123640Z-45602/vulkaninfo-summary.log`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/REPORT.json`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/REPORT.md`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/SHA256SUMS`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/clang-debug-build-verbose.log`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/clang-debug-compiler-cache.txt`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/clang-debug-configure.log`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/clang-release-build-verbose.log`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/clang-release-compiler-cache.txt`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/clang-release-configure.log`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/drm-permissions.txt`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/environment.txt`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/gcc-debug-build-verbose.log`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/gcc-debug-compiler-cache.txt`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/gcc-debug-configure.log`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/gcc-release-build-verbose.log`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/gcc-release-compiler-cache.txt`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/gcc-release-configure.log`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/icd-manifests.txt`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/results.tsv`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/validation-layer-manifests.txt`
+- `artifacts/m2/archlinux/20261222T123802Z-46330/vulkaninfo-summary.log`
+- `artifacts/m2/archlinux/ORIGINAL-UPLOADED-TAR-MEMBERS.txt`
+- `artifacts/m2/archlinux/ORIGINAL-UPLOADED-TAR-SHA256.txt`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/COMMANDS.md`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/DEBIAN_VERIFICATION_SUMMARY.md`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/EVIDENCE_FILE_LIST.txt`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-debug-build-final.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-debug-build.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-debug-configure.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-debug-consumer-shared-build.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-debug-consumer-shared-configure.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-debug-consumer-shared-run.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-debug-consumer-static-build.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-debug-consumer-static-configure.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-debug-consumer-static-run.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-debug-ctest.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-debug-ctest.xml`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-debug-install.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-release-build-final.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-release-build.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-release-configure.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-release-consumer-shared-build.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-release-consumer-shared-configure.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-release-consumer-shared-run.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-release-consumer-static-build.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-release-consumer-static-configure.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-release-consumer-static-run.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-release-ctest.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-release-ctest.xml`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/clang-release-install.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/environment.txt`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/example-report-schema-final.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/example-report-schema.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-debug-build-final.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-debug-build.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-debug-configure.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-debug-consumer-shared-build.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-debug-consumer-shared-configure.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-debug-consumer-shared-run.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-debug-consumer-static-build.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-debug-consumer-static-configure.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-debug-consumer-static-run.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-debug-ctest-final.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-debug-ctest.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-debug-ctest.xml`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-debug-install.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-release-build-final.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-release-build.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-release-configure.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-release-consumer-shared-build.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-release-consumer-shared-configure.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-release-consumer-shared-run.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-release-consumer-static-build.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-release-consumer-static-configure.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-release-consumer-static-run.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-release-ctest.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-release-ctest.xml`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/gcc-release-install.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/graphics-configure-attempt.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/m1-triangle-gate-tests-final.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/m1-triangle-gate-tests.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/presets-final.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/presets.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/results.tsv`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/sdk-installed-manifests.tsv`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/shell-syntax-final.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/shell-syntax.log`
+- `artifacts/m2/failure-reconciliation/debian/20261222T174500Z-debian-final/vulkan-capability-report-fixture.synthetic.json`
+- `artifacts/m2/script-host-guard/debian/20261222T130447Z-2747/PROVENANCE.md`
+- `artifacts/m2/script-host-guard/debian/20261222T130447Z-2747/REPORT.json`
+- `artifacts/m2/script-host-guard/debian/20261222T130447Z-2747/REPORT.md`
+- `artifacts/m2/script-host-guard/debian/20261222T130447Z-2747/environment.txt`
+- `artifacts/m2/script-host-guard/debian/20261222T130447Z-2747/results.tsv`
+- `artifacts/m2/script-host-guard/debian/20261222T130447Z-2747/stdout.txt`
+- `artifacts/m2/script-host-guard/debian/20261222T130747Z-3034/PROVENANCE.md`
+- `artifacts/m2/script-host-guard/debian/20261222T130747Z-3034/REPORT.json`
+- `artifacts/m2/script-host-guard/debian/20261222T130747Z-3034/REPORT.md`
+- `artifacts/m2/script-host-guard/debian/20261222T130747Z-3034/environment.txt`
+- `artifacts/m2/script-host-guard/debian/20261222T130747Z-3034/results.tsv`
+- `artifacts/m2/script-host-guard/debian/20261222T130747Z-3034/stdout.txt`
+- `artifacts/m2/script-host-guard/debian/20261222T131441Z-3738/PROVENANCE.md`
+- `artifacts/m2/script-host-guard/debian/20261222T131441Z-3738/REPORT.json`
+- `artifacts/m2/script-host-guard/debian/20261222T131441Z-3738/REPORT.md`
+- `artifacts/m2/script-host-guard/debian/20261222T131441Z-3738/environment.txt`
+- `artifacts/m2/script-host-guard/debian/20261222T131441Z-3738/results.tsv`
+- `docs/m2/increments/INCREMENT_02_ARCH_EVIDENCE_INVENTORY.md`
+- `docs/m2/increments/INCREMENT_02_ARCH_FAILURE_ANALYSIS.md`
+- `scripts/lib/mengine_m1_triangle_gate.sh`
+- `tests/scripts/test_m1_triangle_gate.sh`
+
+## Removed files
+
+- None.

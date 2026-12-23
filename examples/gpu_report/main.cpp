@@ -155,7 +155,7 @@ int main(int argc, char** argv) {
     const Options options = *parsed;
 
     // Declaration order is deliberate: device/backend are destroyed before the SDL window.
-    Sdl3Window window;
+    mengine::platform::Sdl3Window window;
     if (!options.headless) {
         EngineConfig config;
         config.application_name = "MEngine Vulkan GPU Capability Report";

@@ -1,0 +1,4 @@
+$ python3 -c import\ json\,sys\;\ print\(json.load\(open\(sys.argv\[1\]\,\ encoding=\"utf-8\"\)\)\[\"presentation_swapchain_smoke\"\]\[\"status\"\]\) /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/gpu-capabilities-surface.json
+created_and_destroyed
+
+EXIT_CODE=0

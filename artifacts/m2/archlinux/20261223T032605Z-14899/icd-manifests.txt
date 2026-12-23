@@ -1,0 +1,2 @@
+/usr/share/vulkan/icd.d/intel_hasvk_icd.json
+/usr/share/vulkan/icd.d/intel_icd.json

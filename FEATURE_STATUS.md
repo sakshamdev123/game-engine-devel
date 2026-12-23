@@ -83,12 +83,12 @@ The formal criteria from ADR-020 are met based on the supplied Arch graphics mat
 
 ## M2 implementation status
 
-**`M2 IN PROGRESS — INCREMENT 1 COMPLETE; INCREMENT 2 SOURCE CORRECTIONS APPLIED; M2 NOT ACCEPTED`**
+**`M2 IN PROGRESS — INCREMENT 1 COMPLETE; INCREMENT 2 SOURCE FIX APPLIED; M2 NOT ACCEPTED`**
 
 | Increment | Status | Evidence boundary |
 |---:|---|---|
-| 1 — Portable RHI contracts | Complete | Debian GCC/Clang Debug/Release core-only matrix; 10/10 CTests per configuration, 40/40 total; eight installed static/shared consumers pass. |
-| 2 — Vulkan adapter and runtime capability report | Source corrections applied; Arch graphics re-verification pending | Actual supplied Arch run `20261222T114109Z-37334`: 15 PASS, 6 FAIL, 2 SKIPPED. The four builds failed on one `DeviceRejection::priority` compile defect; loader detection was a false negative; report executable failure was downstream; surface report was blocked; M1 triangle was opt-in and not run. Exact findings are in `docs/m2/increments/INCREMENT_02_FAILURE_ANALYSIS.md`. |
+| 1 — Portable RHI contracts | Complete | Debian GCC/Clang Debug/Release core-only matrix: 10/10 CTests per configuration, 40/40 total; eight installed static/shared consumers passed. |
+| 2 — Vulkan adapter and runtime capability report | Source correction applied; Arch graphics re-verification required | Two user-supplied Arch runs (`20261222T123640Z-45602`, `20261222T123802Z-46330`) each reported 16 PASS, 4 FAIL, 18 PENDING, 1 SKIPPED. All four builds failed at one `Sdl3Window` namespace error in `examples/gpu_report/main.cpp`. The source now uses `mengine::platform::Sdl3Window`; Arch rebuild remains pending. |
 | 3 — Resource registry and ownership | Pending | Not implemented. |
 | 4 — Vulkan resource allocation | Pending | Not implemented. |
 | 5 — Command execution and synchronization | Pending | Not implemented. |
@@ -101,33 +101,37 @@ The formal criteria from ADR-020 are met based on the supplied Arch graphics mat
 | 12 — Minimal forward 3D renderer | Pending | Not implemented. |
 | 13 — Benchmarks, captures and backend conformance | Pending | Not implemented. |
 
-### Increment 2 failure corrections
+### Increment 2 — latest Arch failure reconciliation
 
-The source correction removes the invalid access to `DeviceRejection::priority`; the public Increment 1 contract is unchanged. A regression test now covers required/preferred/optional feature evaluation and backend/API/UUID rejection. The JSON escaping signedness warning was corrected. The Arch verifier now resolves the actual loader path, distinguishes missing prerequisites as pending, preserves command/exit/log fields, and uses meaningful run exit codes. The GPU report returns skip 77 only when surface mode has no configured display/video backend or a genuine capability-limited/no-device condition applies; an SDL initialization/window failure with a configured display is a failure.
+The raw archive SHA-256 is `463d9add83057d6d0326d0ddca2ad08a22c965c7bee9925862decbfd89b90a77`. The two reports and operation tables agree on their 39 operation outcomes. The four build failures per run are a single namespace correction repeated under GCC/Clang Debug/Release. The 18 pending stages are blocked CTest/install/consumer/GPU-report prerequisites. The surface-report operation was blocked by the missing executable, not by Wayland; both `WAYLAND_DISPLAY` and `DISPLAY` were set.
 
-The actual Arch build matrix has not been rerun since these changes. The original six failures are not being called fixed/verified until the corrected source builds on Arch and the downstream runtime stages are exercised.
+The M1 direct-triangle operation did not launch in either run. Run 2 was described by the user as invoked with `MENGINE_RUN_M1_TRIANGLE=1`, but the archived environment file omitted the variable, its result has `exit_code=NOT_RUN`, the command is a placeholder and `mengine_triangle` is absent. Therefore the archive cannot prove whether the old verifier read the flag, but it proves the executable was not launched. The corrected verifier captures the flag and distinguishes requested/missing executable as BLOCKED from a genuinely unrequested SKIPPED operation.
+
+- Exact evidence inventory: `docs/m2/increments/INCREMENT_02_ARCH_EVIDENCE_INVENTORY.md`.
+- Eight failed build invocations and all 19 non-passing operation classifications: `docs/m2/increments/INCREMENT_02_ARCH_FAILURE_ANALYSIS.md`.
+- Earlier run `20261222T114109Z-37334` remains documented as historical in `INCREMENT_02_FAILURE_ANALYSIS.md`.
 
 ### Debian results (not Arch results)
 
-Debian GNU/Linux 13 x86-64; GCC 14.2.0, Clang 17.0.0, CMake 3.31.6 and Ninja 1.12.1. Fresh core-only GCC Debug/Release and Clang Debug/Release configurations each passed 10/10 CTests (40/40 total). Eight independent static/shared installed SDK consumers built and executed. Capability serialization and JSON schema checks, public-header isolation, CMake preset parsing and shell syntax checks passed.
+Debian GNU/Linux 13 x86-64; GCC 14.2.0, Clang 17.0.0, CMake 3.31.6, Ninja 1.12.1, Python 3.13.5. Fresh core-only GCC Debug/Release and Clang Debug/Release configurations each passed 10/10 CTests (40/40 total). Eight independent installed static/shared SDK consumers configured, built and ran. The M1 gate helper test passed all four states. JSON schema validation, CMake preset parsing and shell syntax checks passed.
 
-A fresh graphics-enabled CMake configure was attempted but stopped at SDL3 package discovery (`SDL3Config.cmake` unavailable). Vulkan development headers and `/dev/dri` are also absent. Therefore Vulkan/SDL translation units have not been compiled in Debian, and no physical-device, logical-device, surface, swapchain or hardware JSON result is claimed.
+A genuine graphics configure stopped at SDL3 package discovery. SDL3 development metadata, Vulkan development headers and `/dev/dri` are unavailable in this Debian workspace. Therefore the corrected GPU-report example, SDL3/Vulkan translation units and graphics targets have not been compiled here. No physical GPU or runtime result is claimed.
 
 ### Arch verification
 
-Run:
+Run on the Arch machine:
 
 ```bash
 chmod +x scripts/archlinux_m2_increment02_verify.sh
 ./scripts/archlinux_m2_increment02_verify.sh
 ```
 
-Optionally include the interactive M1 direct triangle regression:
+To request the interactive M1 triangle regression:
 
 ```bash
 MENGINE_RUN_M1_TRIANGLE=1 ./scripts/archlinux_m2_increment02_verify.sh
 ```
 
-Results are stored at `artifacts/m2/archlinux/<UTC-run-id>/`. Exit codes: 0 complete with no skips; 1 failures; 2 unsupported host/architecture; 3 no failures but pending/skipped operations remain. The script does not install packages, use sudo or modify system configuration.
+The script captures the variable, records each operation and actual child-process state, and marks requested-but-unbuilt M1 regression as BLOCKED/NOT_LAUNCHED. Results are stored at `artifacts/m2/archlinux/<UTC-run-id>/`. Exit codes: 0 complete with no pending/skipped; 1 failures; 2 unsupported host/architecture; 3 no failures but blocked/skipped/capability-limited/not-applicable operations remain. The script does not install packages, use sudo or modify system configuration.
 
-The GPU report surface mode creates and destroys a real short-lived swapchain after querying surface formats/capabilities. It does not acquire images, submit commands or present frames. The synthetic JSON example is not hardware evidence. `dependencies/lock.json` remains `NOT_FROZEN`.
+`dependencies/lock.json` remains `NOT_FROZEN`. Increment 3 has not started.

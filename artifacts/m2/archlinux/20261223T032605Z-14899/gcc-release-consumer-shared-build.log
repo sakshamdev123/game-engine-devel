@@ -1,0 +1,9 @@
+$ cmake --build /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/gcc-release-shared --verbose -j2
+Change Dir: '/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/consumers/gcc-release-shared'
+
+Run Build Command(s): /usr/bin/ninja -v -j 2
+[1/2] /usr/bin/g++ -DMENGINE_C_SHARED=1 -DMENGINE_SHARED_USE=1 -isystem /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/include -O3 -DNDEBUG -MD -MT CMakeFiles/consumer.dir/main.cpp.o -MF CMakeFiles/consumer.dir/main.cpp.o.d -o CMakeFiles/consumer.dir/main.cpp.o -c /home/peel/Music/MEngine/examples/consumer-shared/main.cpp
+[2/2] : && /usr/bin/g++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/consumer.dir/link.d CMakeFiles/consumer.dir/main.cpp.o -o consumer  -Wl,-rpath,/home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/lib  /home/peel/Music/MEngine/artifacts/m2/archlinux/20261223T032605Z-14899/stage/gcc-release/lib/libmengine_shared.so.0.1.0 && :
+
+
+EXIT_CODE=0
